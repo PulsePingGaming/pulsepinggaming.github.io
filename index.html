@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070709">
-  <meta name="description" content="Earn PulsePlay points and redeem them for a Rs. 100 mobile reload.">
-  <title>PulsePlay LK — Play. Earn. Reload.</title>
+  <meta name="description" content="Play PulsePlay LK mini-games, earn points, and request gaming rewards.">
+  <title>PulsePlay LK — Pro Max Rewards</title>
   <script src="https://quge5.com/88/tag.min.js" data-zone="325767" async data-cfasync="false"></script>
   <style>
     :root {
       color-scheme: dark;
       --ink: #070709;
-      --panel: #101014;
-      --panel-raised: #15151b;
-      --line: #27272f;
-      --muted: #9c9ca8;
+      --panel: rgba(18, 18, 23, .86);
+      --raised: #15151b;
+      --line: rgba(255,255,255,.09);
+      --muted: #a1a1ad;
       --white: #f7f7fa;
       --red: #ff1744;
       --gold: #ffd600;
@@ -28,76 +28,80 @@
     }
 
     * { box-sizing: border-box; }
-
     body {
       min-width: 320px;
       min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 50% -18%, rgba(255, 23, 68, .15), transparent 42rem),
-        radial-gradient(circle at 88% 40%, rgba(255, 214, 0, .035), transparent 24rem),
+        radial-gradient(ellipse at 50% -18%, rgba(255,23,68,.17), transparent 42rem),
+        radial-gradient(circle at 88% 40%, rgba(255,214,0,.045), transparent 25rem),
         var(--ink);
     }
-
     button, input, select { font: inherit; }
     button, a, select { -webkit-tap-highlight-color: transparent; }
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 3px;
     }
-
     .shell { width: min(100% - 32px, 1020px); margin-inline: auto; }
     .topbar {
       display: flex;
+      min-height: 76px;
       align-items: center;
       justify-content: space-between;
-      min-height: 76px;
       gap: 12px;
       border-bottom: 1px solid rgba(255,255,255,.07);
     }
-
     .brand {
       color: var(--white);
-      font-size: clamp(1.05rem, 4vw, 1.35rem);
+      font-size: clamp(1rem, 4vw, 1.35rem);
       font-weight: 950;
-      letter-spacing: .13em;
+      letter-spacing: .12em;
       text-decoration: none;
       white-space: nowrap;
     }
-    .brand span { color: var(--red); text-shadow: 0 0 18px rgba(255,23,68,.65); }
-    .brand-mark { color: var(--red); margin-right: 7px; }
-
+    .brand span { color: var(--red); text-shadow: 0 0 20px rgba(255,23,68,.65); }
+    .brand-mark { margin-right: 7px; color: var(--red); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-button {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255,255,255,.04);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
     .points-pill {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
       min-height: 42px;
-      padding: 0 15px;
+      align-items: center;
+      gap: 7px;
+      padding: 0 13px;
       border: 1px solid rgba(255,214,0,.4);
       border-radius: 999px;
       background: linear-gradient(135deg, rgba(255,214,0,.12), rgba(255,23,68,.08));
       box-shadow: 0 0 24px rgba(255,214,0,.08), inset 0 0 16px rgba(255,255,255,.025);
       color: var(--gold);
-      font-size: .82rem;
-      font-weight: 850;
-      letter-spacing: .04em;
+      font-size: .77rem;
+      font-weight: 900;
       white-space: nowrap;
       transition: transform .25s ease, box-shadow .25s ease;
     }
-    .points-pill.bump { transform: scale(1.07); box-shadow: 0 0 28px rgba(255,214,0,.28); }
-
-    main { padding: 34px 0 64px; }
-    .hero { margin: 0 0 22px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .points-pill.bump { transform: scale(1.06); box-shadow: 0 0 28px rgba(255,214,0,.28); }
+    main { min-height: 70vh; padding: 30px 0 104px; }
+    .hero { margin: 0 0 21px; }
+    .eyebrow, .section-label {
       color: var(--red);
-      font-size: .68rem;
+      font-size: .67rem;
       font-weight: 900;
-      letter-spacing: .2em;
+      letter-spacing: .18em;
       text-transform: uppercase;
     }
+    .eyebrow { display: flex; align-items: center; gap: 8px; }
     .live-dot {
       width: 7px;
       height: 7px;
@@ -106,106 +110,98 @@
       box-shadow: 0 0 12px var(--green);
       animation: pulse 1.8s infinite;
     }
-    h1 { margin: 10px 0 6px; font-size: clamp(2rem, 8vw, 3.35rem); line-height: 1.02; letter-spacing: -.055em; }
+    h1 { margin: 10px 0 7px; font-size: clamp(2rem, 8vw, 3.35rem); line-height: 1.02; letter-spacing: -.055em; }
     h1 .accent { color: var(--red); text-shadow: 0 0 24px rgba(255,23,68,.32); }
-    .hero p { margin: 0; color: var(--muted); font-size: .94rem; }
-
+    .hero p { margin: 0; color: var(--muted); font-size: .91rem; }
     .card {
       position: relative;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(255,255,255,.045), transparent 50%), var(--panel);
-      box-shadow: 0 16px 44px rgba(0,0,0,.2);
+      background: linear-gradient(145deg, rgba(255,255,255,.045), transparent 54%), var(--panel);
+      box-shadow: 0 16px 44px rgba(0,0,0,.22);
+      backdrop-filter: blur(14px);
     }
-    .progress-card { padding: 22px; margin-bottom: 25px; }
-    .progress-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-    .section-label {
-      margin: 0 0 7px;
-      color: var(--muted);
-      font-size: .66rem;
-      font-weight: 850;
-      letter-spacing: .16em;
-      text-transform: uppercase;
+    .profile-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 0 19px;
+      padding: 9px 13px 9px 9px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.035);
     }
+    .avatar-badge {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(255,23,68,.35);
+      border-radius: 13px;
+      background: rgba(255,23,68,.1);
+      font-size: 1.4rem;
+    }
+    .profile-copy { min-width: 0; }
+    .profile-copy strong { display: block; overflow: hidden; max-width: 180px; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-copy small { color: var(--muted); font-size: .68rem; }
+    .profile-edit { margin-left: auto; padding: 7px 10px; border: 0; background: transparent; color: var(--gold); cursor: pointer; font-size: .72rem; font-weight: 850; }
+    .progress-card { margin-bottom: 23px; padding: 21px; border-color: rgba(255,214,0,.19); }
+    .progress-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .section-label { margin: 0 0 7px; color: var(--muted); font-size: .64rem; letter-spacing: .16em; }
     .progress-card h2 { margin: 0; font-size: clamp(1.05rem, 4.3vw, 1.35rem); letter-spacing: -.03em; }
     .goal-tag {
       flex: 0 0 auto;
       padding: 7px 10px;
       border: 1px solid rgba(255,214,0,.25);
       border-radius: 10px;
-      color: var(--gold);
       background: rgba(255,214,0,.07);
+      color: var(--gold);
       font-size: .68rem;
-      font-weight: 850;
+      font-weight: 900;
       white-space: nowrap;
     }
-    .progress-track {
-      height: 11px;
-      margin: 20px 0 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 99px;
-      background: #24242a;
-    }
+    .rupee-estimate { margin: 7px 0 0; color: var(--gold); font-size: .86rem; font-weight: 800; }
+    .progress-track { height: 11px; margin: 18px 0 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.07); border-radius: 99px; background: #24242a; }
     .progress-fill {
       width: 0;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, var(--red) 0%, var(--gold) 58%, var(--green) 100%);
+      background: linear-gradient(90deg, var(--red), var(--gold) 58%, var(--green));
       box-shadow: 0 0 16px rgba(255,23,68,.45);
       transition: width .8s cubic-bezier(.2,.8,.2,1);
     }
-    .progress-caption { display: flex; justify-content: space-between; color: var(--muted); font-size: .74rem; }
+    .progress-caption { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; }
     .progress-caption strong { color: var(--white); }
-
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 29px 0 13px; }
-    .section-heading h2 { margin: 0; font-size: 1.12rem; letter-spacing: -.025em; }
-    .section-heading p { margin: 0; color: var(--muted); font-size: .75rem; }
-    .earn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .earn-card { display: flex; min-height: 260px; flex-direction: column; padding: 19px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 28px 0 13px; }
+    .section-heading h2 { margin: 0; font-size: 1.13rem; letter-spacing: -.025em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: .73rem; text-align: right; }
+    .earn-grid, .reward-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .earn-card { display: flex; min-height: 260px; flex-direction: column; padding: 18px; }
     .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .icon-box {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      flex: 0 0 auto;
-      place-items: center;
-      border: 1px solid rgba(255,23,68,.2);
-      border-radius: 13px;
-      background: rgba(255,23,68,.09);
-      font-size: 1.2rem;
-    }
-    .reward {
-      padding: 7px 9px;
-      border-radius: 9px;
-      background: rgba(255,214,0,.09);
-      color: var(--gold);
-      font-size: .69rem;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-    .earn-card h3 { margin: 16px 0 6px; font-size: 1rem; letter-spacing: -.02em; }
-    .earn-card .description { min-height: 38px; margin: 0 0 17px; color: var(--muted); font-size: .8rem; line-height: 1.55; }
-    .card-action { width: 100%; margin-top: auto; }
-    .subtle-status { margin-top: 9px; color: var(--muted); font-size: .7rem; text-align: center; }
-
+    .icon-box { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(255,23,68,.2); border-radius: 13px; background: rgba(255,23,68,.09); font-size: 1.2rem; }
+    .reward { padding: 7px 9px; border-radius: 9px; background: rgba(255,214,0,.09); color: var(--gold); font-size: .67rem; font-weight: 900; white-space: nowrap; }
+    .earn-card h3 { margin: 15px 0 6px; font-size: 1rem; letter-spacing: -.02em; }
+    .description { min-height: 38px; margin: 0 0 15px; color: var(--muted); font-size: .78rem; line-height: 1.55; }
     .btn {
       display: inline-flex;
       min-height: 46px;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 0 15px;
+      padding: 0 14px;
       border: 1px solid transparent;
       border-radius: 12px;
       background: linear-gradient(110deg, #ff1744, #d90032);
       box-shadow: 0 8px 22px rgba(255,23,68,.18);
       color: #fff;
       cursor: pointer;
-      font-size: .75rem;
+      font-size: .73rem;
       font-weight: 900;
-      letter-spacing: .045em;
+      letter-spacing: .04em;
       text-align: center;
       text-decoration: none;
       transition: transform .18s ease, filter .18s ease, opacity .18s ease;
@@ -213,55 +209,45 @@
     .btn:hover:not(:disabled) { filter: brightness(1.13); transform: translateY(-1px); }
     .btn:active:not(:disabled) { transform: translateY(1px) scale(.99); }
     .btn:disabled { cursor: not-allowed; opacity: .48; box-shadow: none; }
-    .btn.secondary { border-color: var(--line); background: var(--panel-raised); box-shadow: none; color: var(--white); }
+    .btn.secondary { border-color: var(--line); background: var(--raised); box-shadow: none; color: var(--white); }
     .btn.gold { background: linear-gradient(110deg, #ffd600, #ff9f0a); box-shadow: 0 8px 22px rgba(255,214,0,.14); color: #15120a; }
     .btn.success { border-color: rgba(46,229,157,.25); background: rgba(46,229,157,.08); color: var(--green); box-shadow: none; }
-
-    .spin-stage {
-      display: grid;
-      min-height: 75px;
-      place-items: center;
-      margin: 0 0 14px;
-      border: 1px dashed rgba(255,214,0,.2);
-      border-radius: 13px;
-      background: radial-gradient(circle, rgba(255,214,0,.08), transparent 72%);
-      color: var(--gold);
-      font-size: 1.35rem;
-      font-weight: 950;
-      letter-spacing: .02em;
-    }
-    .spin-stage.spinning { animation: slot .16s linear infinite; }
-    .spin-count { margin: 0 0 12px; color: var(--muted); font-size: .72rem; text-align: center; }
-
-    .trivia-options { display: grid; gap: 7px; margin: 0 0 12px; }
-    .trivia-option {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(255,255,255,.02);
-      color: #dedee4;
-      cursor: pointer;
-      font-size: .75rem;
-      line-height: 1.35;
-    }
-    .trivia-option:has(input:checked) { border-color: rgba(255,23,68,.6); background: rgba(255,23,68,.08); }
-    .trivia-option input { accent-color: var(--red); }
-    .trivia-card { min-height: 355px; }
-    .trivia-question { margin: 9px 0 11px; color: #e9e9ee; font-size: .78rem; line-height: 1.5; }
+    .card-action { width: 100%; margin-top: auto; }
+    .subtle-status { margin-top: 9px; color: var(--muted); font-size: .69rem; text-align: center; }
+    .streak-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 10px 0 14px; }
+    .streak-day { padding: 8px 2px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.025); color: var(--muted); text-align: center; }
+    .streak-day b { display: block; font-size: .56rem; letter-spacing: .03em; }
+    .streak-day span { display: block; margin-top: 5px; font-size: .9rem; }
+    .streak-day.current { border-color: rgba(255,214,0,.55); background: rgba(255,214,0,.08); color: var(--gold); box-shadow: 0 0 15px rgba(255,214,0,.08); }
+    .streak-day.claimed { border-color: rgba(46,229,157,.24); color: var(--green); }
+    .wheel-wrap { position: relative; display: grid; width: min(100%, 198px); aspect-ratio: 1; place-items: center; margin: 8px auto 10px; }
+    .wheel-pointer { position: absolute; z-index: 2; top: -3px; left: 50%; width: 0; height: 0; transform: translateX(-50%); border-right: 12px solid transparent; border-left: 12px solid transparent; border-top: 22px solid var(--gold); filter: drop-shadow(0 0 7px rgba(255,214,0,.55)); }
+    #spinWheel { width: 100%; height: 100%; border: 4px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 24px rgba(255,23,68,.13), inset 0 0 14px rgba(0,0,0,.3); transition: transform 4.4s cubic-bezier(.12,.72,.08,1); }
+    .spin-count { margin: 0 0 10px; color: var(--muted); font-size: .7rem; text-align: center; }
+    .scratch-wrap { position: relative; height: 128px; margin: 6px 0 12px; overflow: hidden; border: 1px solid rgba(255,214,0,.24); border-radius: 14px; background: radial-gradient(circle at center, rgba(255,214,0,.12), rgba(255,23,68,.06)); }
+    .scratch-reveal { display: grid; height: 100%; place-items: center; color: var(--gold); font-size: 1.18rem; font-weight: 950; text-align: center; }
+    #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    #scratchCanvas.disabled { pointer-events: none; }
+    .arena { position: relative; height: 190px; margin: 4px 0 12px; overflow: hidden; border: 1px solid rgba(255,23,68,.22); border-radius: 15px; background: radial-gradient(ellipse, rgba(255,23,68,.1), transparent 68%), repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(255,255,255,.025) 32px), repeating-linear-gradient(90deg, transparent, transparent 31px, rgba(255,255,255,.025) 32px), #0c0c11; }
+    .aim-target { position: absolute; display: grid; width: 43px; height: 43px; place-items: center; transform: translate(-50%,-50%); border: 2px solid #ff9aae; border-radius: 50%; background: radial-gradient(circle, #fff 0 9%, #ff1744 11% 37%, rgba(255,23,68,.25) 40% 100%); box-shadow: 0 0 20px rgba(255,23,68,.9); cursor: crosshair; }
+    .aim-target::after { position: absolute; inset: -8px; border: 1px solid rgba(255,23,68,.65); border-radius: 50%; content: ""; }
+    .aim-target[hidden] { display: none; }
+    .aim-score { display: flex; justify-content: space-between; margin: 0 0 9px; color: var(--muted); font-size: .73rem; }
     .app-card { background: radial-gradient(ellipse at 100% 0%, rgba(255,23,68,.12), transparent 60%), var(--panel); }
-
-    .redeem-card { margin-top: 29px; padding: 22px; }
-    .redeem-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .redeem-header h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.04em; }
-    .redeem-header p { margin: 7px 0 0; color: var(--muted); font-size: .82rem; }
-    .reload-amount { color: var(--gold); font-size: 1.45rem; font-weight: 950; white-space: nowrap; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; margin: 20px 0 14px; }
+    .page-panel[hidden] { display: none; }
+    .redeem-intro { margin: 0 0 16px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+    .reward-card { padding: 17px; }
+    .reward-card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .reward-cost { color: var(--gold); font-size: .75rem; font-weight: 900; }
+    .reward-card p { margin: 8px 0 14px; color: var(--muted); font-size: .75rem; }
+    .reward-card .btn { width: 100%; }
+    .redeem-form-card { margin-top: 15px; padding: 20px; }
+    .redeem-form-card h3 { margin: 0 0 5px; font-size: 1rem; }
+    .form-note, .fine-print { margin: 5px 0 14px; color: var(--muted); font-size: .73rem; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 12px; margin: 16px 0 14px; }
     .field { display: grid; gap: 7px; }
     .field label { color: #c8c8d0; font-size: .7rem; font-weight: 750; }
-    .field select, .field input {
+    .field input, .field select {
       width: 100%;
       min-height: 46px;
       padding: 0 12px;
@@ -271,47 +257,84 @@
       color: var(--white);
     }
     .field input::placeholder { color: #696973; }
-    .redeem-button { width: 100%; min-height: 52px; font-size: .78rem; }
-    .fine-print { margin: 12px 0 0; color: var(--muted); font-size: .68rem; line-height: 1.5; text-align: center; }
-    .alert {
-      display: none;
-      margin: 0 0 18px;
-      padding: 12px 14px;
-      border: 1px solid rgba(255,23,68,.35);
-      border-radius: 12px;
-      background: rgba(255,23,68,.09);
-      color: #ffb4c3;
-      font-size: .8rem;
-      line-height: 1.5;
-    }
+    .redeem-button { width: 100%; min-height: 51px; }
+    .fine-print { margin: 11px 0 0; text-align: center; }
+    .alert { display: none; margin: 0 0 16px; padding: 12px 14px; border: 1px solid rgba(255,23,68,.35); border-radius: 12px; background: rgba(255,23,68,.09); color: #ffb4c3; font-size: .8rem; line-height: 1.5; }
     .alert.visible { display: block; }
-    .claim-note { margin-top: 12px; color: var(--green); font-size: .78rem; text-align: center; }
-    footer { padding: 20px 0 28px; color: #777780; font-size: .68rem; text-align: center; }
-
+    .claim-history { margin-top: 22px; }
+    .claim-history h3 { margin: 0 0 12px; font-size: 1rem; }
+    .claim-list { display: grid; gap: 9px; }
+    .claim-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .claim-row strong { display: block; font-size: .78rem; }
+    .claim-row small { display: block; margin-top: 4px; color: var(--muted); font-size: .67rem; }
+    .pending-badge { flex: 0 0 auto; padding: 6px 8px; border-radius: 99px; background: rgba(255,214,0,.1); color: var(--gold); font-size: .64rem; font-weight: 900; }
+    .empty-history { padding: 18px; border: 1px dashed var(--line); border-radius: 13px; color: var(--muted); font-size: .76rem; text-align: center; }
+    .invite-card { padding: 21px; }
+    .invite-card h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.03em; }
+    .invite-card p { color: var(--muted); font-size: .83rem; line-height: 1.6; }
+    .invite-link { display: block; overflow-wrap: anywhere; margin: 16px 0; padding: 13px; border: 1px solid rgba(255,214,0,.2); border-radius: 12px; background: rgba(255,214,0,.045); color: var(--gold); font-size: .8rem; }
+    .invite-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .invite-tag { margin-top: 14px; color: var(--muted); font-size: .71rem; }
+    .bottom-nav {
+      position: fixed;
+      z-index: 5;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      width: min(100%, 560px);
+      margin-inline: auto;
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      border: 1px solid rgba(255,255,255,.1);
+      border-bottom: 0;
+      border-radius: 18px 18px 0 0;
+      background: rgba(13,13,17,.92);
+      box-shadow: 0 -12px 36px rgba(0,0,0,.35);
+      backdrop-filter: blur(18px);
+    }
+    .nav-tab { display: grid; min-height: 53px; place-items: center; gap: 2px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); cursor: pointer; font-size: .63rem; font-weight: 900; letter-spacing: .11em; }
+    .nav-tab span { font-size: 1.1rem; }
+    .nav-tab[aria-selected="true"] { border-color: rgba(255,23,68,.2); background: rgba(255,23,68,.09); color: var(--white); }
+    .nav-tab[aria-selected="true"] span { filter: drop-shadow(0 0 7px rgba(255,23,68,.75)); }
+    footer { padding: 10px 0 20px; color: #777780; font-size: .67rem; text-align: center; }
+    dialog { width: min(420px, calc(100% - 28px)); padding: 0; border: 1px solid var(--line); border-radius: 19px; background: #111116; color: var(--white); box-shadow: 0 25px 80px rgba(0,0,0,.65); }
+    dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(5px); }
+    .dialog-inner { padding: 21px; }
+    .dialog-inner h2 { margin: 0 0 16px; font-size: 1.15rem; }
+    .avatar-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+    .avatar-choice { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); cursor: pointer; font-size: 1.25rem; }
+    .avatar-choice[aria-pressed="true"] { border-color: var(--red); background: rgba(255,23,68,.12); }
+    .dialog-actions { display: flex; gap: 9px; }
+    .dialog-actions .btn { flex: 1; }
+    #confettiCanvas { position: fixed; z-index: 10; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     @keyframes pulse { 50% { opacity: .45; box-shadow: 0 0 4px var(--green); } }
-    @keyframes slot { 50% { transform: translateY(-2px); opacity: .7; } }
     @media (max-width: 650px) {
       .shell { width: min(100% - 26px, 500px); }
       .topbar { min-height: 68px; }
-      .brand { font-size: 1rem; letter-spacing: .09em; }
+      .brand { font-size: .94rem; letter-spacing: .075em; }
       .brand-mark { margin-right: 4px; }
-      .points-pill { min-height: 39px; padding: 0 11px; font-size: .73rem; }
-      main { padding-top: 27px; }
-      .progress-card, .redeem-card { padding: 18px; }
-      .earn-grid { grid-template-columns: 1fr; gap: 11px; }
+      .icon-button { width: 38px; height: 38px; }
+      .points-pill { min-height: 38px; gap: 5px; padding: 0 9px; font-size: .68rem; }
+      main { padding-top: 25px; }
+      .earn-grid, .reward-grid { grid-template-columns: 1fr; gap: 11px; }
       .earn-card { min-height: 0; padding: 17px; }
-      .earn-card .description { min-height: 0; }
-      .trivia-card { min-height: 0; }
+      .description { min-height: 0; }
+      .progress-card { padding: 18px; }
       .section-heading { margin-top: 25px; }
+      .form-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 380px) {
       .shell { width: calc(100% - 20px); }
-      .brand { font-size: .88rem; }
-      .points-pill { gap: 5px; padding-inline: 8px; font-size: .68rem; }
-      .goal-tag { padding: 6px 7px; font-size: .62rem; }
+      .brand { font-size: .82rem; }
+      .points-pill { font-size: .62rem; }
+      .header-actions { gap: 5px; }
+      .icon-button { width: 34px; height: 36px; }
+      .profile-copy strong { max-width: 140px; }
       .progress-top { gap: 8px; }
-      .reload-amount { font-size: 1.2rem; }
-      .redeem-header h2 { font-size: 1.13rem; }
+      .goal-tag { padding: 6px 7px; font-size: .61rem; }
+      .invite-actions { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -322,105 +345,198 @@
   <div class="shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="PulsePlay LK home"><span class="brand-mark">◆</span>PULSE<span>PLAY LK</span></a>
-      <div class="points-pill" id="pointsPill" aria-live="polite">🪙 <span id="pointsValue">0</span> PTS</div>
+      <div class="header-actions">
+        <button class="icon-button" id="soundToggle" type="button" aria-label="Mute sounds" title="Mute sounds">🔊</button>
+        <div class="points-pill" id="pointsPill" aria-live="polite">🪙 <span id="pointsValue">0</span> PTS</div>
+      </div>
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="heroTitle">
-        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Your daily drop is live</div>
-        <h1 id="heroTitle">Play more.<br><span class="accent">Reload faster.</span></h1>
-        <p>Stack points with the squad. Turn your grind into reload credit.</p>
-      </section>
-
       <div class="alert" id="storageAlert" role="alert"></div>
+      <section class="page-panel" id="earnPanel" aria-labelledby="heroTitle">
+        <div class="hero">
+          <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Your daily drop is live</div>
+          <h1 id="heroTitle">PLAY. EARN.<br><span class="accent">LEVEL UP.</span></h1>
+          <p>Stack points with the squad. Make every session count.</p>
+        </div>
 
-      <section class="card progress-card" aria-labelledby="progressTitle">
-        <div class="progress-top">
-          <div>
-            <p class="section-label">Your next reward</p>
-            <h2 id="progressTitle">Rs. 100 Instant Mobile Reload</h2>
+        <div class="profile-strip">
+          <div class="avatar-badge" id="profileAvatar" aria-hidden="true">🎮</div>
+          <div class="profile-copy"><strong id="profileName">PLAYER</strong><small>CYBER GAMER ID</small></div>
+          <button class="profile-edit" id="editProfileButton" type="button">EDIT ID</button>
+        </div>
+
+        <section class="card progress-card" aria-labelledby="progressTitle">
+          <div class="progress-top">
+            <div>
+              <p class="section-label">Your next reward</p>
+              <h2 id="progressTitle">Rs. 100 Mobile Reload</h2>
+              <p class="rupee-estimate" id="rupeeEstimate">≈ Rs. 0.00 value</p>
+            </div>
+            <div class="goal-tag">1,000 PTS</div>
           </div>
-          <div class="goal-tag">1,000 PTS</div>
-        </div>
-        <div class="progress-track" role="progressbar" aria-label="Progress toward a Rs. 100 mobile reload" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="progressBar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="progress-caption"><span><strong id="progressPoints">0</strong> / 1,000 PTS</span><span id="progressPercent">0% complete</span></div>
-      </section>
+          <div class="progress-track" id="progressBar" role="progressbar" aria-label="Progress toward a Rs. 100 mobile reload" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-caption"><span><strong id="progressPoints">0</strong> / 1,000 PTS</span><span id="progressPercent">0% complete</span></div>
+        </section>
 
-      <section aria-labelledby="earnTitle">
         <div class="section-heading">
-          <div><p class="section-label">Daily missions</p><h2 id="earnTitle">Earn your points</h2></div>
+          <div><p class="section-label">Daily missions</p><h2>Earn your points</h2></div>
           <p>Fresh limits every day</p>
         </div>
         <div class="earn-grid">
           <article class="card earn-card">
-            <div class="card-head"><div class="icon-box" aria-hidden="true">☀️</div><div class="reward">+25 PTS</div></div>
-            <h3>Daily Check-In</h3>
-            <p class="description">Drop in today and keep your PulsePlay streak alive.</p>
-            <button class="btn card-action" id="checkinButton" type="button">CLAIM DAILY POINTS</button>
-            <div class="subtle-status" id="checkinStatus">One claim per day</div>
+            <div class="card-head"><div class="icon-box" aria-hidden="true">⚡</div><div class="reward">+25 TO +100 PTS</div></div>
+            <h3>7-Day Cyber Streak</h3>
+            <p class="description">Show up daily and build your streak bonus.</p>
+            <div class="streak-days" id="streakDays" aria-label="Seven day streak progress"></div>
+            <button class="btn gold card-action" id="streakButton" type="button">CLAIM TODAY'S STREAK</button>
+            <div class="subtle-status" id="streakStatus">One claim per calendar day</div>
           </article>
 
           <article class="card earn-card">
-            <div class="card-head"><div class="icon-box" aria-hidden="true">🎰</div><div class="reward">UP TO +50 PTS</div></div>
-            <h3>PulsePlay Lucky Spin</h3>
-            <p class="description">Take a shot at the daily point jackpot.</p>
-            <div class="spin-stage" id="spinResult" aria-live="polite">SPIN TO WIN</div>
+            <div class="card-head"><div class="icon-box" aria-hidden="true">🎡</div><div class="reward">+10 TO +50 PTS</div></div>
+            <h3>Cyber Spin Wheel</h3>
+            <p class="description">Take your shot at today's point drop.</p>
+            <div class="wheel-wrap"><span class="wheel-pointer" aria-hidden="true"></span><canvas id="spinWheel" width="240" height="240" aria-label="Spin wheel"></canvas></div>
             <div class="spin-count" id="spinCount">3 spins remaining today</div>
             <button class="btn gold card-action" id="spinButton" type="button">🎲 SPIN NOW</button>
           </article>
 
-          <article class="card earn-card trivia-card">
-            <div class="card-head"><div class="icon-box" aria-hidden="true">🧠</div><div class="reward">+30 / +10 PTS</div></div>
-            <h3>Esports Trivia</h3>
-            <p class="trivia-question" id="triviaQuestion"></p>
-            <form id="triviaForm">
-              <div class="trivia-options" id="triviaOptions"></div>
-              <button class="btn card-action" id="triviaButton" type="submit">LOCK IN ANSWER</button>
-            </form>
-            <div class="subtle-status" id="triviaStatus">Correct: +30 · Participate: +10</div>
+          <article class="card earn-card">
+            <div class="card-head"><div class="icon-box" aria-hidden="true">🎟️</div><div class="reward">+15 TO +40 PTS</div></div>
+            <h3>Neon Scratch &amp; Win</h3>
+            <p class="description">Scratch the card with a finger or mouse to reveal your points.</p>
+            <div class="scratch-wrap">
+              <div class="scratch-reveal" id="scratchReveal">YOUR PRIZE<br>IS WAITING</div>
+              <canvas id="scratchCanvas" class="disabled" width="640" height="256" aria-label="Scratch to reveal your prize"></canvas>
+            </div>
+            <button class="btn card-action" id="scratchButton" type="button">START SCRATCH CARD</button>
+            <div class="subtle-status" id="scratchStatus">2 cards available today</div>
+          </article>
+
+          <article class="card earn-card">
+            <div class="card-head"><div class="icon-box" aria-hidden="true">🎯</div><div class="reward">UP TO +40 PTS</div></div>
+            <h3>Headshot Reflex Arena</h3>
+            <p class="description">Tap glowing targets as fast as you can. 15 seconds. One run per day.</p>
+            <div class="aim-score"><span id="aimTimer">15.0s</span><span>Hits: <b id="aimScore">0</b> / 20</span></div>
+            <div class="arena" id="aimArena"><button class="aim-target" id="aimTarget" type="button" aria-label="Hit target" hidden></button></div>
+            <button class="btn card-action" id="aimButton" type="button">START AIM TRAINER</button>
+            <div class="subtle-status" id="aimStatus">One 15-second game per day</div>
           </article>
 
           <article class="card earn-card app-card">
             <div class="card-head"><div class="icon-box" aria-hidden="true">📡</div><div class="reward">+50 PTS · ONCE</div></div>
             <h3>PulsePing LK App Bonus</h3>
-            <p class="description">Check out the No-VPN ping tool built for Sri Lankan gamers.</p>
+            <p class="description">Check out our #1 SL Ping Killer APK, built for Sri Lankan gamers.</p>
             <a class="btn secondary card-action" id="appBonusLink" href="https://pulsepinggaming.github.io/Pulsepinglk/" target="_blank" rel="noopener noreferrer">OPEN PULSEPING LK ↗</a>
             <div class="subtle-status" id="appBonusStatus">One-time bonus</div>
           </article>
         </div>
       </section>
 
-      <section class="card redeem-card" aria-labelledby="redeemTitle">
-        <div class="redeem-header">
-          <div><p class="section-label">Ready to cash in?</p><h2 id="redeemTitle">Claim your reload</h2><p>We’ll prepare your claim in WhatsApp.</p></div>
-          <div class="reload-amount">Rs. 100</div>
+      <section class="page-panel" id="redeemPanel" aria-labelledby="redeemTitle" hidden>
+        <div class="section-heading">
+          <div><p class="section-label">Your points, your rewards</p><h2 id="redeemTitle">Redeem rewards</h2></div>
+          <p>Claims are sent through WhatsApp</p>
         </div>
-        <form id="redeemForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="network">Mobile network</label>
-              <select id="network" name="network" required>
-                <option value="Dialog">Dialog</option>
-                <option value="Mobitel">Mobitel</option>
-                <option value="Hutch">Hutch</option>
-                <option value="Airtel">Airtel</option>
-              </select>
+        <p class="redeem-intro">Choose a reward and add its delivery details. Your points are deducted when you create a claim; each request is recorded as pending.</p>
+        <div class="reward-grid">
+          <article class="card reward-card">
+            <div class="icon-box" aria-hidden="true">📱</div>
+            <h3>Rs. 100 Mobile Reload</h3><div class="reward-cost">1,000 PTS</div>
+            <p>Dialog · Mobitel · Hutch · Airtel</p>
+            <button class="btn secondary reward-select" data-reward="reload100" type="button">SELECT REWARD</button>
+          </article>
+          <article class="card reward-card">
+            <div class="icon-box" aria-hidden="true">💳</div>
+            <h3>Rs. 200 Mobile Reload</h3><div class="reward-cost">1,900 PTS</div>
+            <p>Dialog · Mobitel · Hutch · Airtel</p>
+            <button class="btn secondary reward-select" data-reward="reload200" type="button">SELECT REWARD</button>
+          </article>
+          <article class="card reward-card">
+            <div class="icon-box" aria-hidden="true">💎</div>
+            <h3>Free Fire 100 Diamonds</h3><div class="reward-cost">1,500 PTS</div>
+            <p>Enter your Free Fire player UID.</p>
+            <button class="btn secondary reward-select" data-reward="diamonds" type="button">SELECT REWARD</button>
+          </article>
+        </div>
+
+        <section class="card redeem-form-card" aria-labelledby="selectedRewardTitle">
+          <h3 id="selectedRewardTitle">Select a reward to continue</h3>
+          <p class="form-note" id="selectedRewardNote">Your available balance: <strong id="redeemBalance">0 PTS</strong></p>
+          <form id="redeemForm">
+            <div class="form-grid" id="reloadFields" hidden>
+              <div class="field">
+                <label for="network">Mobile network</label>
+                <select id="network" name="network">
+                  <option value="Dialog">Dialog</option><option value="Mobitel">Mobitel</option>
+                  <option value="Hutch">Hutch</option><option value="Airtel">Airtel</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mobile">Sri Lankan mobile number</label>
+                <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="07XXXXXXXX" pattern="07[0-9]{8}" maxlength="10" title="Enter a 10-digit number starting with 07">
+              </div>
             </div>
-            <div class="field">
-              <label for="mobile">Sri Lankan mobile number</label>
-              <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="07XXXXXXXX" pattern="07[0-9]{8}" maxlength="10" title="Enter a 10-digit number starting with 07" required>
+            <div class="form-grid" id="uidField" hidden>
+              <div class="field">
+                <label for="playerUid">Free Fire Player UID</label>
+                <input id="playerUid" name="playerUid" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your Player UID" pattern="[0-9]{6,15}" maxlength="15" title="Enter a UID containing 6 to 15 digits">
+              </div>
             </div>
+            <button class="btn redeem-button" id="redeemButton" type="submit" disabled>SELECT A REWARD</button>
+            <p class="fine-print">WhatsApp opens with your claim details. Rewards are manually reviewed; a pending claim is not a confirmation of fulfillment.</p>
+          </form>
+        </section>
+
+        <section class="claim-history" aria-labelledby="historyTitle">
+          <h3 id="historyTitle">Claim history</h3>
+          <div class="claim-list" id="claimList"></div>
+        </section>
+      </section>
+
+      <section class="page-panel" id="invitePanel" aria-labelledby="inviteTitle" hidden>
+        <div class="section-heading"><div><p class="section-label">Bring your squad</p><h2 id="inviteTitle">Refer &amp; earn</h2></div></div>
+        <div class="card invite-card">
+          <div class="icon-box" aria-hidden="true">🤝</div>
+          <h2>Good games are better with friends.</h2>
+          <p>Share your player link with your squad and invite them to join PulsePlay LK. Referral rewards are not enabled yet.</p>
+          <div class="invite-link" id="inviteLink"></div>
+          <div class="invite-actions">
+            <button class="btn gold" id="copyInviteButton" type="button">📋 COPY INVITE LINK</button>
+            <a class="btn secondary" id="whatsappInvite" href="#" target="_blank" rel="noopener noreferrer">SHARE ON WHATSAPP ↗</a>
           </div>
-          <button class="btn redeem-button" id="redeemButton" type="submit" disabled>💸 REDEEM Rs. 100 RELOAD (1,000 PTS)</button>
-          <p class="fine-print">WhatsApp opens with your claim details. Points are deducted when the claim is created.</p>
-          <div class="claim-note" id="claimNote" aria-live="polite"></div>
-        </form>
+          <div class="invite-tag" id="inviteStatus" aria-live="polite">Your unique player code: <strong id="playerCode"></strong></div>
+        </div>
       </section>
     </main>
-    <footer>PulsePlay LK · Play fair, keep it legendary.</footer>
+    <footer>PulsePlay LK · Play fair, keep it legendary. Rewards and claims are stored on this device.</footer>
   </div>
+
+  <nav class="bottom-nav" role="tablist" aria-label="Main navigation">
+    <button class="nav-tab" type="button" role="tab" id="earnTab" aria-controls="earnPanel" aria-selected="true"><span>⚡</span>EARN</button>
+    <button class="nav-tab" type="button" role="tab" id="redeemTab" aria-controls="redeemPanel" aria-selected="false"><span>🎁</span>REDEEM</button>
+    <button class="nav-tab" type="button" role="tab" id="inviteTab" aria-controls="invitePanel" aria-selected="false"><span>🫂</span>INVITE</button>
+  </nav>
+
+  <dialog id="profileDialog" aria-labelledby="profileDialogTitle">
+    <form class="dialog-inner" id="profileForm">
+      <h2 id="profileDialogTitle">Customize Gamer ID</h2>
+      <div class="field">
+        <label for="nicknameInput">Cyber Gamer Nickname</label>
+        <input id="nicknameInput" name="nickname" maxlength="16" autocomplete="nickname" placeholder="Your gamer name" required>
+      </div>
+      <p class="section-label" style="margin-top:17px">Choose your avatar</p>
+      <div class="avatar-picker" id="avatarPicker" role="group" aria-label="Choose an avatar"></div>
+      <div class="dialog-actions">
+        <button class="btn secondary" id="cancelProfile" type="button">CANCEL</button>
+        <button class="btn gold" type="submit">SAVE GAMER ID</button>
+      </div>
+    </form>
+  </dialog>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <script>
     (() => {
@@ -428,78 +544,92 @@
 
       const STORAGE_KEY = "pulseplay-lk-rewards-v1";
       const DAILY_SPINS = 3;
+      const DAILY_SCRATCHES = 2;
       const SPIN_PRIZES = [10, 15, 25, 35, 50];
-      const trivia = [
-        {
-          question: "In Free Fire, which shotgun is famous for its close-range double-shot burst?",
-          options: ["M1887", "AWM", "M4A1"],
-          answer: 0
-        },
-        {
-          question: "What usually helps give a player a lower ping to a game server?",
-          options: ["Choosing a geographically closer server", "Increasing screen brightness", "Using a larger character skin"],
-          answer: 0
-        },
-        {
-          question: "In a standard four-player battle royale squad, how many teammates are on your side besides you?",
-          options: ["One", "Two", "Three"],
-          answer: 2
-        },
-        {
-          question: "Which PUBG Mobile weapon is a bolt-action sniper rifle?",
-          options: ["Kar98k", "UZI", "M416"],
-          answer: 0
-        },
-        {
-          question: "What does a stable, low-latency connection mainly improve in a mobile shooter?",
-          options: ["How quickly your actions reach the game server", "The phone's storage space", "The game's install size"],
-          answer: 0
-        },
-        {
-          question: "In Free Fire, what is the M1887 best known for?",
-          options: ["Heavy close-range damage", "Long-range healing", "Throwing smoke"],
-          answer: 0
-        },
-        {
-          question: "When playing a squad match, what is a good way to help your teammates?",
-          options: ["Share enemy locations with pings", "Ignore all map markers", "Split up at the end of the match"],
-          answer: 0
-        }
-      ];
-
+      const SCRATCH_PRIZES = [15, 25, 40];
+      const REWARDS = {
+        reload100: { title: "Rs. 100 Mobile Reload", points: 1000, kind: "reload" },
+        reload200: { title: "Rs. 200 Mobile Reload", points: 1900, kind: "reload" },
+        diamonds: { title: "Free Fire 100 Diamonds", points: 1500, kind: "uid" }
+      };
+      const AVATARS = ["🎮", "👾", "🐉", "🦊", "🐼", "🐺", "🦁", "🤖", "⚡", "🔥"];
       const $ = (id) => document.getElementById(id);
       const alertBox = $("storageAlert");
       let state = loadState();
+      let selectedReward = "";
       let busySpinning = false;
+      let activeAvatar = state.avatar;
+      let audioContext;
+      let scratchActive = state.scratchDate === todayKey() && state.scratchPendingPrize > 0;
+      let scratchPrize = scratchActive ? state.scratchPendingPrize : 0;
+      let scratchFinished = false;
+      let scratchStrokeCount = 0;
+      let aimInterval = 0;
+      let aimRunning = false;
+      let aimScore = 0;
+      let confettiFrame = 0;
+      let confettiParticles = [];
 
       function todayKey() {
         const now = new Date();
-        const month = String(now.getMonth() + 1).padStart(2, "0");
-        const day = String(now.getDate()).padStart(2, "0");
-        return `${now.getFullYear()}-${month}-${day}`;
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      }
+
+      function yesterdayKey() {
+        const date = new Date();
+        date.setDate(date.getDate() - 1);
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      }
+
+      function randomId() {
+        const bytes = new Uint32Array(2);
+        if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+        else { bytes[0] = Math.floor(Math.random() * 0xffffffff); bytes[1] = Math.floor(Math.random() * 0xffffffff); }
+        return `${bytes[0].toString(36)}${bytes[1].toString(36)}`.toUpperCase().slice(0, 8);
       }
 
       function emptyState() {
-        return { points: 0, checkinDate: "", spinsDate: "", spinsToday: 0, triviaDate: "", appBonus: false, claims: [] };
+        return {
+          points: 0, checkinDate: "", spinsDate: "", spinsToday: 0, spinLastPrize: 0,
+          appBonus: false, claims: [], streakDay: 0, streakDate: "",
+          scratchDate: "",           scratchesToday: 0, scratchLastPrize: 0, scratchPendingPrize: 0,
+          aimDate: "", aimFinished: false, aimLastPoints: 0,
+          nickname: "PLAYER", avatar: "🎮", muted: false, playerId: randomId()
+        };
       }
 
       function loadState() {
+        const fresh = emptyState();
         try {
           const saved = localStorage.getItem(STORAGE_KEY);
-          if (!saved) return emptyState();
+          if (!saved) return fresh;
           const parsed = JSON.parse(saved);
           if (!parsed || typeof parsed !== "object" || !Number.isSafeInteger(parsed.points) || parsed.points < 0 ||
               !Array.isArray(parsed.claims) || typeof parsed.appBonus !== "boolean") {
             throw new Error("Saved rewards data has an invalid format.");
           }
+          const legacyClaimedToday = parsed.checkinDate === todayKey() && !parsed.streakDate;
           return {
-            ...emptyState(),
+            ...fresh,
             ...parsed,
-            spinsToday: Number.isInteger(parsed.spinsToday) && parsed.spinsToday >= 0 && parsed.spinsToday <= DAILY_SPINS ? parsed.spinsToday : 0
+            spinsToday: Number.isInteger(parsed.spinsToday) && parsed.spinsToday >= 0 && parsed.spinsToday <= DAILY_SPINS ? parsed.spinsToday : 0,
+            spinLastPrize: SPIN_PRIZES.includes(parsed.spinLastPrize) ? parsed.spinLastPrize : 0,
+            scratchesToday: Number.isInteger(parsed.scratchesToday) && parsed.scratchesToday >= 0 && parsed.scratchesToday <= DAILY_SCRATCHES ? parsed.scratchesToday : 0,
+            scratchPendingPrize: SCRATCH_PRIZES.includes(parsed.scratchPendingPrize) ? parsed.scratchPendingPrize : 0,
+            streakDate: typeof parsed.streakDate === "string" && parsed.streakDate ? parsed.streakDate : (legacyClaimedToday ? todayKey() : ""),
+            streakDay: Number.isInteger(parsed.streakDay) && parsed.streakDay >= 0 && parsed.streakDay <= 7
+              ? parsed.streakDay : (legacyClaimedToday ? 1 : 0),
+            aimFinished: typeof parsed.aimFinished === "boolean" ? parsed.aimFinished : false,
+            aimLastPoints: Number.isInteger(parsed.aimLastPoints) && parsed.aimLastPoints >= 0 && parsed.aimLastPoints <= 40 ? parsed.aimLastPoints : 0,
+            nickname: typeof parsed.nickname === "string" && parsed.nickname.trim() ? parsed.nickname.trim().slice(0, 16) : fresh.nickname,
+            avatar: AVATARS.includes(parsed.avatar) ? parsed.avatar : fresh.avatar,
+            muted: typeof parsed.muted === "boolean" ? parsed.muted : fresh.muted,
+            playerId: typeof parsed.playerId === "string" && /^[A-Z0-9]{6,8}$/.test(parsed.playerId) ? parsed.playerId : fresh.playerId,
+            claims: parsed.claims.filter((claim) => typeof claim === "string" || (claim && typeof claim === "object"))
           };
         } catch (error) {
-          showError(`Could not read saved points: ${error.message} Your rewards will not be reliable until browser storage is available.`);
-          return emptyState();
+          showError(`Could not read saved points: ${error.message} Your rewards may not be reliable until browser storage is available.`);
+          return fresh;
         }
       }
 
@@ -514,12 +644,12 @@
           alertBox.classList.remove("visible");
           return true;
         } catch (error) {
-          showError(`Could not save your rewards: ${error.message} Please enable browser storage and try again.`);
+          showError(`Could not save your rewards: ${error.message} Enable browser storage and try again.`);
           return false;
         }
       }
 
-      function commit(update) {
+      function commit(update, bump = true) {
         const previous = state;
         state = { ...state, ...update };
         if (!saveState()) {
@@ -528,7 +658,16 @@
           return false;
         }
         render();
-        bumpPoints();
+        if (bump) bumpPoints();
+        return true;
+      }
+
+      function award(points, update) {
+        if (!commit({ ...update, points: state.points + points })) return false;
+        if (points > 0) {
+          playWin();
+          burstConfetti();
+        }
         return true;
       }
 
@@ -538,6 +677,60 @@
         void pill.offsetWidth;
         pill.classList.add("bump");
         window.setTimeout(() => pill.classList.remove("bump"), 350);
+      }
+
+      function streakDayToClaim() {
+        if (!state.streakDate || state.streakDate !== yesterdayKey()) return 1;
+        return state.streakDay >= 7 ? 1 : state.streakDay + 1;
+      }
+
+      function renderStreak() {
+        const today = todayKey();
+        const claimed = state.streakDate === today;
+        const nextDay = streakDayToClaim();
+        const displayDay = claimed ? state.streakDay : nextDay;
+        const days = $("streakDays");
+        days.replaceChildren();
+        for (let day = 1; day <= 7; day += 1) {
+          const tile = document.createElement("div");
+          tile.className = "streak-day";
+          if (claimed && day <= state.streakDay) tile.classList.add("claimed");
+          if (!claimed && day === nextDay) tile.classList.add("current");
+          if (claimed && day === state.streakDay) tile.classList.add("current");
+          tile.innerHTML = `<b>DAY ${day}</b><span>${claimed && day <= state.streakDay ? "✓" : day === displayDay ? "⚡" : "·"}</span>`;
+          days.append(tile);
+        }
+        $("streakButton").disabled = claimed;
+        $("streakButton").textContent = claimed ? "✅ STREAK CLAIMED TODAY" : `CLAIM DAY ${nextDay} · +${[25, 35, 50, 65, 75, 90, 100][nextDay - 1]} PTS`;
+        $("streakStatus").textContent = claimed ? "Come back tomorrow to keep your streak" : "Miss a day and your streak starts over";
+      }
+
+      function renderClaims() {
+        const list = $("claimList");
+        list.replaceChildren();
+        if (!state.claims.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-history";
+          empty.textContent = "No claims yet. Your requests will appear here.";
+          list.append(empty);
+          return;
+        }
+        [...state.claims].reverse().forEach((item) => {
+          const claim = typeof item === "string" ? { id: item, title: "Earlier reward claim", date: "", status: "Pending" } : item;
+          const row = document.createElement("div");
+          row.className = "claim-row";
+          const details = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = claim.title || "Reward claim";
+          const meta = document.createElement("small");
+          meta.textContent = `${claim.id || "Claim"}${claim.date ? ` · ${claim.date}` : ""}`;
+          details.append(title, meta);
+          const badge = document.createElement("span");
+          badge.className = "pending-badge";
+          badge.textContent = "⏳ Pending";
+          row.append(details, badge);
+          list.append(row);
+        });
       }
 
       function render() {
@@ -550,144 +743,570 @@
         $("progressPercent").textContent = `${percent}% complete`;
         $("progressFill").style.width = `${percent}%`;
         $("progressBar").setAttribute("aria-valuenow", String(progress));
-        $("redeemButton").disabled = points < 1000;
+        $("rupeeEstimate").textContent = `≈ Rs. ${(points / 10).toFixed(2)} value`;
+        $("redeemBalance").textContent = `${points.toLocaleString()} PTS`;
 
-        const checkedIn = state.checkinDate === today;
-        $("checkinButton").disabled = checkedIn;
-        $("checkinButton").textContent = checkedIn ? "✅ CHECKED IN TODAY" : "CLAIM DAILY POINTS";
-        $("checkinButton").classList.toggle("success", checkedIn);
-        $("checkinStatus").textContent = checkedIn ? "Come back tomorrow for +25 PTS" : "One claim per day";
-
+        renderStreak();
         const spins = state.spinsDate === today ? state.spinsToday : 0;
-        $("spinCount").textContent = `${DAILY_SPINS - spins} ${DAILY_SPINS - spins === 1 ? "spin" : "spins"} remaining today`;
+        const spinStatus = `${DAILY_SPINS - spins} ${DAILY_SPINS - spins === 1 ? "spin" : "spins"} remaining today`;
+        $("spinCount").textContent = state.spinLastPrize && state.spinsDate === today
+          ? `${spinStatus} · Last +${state.spinLastPrize} PTS`
+          : spinStatus;
         $("spinButton").disabled = spins >= DAILY_SPINS || busySpinning;
 
-        const questionIndex = Math.floor(new Date(`${today}T00:00:00`).getTime() / 86400000) % trivia.length;
-        const question = trivia[questionIndex];
-        $("triviaQuestion").textContent = question.question;
-        const options = $("triviaOptions");
-        options.replaceChildren();
-        question.options.forEach((option, index) => {
-          const label = document.createElement("label");
-          label.className = "trivia-option";
-          const input = document.createElement("input");
-          input.type = "radio";
-          input.name = "triviaAnswer";
-          input.value = String(index);
-          input.required = true;
-          const text = document.createElement("span");
-          text.textContent = option;
-          label.append(input, text);
-          options.append(label);
-        });
-        const triviaDone = state.triviaDate === today;
-        $("triviaButton").disabled = triviaDone;
-        $("triviaButton").textContent = triviaDone ? "✅ ANSWERED TODAY" : "LOCK IN ANSWER";
-        $("triviaStatus").textContent = triviaDone ? "Daily trivia complete — new question tomorrow" : "Correct: +30 · Participate: +10";
+        const scratchCount = state.scratchDate === today ? state.scratchesToday : 0;
+        $("scratchButton").disabled = scratchCount >= DAILY_SCRATCHES || scratchActive;
+        $("scratchButton").textContent = scratchCount >= DAILY_SCRATCHES ? "✅ DAILY CARDS COMPLETE" : scratchActive ? "SCRATCH TO REVEAL" : "START SCRATCH CARD";
+        $("scratchStatus").textContent = scratchCount >= DAILY_SCRATCHES
+          ? `Today's cards complete · last win +${state.scratchLastPrize} PTS`
+          : `${DAILY_SCRATCHES - scratchCount} card${DAILY_SCRATCHES - scratchCount === 1 ? "" : "s"} available today${scratchCount ? ` · last win +${state.scratchLastPrize} PTS` : ""}`;
+
+        const aimDone = state.aimDate === today;
+        $("aimButton").disabled = aimDone || aimRunning;
+        $("aimButton").textContent = aimRunning ? "AIM TRAINER LIVE…" : aimDone ? "✅ DAILY GAME COMPLETE" : "START AIM TRAINER";
+        if (aimDone && !aimRunning) {
+          $("aimStatus").textContent = state.aimFinished
+            ? `Today's run complete · +${state.aimLastPoints} PTS`
+            : "Today's run was already started on this device";
+        }
 
         $("appBonusLink").classList.toggle("success", state.appBonus);
         $("appBonusStatus").textContent = state.appBonus ? "✅ +50 PTS bonus claimed" : "One-time bonus";
+        $("profileName").textContent = state.nickname;
+        $("profileAvatar").textContent = state.avatar;
+        $("soundToggle").textContent = state.muted ? "🔇" : "🔊";
+        $("soundToggle").setAttribute("aria-label", state.muted ? "Unmute sounds" : "Mute sounds");
+        $("soundToggle").title = state.muted ? "Unmute sounds" : "Mute sounds";
+
+        $("redeemButton").disabled = !selectedReward || points < (REWARDS[selectedReward] ? REWARDS[selectedReward].points : Infinity);
+        if (selectedReward && REWARDS[selectedReward]) {
+          const reward = REWARDS[selectedReward];
+          $("selectedRewardTitle").textContent = reward.title;
+          $("selectedRewardNote").innerHTML = `Cost: <strong>${reward.points.toLocaleString()} PTS</strong> · Available: <strong id="redeemBalance">${points.toLocaleString()} PTS</strong>`;
+          $("reloadFields").hidden = reward.kind !== "reload";
+          $("uidField").hidden = reward.kind !== "uid";
+          $("mobile").required = reward.kind === "reload";
+          $("playerUid").required = reward.kind === "uid";
+          $("redeemButton").textContent = points >= reward.points ? `REQUEST ${reward.title.toUpperCase()} · ${reward.points.toLocaleString()} PTS` : `NEED ${(reward.points - points).toLocaleString()} MORE PTS`;
+        } else {
+          $("selectedRewardTitle").textContent = "Select a reward to continue";
+          $("selectedRewardNote").innerHTML = `Your available balance: <strong id="redeemBalance">${points.toLocaleString()} PTS</strong>`;
+          $("reloadFields").hidden = true;
+          $("uidField").hidden = true;
+          $("mobile").required = false;
+          $("playerUid").required = false;
+          $("redeemButton").textContent = "SELECT A REWARD";
+        }
+        renderClaims();
+        renderInvite();
       }
 
-      $("checkinButton").addEventListener("click", () => {
-        if (state.checkinDate === todayKey()) return;
-        commit({ points: state.points + 25, checkinDate: todayKey() });
+      function audio() {
+        if (state.muted) return null;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioContext) audioContext = new AudioContextClass();
+        return audioContext;
+      }
+
+      function tone(frequency, duration, type, volume, delay) {
+        const context = audio();
+        if (!context) return;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        const start = context.currentTime + (delay || 0);
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(volume, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(start);
+        oscillator.stop(start + duration);
+      }
+
+      function playTick() { tone(880, .045, "square", .035, 0); }
+      function playClick() { tone(260, .065, "sine", .045, 0); }
+      function playWin() {
+        [523, 659, 784, 1047].forEach((frequency, index) => tone(frequency, .18, "triangle", .08, index * .085));
+      }
+
+      function sizeConfettiCanvas() {
+        const canvas = $("confettiCanvas");
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * ratio);
+        canvas.height = Math.floor(window.innerHeight * ratio);
+        const context = canvas.getContext("2d");
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        return context;
+      }
+
+      function burstConfetti() {
+        const canvas = $("confettiCanvas");
+        const context = sizeConfettiCanvas();
+        const colors = ["#ff1744", "#ffd600", "#35e7ff", "#b465ff", "#2ee59d", "#ffffff"];
+        const originX = window.innerWidth / 2;
+        const originY = Math.min(window.innerHeight * .42, 340);
+        confettiParticles = Array.from({ length: 110 }, () => ({
+          x: originX, y: originY, vx: (Math.random() - .5) * 11, vy: -Math.random() * 9 - 2,
+          size: Math.random() * 6 + 3, rotation: Math.random() * Math.PI,
+          spin: (Math.random() - .5) * .22, color: colors[Math.floor(Math.random() * colors.length)],
+          life: 75 + Math.floor(Math.random() * 25)
+        }));
+        cancelAnimationFrame(confettiFrame);
+        function frame() {
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles = confettiParticles.filter((particle) => particle.life > 0 && particle.y < window.innerHeight + 20);
+          confettiParticles.forEach((particle) => {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            particle.vy += .17;
+            particle.rotation += particle.spin;
+            particle.life -= 1;
+            context.save();
+            context.translate(particle.x, particle.y);
+            context.rotate(particle.rotation);
+            context.globalAlpha = Math.min(1, particle.life / 18);
+            context.fillStyle = particle.color;
+            context.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * .68);
+            context.restore();
+          });
+          if (confettiParticles.length) confettiFrame = requestAnimationFrame(frame);
+          else context.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        frame();
+      }
+
+      function drawWheel() {
+        const canvas = $("spinWheel");
+        const context = canvas.getContext("2d");
+        const center = canvas.width / 2;
+        const radius = center - 5;
+        const colors = ["#ff1744", "#ff8a00", "#ffd600", "#12b886", "#3764ff"];
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        SPIN_PRIZES.forEach((prize, index) => {
+          const start = -Math.PI / 2 + index * Math.PI * 2 / SPIN_PRIZES.length;
+          const end = start + Math.PI * 2 / SPIN_PRIZES.length;
+          context.beginPath();
+          context.moveTo(center, center);
+          context.arc(center, center, radius, start, end);
+          context.closePath();
+          context.fillStyle = colors[index];
+          context.fill();
+          context.strokeStyle = "rgba(255,255,255,.72)";
+          context.lineWidth = 2;
+          context.stroke();
+          context.save();
+          context.translate(center, center);
+          context.rotate(start + Math.PI / SPIN_PRIZES.length);
+          context.textAlign = "right";
+          context.textBaseline = "middle";
+          context.fillStyle = "#fff";
+          context.font = "900 21px system-ui, sans-serif";
+          context.shadowColor = "rgba(0,0,0,.55)";
+          context.shadowBlur = 4;
+          context.fillText(`+${prize}`, radius - 17, 0);
+          context.restore();
+        });
+        context.beginPath();
+        context.arc(center, center, 24, 0, Math.PI * 2);
+        context.fillStyle = "#101014";
+        context.fill();
+        context.strokeStyle = "#ffd600";
+        context.lineWidth = 3;
+        context.stroke();
+      }
+
+      function paintScratchOverlay() {
+        const canvas = $("scratchCanvas");
+        const context = canvas.getContext("2d");
+        context.globalCompositeOperation = "source-over";
+        const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
+        gradient.addColorStop(0, "#363641");
+        gradient.addColorStop(.5, "#666671");
+        gradient.addColorStop(1, "#303039");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.strokeStyle = "rgba(255,255,255,.11)";
+        context.lineWidth = 2;
+        for (let x = -canvas.height; x < canvas.width; x += 35) {
+          context.beginPath();
+          context.moveTo(x, 0);
+          context.lineTo(x + canvas.height, canvas.height);
+          context.stroke();
+        }
+        context.fillStyle = "#fff";
+        context.font = "900 32px system-ui, sans-serif";
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText("SCRATCH HERE", canvas.width / 2, canvas.height / 2);
+      }
+
+      function scratchedEnough() {
+        const canvas = $("scratchCanvas");
+        const context = canvas.getContext("2d");
+        const image = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        let clear = 0;
+        let total = 0;
+        for (let pixel = 3; pixel < image.length; pixel += 32) {
+          total += 1;
+          if (image[pixel] < 80) clear += 1;
+        }
+        return clear / total > .34;
+      }
+
+      function pointerPosition(event, canvas) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: (event.clientX - rect.left) * canvas.width / rect.width, y: (event.clientY - rect.top) * canvas.height / rect.height };
+      }
+
+      function beginScratch() {
+        if (scratchActive || scratchFinished) return;
+        const today = todayKey();
+        const used = state.scratchDate === today ? state.scratchesToday : 0;
+        if (used >= DAILY_SCRATCHES) return;
+        scratchPrize = SCRATCH_PRIZES[Math.floor(Math.random() * SCRATCH_PRIZES.length)];
+        scratchActive = true;
+        scratchStrokeCount = 0;
+        if (!commit({
+          scratchDate: today,
+          scratchesToday: Math.min(DAILY_SCRATCHES, used + 1),
+          scratchPendingPrize: scratchPrize
+        }, false)) {
+          scratchActive = false;
+          scratchPrize = 0;
+          $("scratchCanvas").classList.add("disabled");
+          render();
+          return;
+        }
+        $("scratchReveal").textContent = `+${scratchPrize} POINTS`;
+        $("scratchCanvas").classList.remove("disabled");
+        paintScratchOverlay();
+      }
+
+      function scratchAt(event) {
+        if (!scratchActive || scratchFinished) return;
+        const canvas = $("scratchCanvas");
+        const context = canvas.getContext("2d");
+        const point = pointerPosition(event, canvas);
+        context.globalCompositeOperation = "destination-out";
+        context.beginPath();
+        context.arc(point.x, point.y, 26, 0, Math.PI * 2);
+        context.fill();
+        scratchStrokeCount += 1;
+        if (scratchStrokeCount % 5 === 0 && scratchedEnough()) finishScratch();
+      }
+
+      function finishScratch() {
+        if (!scratchActive || scratchFinished) return;
+        scratchFinished = true;
+        scratchActive = false;
+        $("scratchCanvas").classList.add("disabled");
+        const today = todayKey();
+        award(scratchPrize, {
+          scratchDate: today,
+          scratchLastPrize: scratchPrize,
+          scratchPendingPrize: 0
+        });
+      }
+
+      function randomizeTarget() {
+        const target = $("aimTarget");
+        target.style.left = `${10 + Math.random() * 80}%`;
+        target.style.top = `${13 + Math.random() * 74}%`;
+      }
+
+      function finishAim() {
+        if (!aimRunning) return;
+        aimRunning = false;
+        window.clearInterval(aimInterval);
+        $("aimTarget").hidden = true;
+        $("aimTimer").textContent = "0.0s";
+        const points = Math.min(40, aimScore * 2);
+        $("aimStatus").textContent = `${aimScore} hits · +${points} PTS earned`;
+        commit({ points: state.points + points, aimFinished: true, aimLastPoints: points });
+        if (points > 0) {
+          playWin();
+          burstConfetti();
+        }
+      }
+
+      function startAim() {
+        if (aimRunning || state.aimDate === todayKey()) return;
+        aimRunning = true;
+        if (!commit({ aimDate: todayKey(), aimFinished: false, aimLastPoints: 0 }, false)) {
+          aimRunning = false;
+          render();
+          return;
+        }
+        aimScore = 0;
+        let remaining = 15;
+        $("aimScore").textContent = "0";
+        $("aimTimer").textContent = "15.0s";
+        $("aimStatus").textContent = "Tap each target!";
+        $("aimTarget").hidden = false;
+        randomizeTarget();
+        render();
+        const startedAt = performance.now();
+        aimInterval = window.setInterval(() => {
+          remaining = Math.max(0, 15 - (performance.now() - startedAt) / 1000);
+          $("aimTimer").textContent = `${remaining.toFixed(1)}s`;
+          if (remaining <= 0) finishAim();
+        }, 80);
+      }
+
+      function renderInvite() {
+        const link = `https://pulsepinggaming.github.io/?ref=${encodeURIComponent(state.playerId)}`;
+        const inviteMessage = `Ado! Squad එකට join වෙන්න 🔥 PulsePlay LK එකේ mini-games play කරලා points earn කරමු! My player link: ${link}`;
+        $("inviteLink").textContent = link;
+        $("playerCode").textContent = state.playerId;
+        $("whatsappInvite").href = `https://wa.me/?text=${encodeURIComponent(inviteMessage)}`;
+      }
+
+      function setTab(tab) {
+        playClick();
+        const tabs = [
+          { tab: "earnTab", panel: "earnPanel" },
+          { tab: "redeemTab", panel: "redeemPanel" },
+          { tab: "inviteTab", panel: "invitePanel" }
+        ];
+        tabs.forEach((item) => {
+          const selected = item.tab === tab;
+          $(item.tab).setAttribute("aria-selected", String(selected));
+          $(item.panel).hidden = !selected;
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function makeClaimId(existingClaims) {
+        let id;
+        const ids = existingClaims.map((claim) => typeof claim === "string" ? claim : claim.id);
+        do { id = `PP-${randomId().padStart(6, "0").slice(0, 6)}`; } while (ids.includes(id));
+        return id;
+      }
+
+      $("soundToggle").addEventListener("click", () => {
+        const previous = state;
+        state = { ...state, muted: !state.muted };
+        if (!saveState()) {
+          state = previous;
+          render();
+          return;
+        }
+        render();
+        if (!state.muted) playClick();
+      });
+
+      $("earnTab").addEventListener("click", () => setTab("earnTab"));
+      $("redeemTab").addEventListener("click", () => setTab("redeemTab"));
+      $("inviteTab").addEventListener("click", () => setTab("inviteTab"));
+
+      $("streakButton").addEventListener("click", () => {
+        if (state.streakDate === todayKey()) return;
+        const day = streakDayToClaim();
+        const points = [25, 35, 50, 65, 75, 90, 100][day - 1];
+        award(points, { streakDay: day, streakDate: todayKey() });
       });
 
       $("spinButton").addEventListener("click", () => {
         const today = todayKey();
         const spins = state.spinsDate === today ? state.spinsToday : 0;
         if (spins >= DAILY_SPINS || busySpinning) return;
+        playClick();
         busySpinning = true;
-        render();
-        const result = SPIN_PRIZES[Math.floor(Math.random() * SPIN_PRIZES.length)];
-        const stage = $("spinResult");
-        stage.classList.add("spinning");
-        let ticks = 0;
-        const interval = window.setInterval(() => {
-          stage.textContent = `+${SPIN_PRIZES[Math.floor(Math.random() * SPIN_PRIZES.length)]} PTS`;
-          ticks += 1;
-          if (ticks >= 12) {
-            window.clearInterval(interval);
-            stage.classList.remove("spinning");
-            stage.textContent = `+${result} PTS`;
-            const latestToday = todayKey();
-            const latestSpins = state.spinsDate === latestToday ? state.spinsToday : 0;
-            busySpinning = false;
-            commit({
-              points: state.points + result,
-              spinsDate: latestToday,
-              spinsToday: Math.min(DAILY_SPINS, latestSpins + 1)
-            });
-          }
-        }, 90);
-      });
-
-      $("triviaForm").addEventListener("submit", (event) => {
-        event.preventDefault();
-        const today = todayKey();
-        if (state.triviaDate === today) return;
-        const selected = $("triviaOptions").querySelector('input[name="triviaAnswer"]:checked');
-        if (!selected) {
-          $("triviaForm").reportValidity();
+        if (!commit({ spinsDate: today, spinsToday: spins + 1, spinLastPrize: 0 }, false)) {
+          busySpinning = false;
+          render();
           return;
         }
-        const questionIndex = Math.floor(new Date(`${today}T00:00:00`).getTime() / 86400000) % trivia.length;
-        const correct = Number(selected.value) === trivia[questionIndex].answer;
-        const earned = correct ? 30 : 10;
-        if (commit({ points: state.points + earned, triviaDate: today })) {
-          $("triviaStatus").textContent = correct ? "Correct call! +30 PTS added" : "Nice try — +10 PTS participation added";
+        const prizeIndex = Math.floor(Math.random() * SPIN_PRIZES.length);
+        const result = SPIN_PRIZES[prizeIndex];
+        const degrees = 360 - (prizeIndex + .5) * 360 / SPIN_PRIZES.length;
+        const wheel = $("spinWheel");
+        const currentTurns = Number(wheel.dataset.turns || 0);
+        const currentAngle = (currentTurns * 360) % 360;
+        const offset = (degrees - currentAngle + 360) % 360;
+        const target = currentTurns + 6 + (offset / 360);
+        wheel.dataset.turns = String(target);
+        wheel.style.transform = `rotate(${target * 360}deg)`;
+        let ticks = 0;
+        const ticker = window.setInterval(() => {
+          playTick();
+          ticks += 1;
+          if (ticks >= 14) window.clearInterval(ticker);
+        }, 275);
+        window.setTimeout(() => {
+          busySpinning = false;
+          award(result, { spinLastPrize: result });
+        }, 4450);
+      });
+
+      $("scratchButton").addEventListener("click", () => {
+        playClick();
+        if (scratchFinished) {
+          scratchFinished = false;
+          scratchPrize = 0;
+          $("scratchReveal").innerHTML = "YOUR PRIZE<br>IS WAITING";
+          paintScratchOverlay();
         }
+        beginScratch();
+      });
+      $("scratchCanvas").addEventListener("pointerdown", (event) => {
+        if (!scratchActive) return;
+        event.preventDefault();
+        $("scratchCanvas").setPointerCapture(event.pointerId);
+        scratchAt(event);
+      });
+      $("scratchCanvas").addEventListener("pointermove", (event) => {
+        if (scratchActive && event.buttons) {
+          event.preventDefault();
+          scratchAt(event);
+        }
+      });
+      $("scratchCanvas").addEventListener("pointerup", (event) => {
+        if (scratchActive && event.pointerId !== undefined && scratchedEnough()) finishScratch();
+      });
+
+      $("aimButton").addEventListener("click", () => { playClick(); startAim(); });
+      $("aimTarget").addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (!aimRunning || aimScore >= 20) return;
+        aimScore += 1;
+        $("aimScore").textContent = String(aimScore);
+        playTick();
+        randomizeTarget();
       });
 
       $("appBonusLink").addEventListener("click", () => {
         if (state.appBonus) return;
-        commit({ points: state.points + 50, appBonus: true });
+        award(50, { appBonus: true });
       });
 
-      function makeClaimId(existingClaims) {
-        let id;
-        do {
-          const bytes = new Uint32Array(1);
-          window.crypto.getRandomValues(bytes);
-          id = `PP-${String(bytes[0] % 1000000).padStart(6, "0")}`;
-        } while (existingClaims.includes(id));
-        return id;
-      }
+      document.querySelectorAll(".reward-select").forEach((button) => {
+        button.addEventListener("click", () => {
+          playClick();
+          selectedReward = button.dataset.reward;
+          document.querySelectorAll(".reward-select").forEach((item) => item.classList.toggle("gold", item === button));
+          $("mobile").value = "";
+          $("playerUid").value = "";
+          $("mobile").setCustomValidity("");
+          $("playerUid").setCustomValidity("");
+          render();
+          $("redeemForm").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
 
       $("redeemForm").addEventListener("submit", (event) => {
         event.preventDefault();
-        const mobile = $("mobile").value.trim();
-        if (!/^07\d{8}$/.test(mobile)) {
-          $("mobile").setCustomValidity("Enter a 10-digit Sri Lankan number starting with 07.");
-          $("mobile").reportValidity();
-          return;
+        const reward = REWARDS[selectedReward];
+        if (!reward || state.points < reward.points) return;
+        const details = {};
+        if (reward.kind === "reload") {
+          const mobile = $("mobile").value.trim();
+          if (!/^07\d{8}$/.test(mobile)) {
+            $("mobile").setCustomValidity("Enter a 10-digit Sri Lankan number starting with 07.");
+            $("mobile").reportValidity();
+            return;
+          }
+          $("mobile").setCustomValidity("");
+          details.mobile = mobile;
+          details.network = $("network").value;
+        } else {
+          const uid = $("playerUid").value.trim();
+          if (!/^\d{6,15}$/.test(uid)) {
+            $("playerUid").setCustomValidity("Enter a Free Fire UID containing 6 to 15 digits.");
+            $("playerUid").reportValidity();
+            return;
+          }
+          $("playerUid").setCustomValidity("");
+          details.playerUid = uid;
         }
-        $("mobile").setCustomValidity("");
-        if (state.points < 1000) return;
-
         const claimId = makeClaimId(state.claims);
-        const network = $("network").value;
-        const claim = [
-          "PulsePlay LK - Mobile Reload Claim",
-          "Mobile Number: " + mobile,
-          "Network: " + network,
-          "Claim ID: " + claimId,
-          "Verified: 1,000 PTS"
-        ].join("\n");
-        if (!commit({
-          points: state.points - 1000,
-          claims: [...state.claims, claimId]
-        })) return;
-
-        $("claimNote").textContent = `Claim ${claimId} created — opening WhatsApp…`;
-        const whatsappUrl = `https://wa.me/94741328464?text=${encodeURIComponent(claim)}`;
+        const claim = {
+          id: claimId,
+          title: reward.title,
+          status: "Pending",
+          date: new Date().toLocaleString(),
+          points: reward.points,
+          details
+        };
+        const lines = [
+          "PulsePlay LK - Reward Claim",
+          `Reward: ${reward.title}`,
+          `Points: ${reward.points.toLocaleString()} PTS`,
+          ...(details.mobile ? [`Mobile Number: ${details.mobile}`, `Network: ${details.network}`] : [`Free Fire Player UID: ${details.playerUid}`]),
+          `Claim ID: ${claimId}`,
+          "Status: Pending manual review"
+        ];
+        if (!commit({ points: state.points - reward.points, claims: [...state.claims, claim] })) return;
+        playWin();
+        burstConfetti();
+        const whatsappUrl = `https://wa.me/94741328464?text=${encodeURIComponent(lines.join("\n"))}`;
         window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        $("redeemForm").reset();
+        selectedReward = "";
+        render();
       });
 
       $("mobile").addEventListener("input", () => $("mobile").setCustomValidity(""));
+      $("playerUid").addEventListener("input", () => $("playerUid").setCustomValidity(""));
 
+      $("editProfileButton").addEventListener("click", () => {
+        $("nicknameInput").value = state.nickname;
+        activeAvatar = state.avatar;
+        const picker = $("avatarPicker");
+        picker.replaceChildren();
+        AVATARS.forEach((avatar) => {
+          const button = document.createElement("button");
+          button.className = "avatar-choice";
+          button.type = "button";
+          button.textContent = avatar;
+          button.setAttribute("aria-label", `Use ${avatar} avatar`);
+          button.setAttribute("aria-pressed", String(avatar === activeAvatar));
+          button.addEventListener("click", () => {
+            activeAvatar = avatar;
+            picker.querySelectorAll("button").forEach((choice) => choice.setAttribute("aria-pressed", String(choice.textContent === avatar)));
+            playClick();
+          });
+          picker.append(button);
+        });
+        $("profileDialog").showModal();
+      });
+      $("cancelProfile").addEventListener("click", () => $("profileDialog").close());
+      $("profileForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const nickname = $("nicknameInput").value.trim().replace(/\s+/g, " ").slice(0, 16);
+        if (!nickname) {
+          $("nicknameInput").setCustomValidity("Enter a gamer nickname.");
+          $("nicknameInput").reportValidity();
+          return;
+        }
+        $("nicknameInput").setCustomValidity("");
+        if (commit({ nickname, avatar: activeAvatar })) $("profileDialog").close();
+      });
+      $("nicknameInput").addEventListener("input", () => $("nicknameInput").setCustomValidity(""));
+
+      $("copyInviteButton").addEventListener("click", async () => {
+        const link = $("inviteLink").textContent;
+        try {
+          await navigator.clipboard.writeText(link);
+          $("inviteStatus").textContent = "Invite link copied. Drop it in your squad chat!";
+          playClick();
+        } catch (error) {
+          showError(`Could not copy the invite link: ${error.message} Copy it directly from the link above.`);
+        }
+      });
+
+      drawWheel();
+      if (scratchActive) {
+        $("scratchReveal").textContent = `+${scratchPrize} POINTS`;
+        $("scratchCanvas").classList.remove("disabled");
+        paintScratchOverlay();
+      } else {
+        paintScratchOverlay();
+      }
       render();
+      window.addEventListener("resize", sizeConfettiCanvas);
     })();
   </script>
 </body>
