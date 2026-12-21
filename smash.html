@@ -85,7 +85,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, getRedirectResult, onAuthStateChanged, signInWithPopup, signInWithRedirect } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { browserLocalPersistence, getAuth, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -128,6 +128,8 @@
     let profile = defaultProfile();
     let level = 1;
     let unsubscribe = null;
+    let cloudProfileUid = "";
+    let cloudProfilePromise = null;
     let running = false;
     let complete = false;
     let lastFrame = 0;
@@ -162,19 +164,6 @@
       script.async = true;
       script.setAttribute("data-cfasync", "false");
       document.head.appendChild(script);
-    }
-    const mobileSignIn = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.matchMedia("(max-width: 700px)").matches;
-    async function signInWithGoogle() {
-      const provider = new GoogleAuthProvider();
-      if (mobileSignIn()) return signInWithRedirect(auth, provider);
-      try {
-        return await signInWithPopup(auth, provider);
-      } catch (error) {
-        if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
-          return signInWithRedirect(auth, provider);
-        }
-        throw error;
-      }
     }
     const identity = account => ({ email: account?.email || "", displayName: account?.displayName || "Player", photoURL: account?.photoURL || "" });
     async function mutateProfile(change) {
@@ -492,36 +481,47 @@
       el("startDescription").textContent = `Target ${targetDistance(level).toLocaleString()} m · faster corridor · ${level > 4 ? "moving shields and armored crystals" : "moving glass gates and armored crystals"}. Reach the target distance to advance.`;
       el("startOverlay").classList.add("show");
     }
-    async function startCloud(account) {
+    function startCloud(account) {
+      if (cloudProfileUid === account.uid && cloudProfilePromise) return cloudProfilePromise;
       user = account;
       guest = false;
       if (unsubscribe) unsubscribe();
-      try {
-        const ref = doc(db, "users", account.uid);
-        await runTransaction(db, async transaction => {
-          const snapshot = await transaction.get(ref);
-          if (!snapshot.exists()) transaction.set(ref, defaultProfile(account));
-        });
-        el("authOverlay").classList.remove("show");
-        loadMonetagAds();
-        unsubscribe = onSnapshot(ref, snapshotNow => {
-          if (!snapshotNow.exists()) return;
-          profile = normalizeProfile(snapshotNow.data(), account);
-          if (!running && !complete) level = profile.smashLevel;
-          updateHud();
-          if (!running && !complete && !el("startOverlay").classList.contains("show")) showStart();
-        }, error => toast(`Cloud sync failed: ${error.message}`));
-      } catch (error) {
-        el("authOverlay").classList.add("show");
-        el("authError").hidden = false;
-        el("authError").textContent = `Could not load your saved game: ${error.message}`;
-      }
+      cloudProfileUid = account.uid;
+      profile = defaultProfile(account);
+      level = profile.smashLevel;
+      el("authOverlay").classList.remove("show");
+      loadMonetagAds();
+      updateHud();
+      cloudProfilePromise = (async () => {
+        try {
+          const ref = doc(db, "users", account.uid);
+          await runTransaction(db, async transaction => {
+            const snapshot = await transaction.get(ref);
+            if (!snapshot.exists()) transaction.set(ref, defaultProfile(account));
+          });
+          if (auth.currentUser?.uid !== account.uid) return;
+          unsubscribe = onSnapshot(ref, snapshotNow => {
+            if (!snapshotNow.exists()) return;
+            profile = normalizeProfile(snapshotNow.data(), account);
+            if (!running && !complete) level = profile.smashLevel;
+            updateHud();
+            if (!running && !complete && !el("startOverlay").classList.contains("show")) showStart();
+          }, error => toast(`Cloud sync failed: ${error.message}`));
+        } catch (error) {
+          cloudProfileUid = "";
+          cloudProfilePromise = null;
+          toast(`Could not load your saved game: ${error.message}`);
+        }
+      })();
+      return cloudProfilePromise;
     }
     function loadGuest() {
       try { profile = normalizeProfile(JSON.parse(localStorage.getItem(LOCAL_KEY) || "null")); }
       catch { profile = defaultProfile(); }
       guest = true;
       user = null;
+      cloudProfileUid = "";
+      cloudProfilePromise = null;
       level = profile.smashLevel;
       sessionStorage.setItem("pulseplay-guest", "1");
       localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
@@ -582,6 +582,8 @@
         loadGuest();
       } else {
         user = null;
+        cloudProfileUid = "";
+        cloudProfilePromise = null;
         if (unsubscribe) unsubscribe();
         unsubscribe = null;
         if (document.getElementById("pulseplay-monetag")) {
@@ -593,10 +595,22 @@
     });
     el("googleSignIn").addEventListener("click", async () => {
       el("googleSignIn").disabled = true;
-      try { await signInWithGoogle(); }
+      try {
+        const provider = new GoogleAuthProvider();
+        const persistencePromise = setPersistence(auth, browserLocalPersistence);
+        const popupPromise = signInWithPopup(auth, provider);
+        const result = await popupPromise;
+        if (!result.user) throw new Error("Google did not return an authenticated user.");
+        startCloud(result.user);
+        await persistencePromise;
+      }
       catch (error) {
-        el("authError").hidden = false;
-        el("authError").textContent = `Google sign-in failed: ${error.message}`;
+        if (el("authOverlay").classList.contains("show")) {
+          el("authError").hidden = false;
+          el("authError").textContent = `Google sign-in failed: ${error.message}`;
+        } else {
+          toast(`Sign-in persistence failed: ${error.message}`);
+        }
       } finally { el("googleSignIn").disabled = false; }
     });
     el("guestContinue").addEventListener("click", () => {
@@ -619,10 +633,6 @@
     window.addEventListener("resize", updateHudOnResize);
     resizeCanvas();
     drawBackground(canvas.clientWidth, canvas.clientHeight, performance.now());
-    getRedirectResult(auth).catch(error => {
-      el("authError").hidden = false;
-      el("authError").textContent = `Google sign-in failed: ${error.message}`;
-    });
   </script>
 </body>
 </html>

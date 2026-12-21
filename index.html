@@ -18,7 +18,7 @@
     .auth-screen::before{opacity:.24;background-image:linear-gradient(#36404a44 1px,transparent 1px),linear-gradient(90deg,#36404a44 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 82%,transparent)}
     .auth-screen::after{background:radial-gradient(ellipse at 18% 23%,#ff174422,transparent 35%),radial-gradient(ellipse at 82% 76%,#ffb30016,transparent 32%),radial-gradient(ellipse at 55% 48%,#00e5ff0b,transparent 48%)}
     .auth-card{position:relative;width:min(100%,440px);padding:24px 28px 27px;border:1px solid #ffffff20;border-radius:26px;background:linear-gradient(145deg,#151820eF,#0d1016f2);box-shadow:0 30px 100px #000b,inset 0 1px #ffffff18;backdrop-filter:blur(20px);text-align:center}
-    .pulse-monitor{display:block;width:100%;height:104px;margin:-4px 0 10px}
+    .pulse-monitor{display:block;width:100%;height:96px;margin:-4px 0 10px}
     .pulse-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #00e5ff31;border-radius:999px;background:#00e5ff0a;color:#a6f8ff;font-size:9px;font-weight:900;letter-spacing:.13em}
     .pulse-status i{width:7px;height:7px;border-radius:50%;background:#00e5ff;box-shadow:0 0 11px #00e5ff;animation:statusBlink 1.2s ease-in-out infinite}
     .radar-mark{position:relative;display:grid;place-items:center;width:78px;height:78px;margin:17px auto 13px}
@@ -35,7 +35,7 @@
     .auth-card .auth-error{margin:12px 0 0!important;font-size:11px}
     @keyframes radarPulse{0%{transform:scale(.72);opacity:.85}100%{transform:scale(1.3);opacity:0}}
     @keyframes statusBlink{50%{opacity:.35;box-shadow:0 0 3px #00e5ff}}
-    @media(max-width:480px){.auth-card{padding:18px 20px 22px}.pulse-monitor{height:88px}.radar-mark{margin-top:13px}}
+    @media(max-width:480px){.auth-card{padding:18px 20px 22px}.radar-mark{margin-top:13px}}
     @media(prefers-reduced-motion:reduce){.radar-ring,.pulse-status i{animation:none}}
   </style>
 </head>
@@ -144,7 +144,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="overlay auth-screen show" id="authOverlay">
     <section class="auth-card" aria-labelledby="authTitle">
-      <canvas class="pulse-monitor" id="pulseCanvas" aria-label="Live ECG pulse monitor"></canvas>
+      <canvas class="pulse-monitor" id="pulseCanvas" width="640" height="96" aria-label="Live ECG pulse monitor"></canvas>
       <div class="pulse-status"><i aria-hidden="true"></i> LIVE SYSTEM PULSE · ONLINE</div>
       <div class="radar-mark" aria-hidden="true">
         <span class="radar-ring"></span><span class="radar-ring"></span>
@@ -160,7 +160,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, getRedirectResult, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { browserLocalPersistence, getAuth, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -211,6 +211,8 @@
     let currentUser = null;
     let guestMode = false;
     let cloudUnsubscribe = null;
+    let cloudProfileUid = "";
+    let cloudProfilePromise = null;
     let soundEnabled = true;
     let selectedBet = 10;
     let rocketBet = 10;
@@ -222,6 +224,8 @@
     let rocketCrashAt = 1.35;
     let audioContext;
     let pulseAnimationId = 0;
+    let pulseLastX = null;
+    let pulseLastY = null;
     const el = id => document.getElementById(id);
     const todayKey = () => new Date().toLocaleDateString("en-CA");
     const number = value => Math.floor(Number(value) || 0).toLocaleString("en-LK");
@@ -264,53 +268,74 @@
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
+        pulseLastX = null;
+        pulseLastY = null;
       }
       const context = canvas.getContext("2d");
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const w = bounds.width, h = bounds.height, mid = h * .53, scale = h * .36;
-      context.clearRect(0, 0, w, h);
-      context.strokeStyle = "#ffffff0c";
-      context.lineWidth = 1;
+      const w = bounds.width, h = bounds.height, mid = h * .53, scale = h * .48;
+      context.fillStyle = "rgba(13, 15, 23, 0.14)";
+      context.fillRect(0, 0, w, h);
+      context.strokeStyle = "rgba(255, 23, 68, 0.08)";
+      context.lineWidth = .65;
       context.beginPath();
-      context.moveTo(0, mid); context.lineTo(w, mid);
+      for (let x = 0; x <= w; x += 16) {
+        context.moveTo(x, 0);
+        context.lineTo(x, h);
+      }
+      for (let y = 0; y <= h; y += 16) {
+        context.moveTo(0, y);
+        context.lineTo(w, y);
+      }
       context.stroke();
+      context.fillStyle = "#ffb3bd";
+      context.font = "700 8px ui-monospace, SFMono-Regular, Menlo, monospace";
+      context.letterSpacing = ".45px";
+      context.fillText("78 BPM · PULSE LINK READY", 8, 12);
       const gauss = (value, center, spread, amplitude) => {
         const distance = (value - center) / spread;
         return amplitude * Math.exp(-.5 * distance * distance);
       };
       const heartbeat = phase =>
-        gauss(phase, .18, .026, .13) +
-        gauss(phase, .375, .012, -.11) +
-        gauss(phase, .405, .009, .92) +
-        gauss(phase, .435, .014, -.25) +
-        gauss(phase, .68, .055, .23);
-      const phaseAt = x => ((x / w * 1.45 + now / 1050) % 1 + 1) % 1;
+        gauss(phase, .16, .025, .14) +
+        gauss(phase, .365, .012, -.17) +
+        gauss(phase, .39, .006, 1.08) +
+        gauss(phase, .415, .012, -.32) +
+        gauss(phase, .67, .052, .25);
+      const sweepDuration = 2400;
+      const sweepX = (now % sweepDuration) / sweepDuration * w;
+      const sweepY = mid - heartbeat(sweepX / w) * scale;
       const line = context.createLinearGradient(0, 0, w, 0);
-      line.addColorStop(0, "#ff1744");
-      line.addColorStop(.58, "#ff1744");
-      line.addColorStop(1, "#00e5ff");
-      context.beginPath();
-      for (let x = 0; x <= w; x += 2) {
-        const y = mid - heartbeat(phaseAt(x)) * scale;
-        if (x === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
+      line.addColorStop(0, "#FF1744");
+      line.addColorStop(.58, "#FF3B3B");
+      line.addColorStop(1, "#FFD166");
+      if (pulseLastX !== null && sweepX > pulseLastX && sweepX - pulseLastX < w * .1) {
+        context.beginPath();
+        context.moveTo(pulseLastX, pulseLastY);
+        context.lineTo(sweepX, sweepY);
+        context.strokeStyle = line;
+        context.lineWidth = 2;
+        context.lineCap = "round";
+        context.lineJoin = "round";
+        context.shadowBlur = 16;
+        context.shadowColor = "#FF1744";
+        context.stroke();
       }
-      context.strokeStyle = line;
-      context.lineWidth = 2.2;
-      context.lineJoin = "round";
-      context.shadowColor = "#ff1744";
-      context.shadowBlur = 12;
-      context.stroke();
       context.shadowBlur = 0;
-      const dotX = (now / 4200 % 1) * w;
-      const dotY = mid - heartbeat(phaseAt(dotX)) * scale;
-      const glow = context.createRadialGradient(dotX, dotY, 0, dotX, dotY, 12);
-      glow.addColorStop(0, "#00e5ffcc");
-      glow.addColorStop(1, "#00e5ff00");
+      pulseLastX = sweepX;
+      pulseLastY = sweepY;
+      const glow = context.createRadialGradient(sweepX, sweepY, 0, sweepX, sweepY, 14);
+      glow.addColorStop(0, "#ffffff");
+      glow.addColorStop(.18, "#fff5d6");
+      glow.addColorStop(.45, "#FF1744cc");
+      glow.addColorStop(1, "#FF174400");
       context.fillStyle = glow;
-      context.beginPath(); context.arc(dotX, dotY, 12, 0, Math.PI * 2); context.fill();
-      context.fillStyle = "#d8ffff";
-      context.beginPath(); context.arc(dotX, dotY, 3.2, 0, Math.PI * 2); context.fill();
+      context.beginPath(); context.arc(sweepX, sweepY, 14, 0, Math.PI * 2); context.fill();
+      context.shadowBlur = 16;
+      context.shadowColor = "#ffffff";
+      context.fillStyle = "#ffffff";
+      context.beginPath(); context.arc(sweepX, sweepY, 2.5, 0, Math.PI * 2); context.fill();
+      context.shadowBlur = 0;
       pulseAnimationId = requestAnimationFrame(drawPulseFrame);
     }
     function startPulseMonitor() {
@@ -319,19 +344,6 @@
     function stopPulseMonitor() {
       if (pulseAnimationId) cancelAnimationFrame(pulseAnimationId);
       pulseAnimationId = 0;
-    }
-    const mobileSignIn = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.matchMedia("(max-width: 700px)").matches;
-    async function signInWithGoogle() {
-      const provider = new GoogleAuthProvider();
-      if (mobileSignIn()) return signInWithRedirect(auth, provider);
-      try {
-        return await signInWithPopup(auth, provider);
-      } catch (error) {
-        if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
-          return signInWithRedirect(auth, provider);
-        }
-        throw error;
-      }
     }
     const identity = user => ({
       email: user?.email || "",
@@ -387,38 +399,47 @@
       accrueEnergy(profile);
       localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
       guestMode = true;
+      cloudProfileUid = "";
+      cloudProfilePromise = null;
       sessionStorage.setItem("pulseplay-guest", "1");
       el("authOverlay").classList.remove("show");
       stopPulseMonitor();
       loadMonetagAds();
       render();
     }
-    async function beginCloudProfile(user) {
+    function beginCloudProfile(user) {
+      if (cloudProfileUid === user.uid && cloudProfilePromise) return cloudProfilePromise;
       currentUser = user;
       guestMode = false;
       if (cloudUnsubscribe) cloudUnsubscribe();
-      try {
-        const ref = doc(db, "users", user.uid);
-        await runTransaction(db, async transaction => {
-          const snapshot = await transaction.get(ref);
-          if (!snapshot.exists()) transaction.set(ref, defaultProfile(user));
-        });
-        el("authOverlay").classList.remove("show");
-        el("profileChip").hidden = false;
-        stopPulseMonitor();
-        loadMonetagAds();
-        cloudUnsubscribe = onSnapshot(ref, snapshotNow => {
-          if (!snapshotNow.exists()) return;
-          profile = normalizeProfile(snapshotNow.data(), user);
-          accrueEnergy(profile);
-          render();
-        }, error => toast(`Cloud sync failed: ${error.message}`, true));
-      } catch (error) {
-        el("authOverlay").classList.add("show");
-        el("profileChip").hidden = true;
-        startPulseMonitor();
-        showAuthError(`Could not load your cloud profile: ${error.message}`);
-      }
+      cloudProfileUid = user.uid;
+      profile = defaultProfile(user);
+      el("authOverlay").classList.remove("show");
+      el("profileChip").hidden = false;
+      stopPulseMonitor();
+      render();
+      loadMonetagAds();
+      cloudProfilePromise = (async () => {
+        try {
+          const ref = doc(db, "users", user.uid);
+          await runTransaction(db, async transaction => {
+            const snapshot = await transaction.get(ref);
+            if (!snapshot.exists()) transaction.set(ref, defaultProfile(user));
+          });
+          if (auth.currentUser?.uid !== user.uid) return;
+          cloudUnsubscribe = onSnapshot(ref, snapshotNow => {
+            if (!snapshotNow.exists()) return;
+            profile = normalizeProfile(snapshotNow.data(), user);
+            accrueEnergy(profile);
+            render();
+          }, error => toast(`Cloud sync failed: ${error.message}`, true));
+        } catch (error) {
+          cloudProfileUid = "";
+          cloudProfilePromise = null;
+          toast(`Could not load your cloud profile: ${error.message}`, true);
+        }
+      })();
+      return cloudProfilePromise;
     }
     function renderClaims() {
       const markup = profile.claims.slice().reverse().map(claim => `
@@ -825,9 +846,16 @@
       el("googleSignIn").disabled = true;
       el("authError").hidden = true;
       try {
-        await signInWithGoogle();
+        const provider = new GoogleAuthProvider();
+        const persistencePromise = setPersistence(auth, browserLocalPersistence);
+        const popupPromise = signInWithPopup(auth, provider);
+        const result = await popupPromise;
+        if (!result.user) throw new Error("Google did not return an authenticated user.");
+        beginCloudProfile(result.user);
+        await persistencePromise;
       } catch (error) {
-        showAuthError(`Google sign-in failed: ${error.message}`);
+        if (el("authOverlay").classList.contains("show")) showAuthError(`Google sign-in failed: ${error.message}`);
+        else toast(`Sign-in persistence failed: ${error.message}`, true);
       } finally {
         el("googleSignIn").disabled = false;
       }
@@ -852,6 +880,8 @@
         beginCloudProfile(user);
       } else {
         currentUser = null;
+        cloudProfileUid = "";
+        cloudProfilePromise = null;
         if (cloudUnsubscribe) cloudUnsubscribe();
         cloudUnsubscribe = null;
         el("profileChip").hidden = true;
@@ -914,7 +944,6 @@
     drawWheel();
     resetScratchCanvas();
     startPulseMonitor();
-    getRedirectResult(auth).catch(error => showAuthError(`Google sign-in failed: ${error.message}`));
   </script>
 </body>
 </html>
