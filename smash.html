@@ -7,25 +7,63 @@
   <title>Pulse Smash — Cannon Clash</title>
   <style>
     :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#070709;color:#fff}
-    *{box-sizing:border-box}html,body{width:100%;height:100%;height:100dvh;margin:0;overflow:hidden}body{display:flex;flex-direction:column;background:#070709;overscroll-behavior:none}.game-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:#76d4f1}#gameCanvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;pointer-events:none}.hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.hud-cluster{display:flex;gap:6px;min-width:0}.hud-pill{min-width:67px;padding:8px 9px;border:1px solid #ffffff72;border-radius:13px;background:linear-gradient(145deg,#17263bdc,#12253bd0);box-shadow:0 6px 18px #0e294c35,inset 0 1px #fff4;backdrop-filter:blur(8px);text-align:center;text-shadow:0 2px 6px #0005}.hud-pill small{display:block;color:#d4edf6;font-size:8px;letter-spacing:.11em;font-weight:900}.hud-pill strong{display:block;margin-top:3px;font-size:14px;font-weight:950;white-space:nowrap}.wallet-button{pointer-events:auto;min-width:60px;padding:9px 10px;border:1px solid #fff9;border-radius:12px;background:linear-gradient(145deg,#fff,#dfedf1);color:#29354a;font-size:10px;font-weight:950;text-decoration:none;text-align:center;box-shadow:0 6px 18px #0c2e4838}.aim-hint{align-self:center;margin-bottom:8px;padding:7px 10px;border:1px solid #ffffff54;border-radius:99px;background:#17283b80;color:#fff;font-size:9px;font-weight:850;letter-spacing:.07em;text-shadow:0 2px 5px #0005;opacity:.92}.fire-button{position:absolute;right:13px;bottom:17px;pointer-events:auto;width:62px;height:62px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#ffcb4d,#fa7043 65%,#dc3a4b);box-shadow:0 7px 18px #7631237a,inset 0 2px 3px #fff9;color:#fff;font-size:9px;font-weight:950;letter-spacing:.04em;text-shadow:0 2px 4px #72311d}.fire-button:active{transform:scale(.94)}.banner-bar{position:relative;z-index:5;flex:0 0 60px;height:60px;display:grid;place-items:center;overflow:hidden;background:#070709;border-top:1px solid #2A151B;padding-bottom:env(safe-area-inset-bottom,0)}.banner-slot{position:relative;width:min(320px,100vw);height:50px;overflow:hidden;display:grid;place-items:center}.banner-slot script{display:block}.sponsored-label{position:absolute;z-index:1;top:1px;left:2px;padding:2px 4px;border-radius:3px;background:#070709d9;color:#f5bec8;font-size:7px;font-weight:900;letter-spacing:.12em;pointer-events:none}.overlay{position:fixed;z-index:10;inset:0;display:none;place-items:center;padding:18px;background:#08121bd9;backdrop-filter:blur(9px)}.overlay.show{display:grid}.dialog{width:min(100%,390px);padding:24px 23px;border:1px solid #ffffff8a;border-radius:24px;background:linear-gradient(150deg,#1d3043f2,#142231f2 55%,#20263bf0);box-shadow:0 24px 80px #10263e77,inset 0 1px #ffffff3b;text-align:center}.dialog h1{margin:0 0 9px;color:#fff;font-size:24px;font-weight:950;letter-spacing:.02em;text-shadow:0 3px 14px #08121a70}.dialog p{margin:0 0 17px;color:#d9e8ef;font-size:12px;line-height:1.55}.eyebrow{margin-bottom:8px;color:#ffe7a7;font-size:9px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}.dialog .big-stat{margin:8px 0;color:#ffdd75;font-size:35px;font-weight:950;text-shadow:0 3px 15px #8e541f88}.dialog-actions{display:grid;gap:9px;margin-top:17px}.primary,.secondary,.google-button,.guest-button{display:block;width:100%;padding:13px 15px;border:0;border-radius:13px;font:inherit;font-size:11px;font-weight:950;cursor:pointer;text-decoration:none}.primary{background:linear-gradient(115deg,#ffd451,#ff8b49 58%,#f34d57);box-shadow:0 8px 20px #b84d2970,inset 0 1px #fff9;color:#332c39}.secondary{border:1px solid #ffffff5e;background:#ffffff13;color:#fff}.google-button{background:#fff;color:#20242c}.guest-button{margin-top:9px;border:1px solid #ffffff52;background:#ffffff10;color:#fff}.auth-error{margin:12px 0 0!important;color:#ffc2cb!important;font-size:11px!important}.sync-error{color:#ffc2cb!important}.empty{height:60px}.banner-brand{font-size:7px}.game-title{font-size:10px!important;letter-spacing:.15em!important;color:#ffe39a!important}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;height:100dvh;margin:0;overflow:hidden}
+    body{display:flex;flex-direction:column;background:#070709;overscroll-behavior:none}
+    button{font:inherit}
+    .game-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:#76d4f1}
+    #gameCanvas{display:block;width:100%;height:100%;touch-action:none}
+    .hud{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;pointer-events:none}
+    .hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
+    .hud-cluster{display:flex;gap:6px;min-width:0}
+    .hud-pill{min-width:67px;padding:8px 9px;border:1px solid #ffffff72;border-radius:13px;background:linear-gradient(145deg,#17263bdc,#12253bd0);box-shadow:0 6px 18px #0e294c35,inset 0 1px #fff4;backdrop-filter:blur(8px);text-align:center;text-shadow:0 2px 6px #0005}
+    .hud-pill small{display:block;color:#d4edf6;font-size:8px;letter-spacing:.11em;font-weight:900}
+    .hud-pill strong{display:block;margin-top:3px;font-size:14px;font-weight:950;white-space:nowrap}
+    .wallet-button{pointer-events:auto;min-width:60px;padding:9px 10px;border:1px solid #fff9;border-radius:12px;background:linear-gradient(145deg,#fff,#dfedf1);color:#29354a;font-size:10px;font-weight:950;text-decoration:none;text-align:center;box-shadow:0 6px 18px #0c2e4838}
+    .aim-hint{align-self:center;margin-bottom:8px;padding:7px 10px;border:1px solid #ffffff54;border-radius:99px;background:#17283b80;color:#fff;font-size:9px;font-weight:850;letter-spacing:.07em;text-shadow:0 2px 5px #0005;opacity:.92}
+    .fire-button{position:absolute;right:13px;bottom:17px;pointer-events:auto;width:62px;height:62px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#ffcb4d,#fa7043 65%,#dc3a4b);box-shadow:0 7px 18px #7631237a,inset 0 2px 3px #fff9;color:#fff;font-size:9px;font-weight:950;letter-spacing:.04em;text-shadow:0 2px 4px #72311d}
+    .fire-button:active{transform:scale(.94)}
+    .fire-button:disabled{opacity:.48}
+    .banner-bar{position:relative;z-index:5;flex:0 0 60px;height:60px;display:grid;place-items:center;overflow:hidden;background:#070709;border-top:1px solid #2A151B;padding-bottom:env(safe-area-inset-bottom,0)}
+    .banner-slot{position:relative;width:min(320px,100vw);height:50px;overflow:hidden;display:grid;place-items:center}
+    .banner-slot script{display:block}
+    .sponsored-label{position:absolute;z-index:1;top:1px;left:2px;padding:2px 4px;border-radius:3px;background:#070709d9;color:#f5bec8;font-size:7px;font-weight:900;letter-spacing:.12em;pointer-events:none}
+    .overlay{position:fixed;z-index:10;inset:0;display:none;place-items:center;padding:18px;background:#08121bd9;backdrop-filter:blur(9px)}
+    .overlay.show{display:grid}
+    .dialog{width:min(100%,390px);padding:24px 23px;border:1px solid #ffffff8a;border-radius:24px;background:linear-gradient(150deg,#1d3043f2,#142231f2 55%,#20263bf0);box-shadow:0 24px 80px #10263e77,inset 0 1px #ffffff3b;text-align:center}
+    .dialog h1{margin:0 0 9px;color:#fff;font-size:24px;font-weight:950;letter-spacing:.02em;text-shadow:0 3px 14px #08121a70}
+    .dialog p{margin:0 0 17px;color:#d9e8ef;font-size:12px;line-height:1.55}
+    .eyebrow{margin-bottom:8px;color:#ffe7a7;font-size:9px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}
+    .big-stat{margin:8px 0;color:#ffdd75;font-size:35px;font-weight:950;text-shadow:0 3px 15px #8e541f88}
+    .dialog-actions{display:grid;gap:9px;margin-top:17px}
+    .primary,.secondary,.google-button,.guest-button{display:block;width:100%;padding:13px 15px;border:0;border-radius:13px;font-size:11px;font-weight:950;cursor:pointer;text-decoration:none}
+    .primary{background:linear-gradient(115deg,#ffd451,#ff8b49 58%,#f34d57);box-shadow:0 8px 20px #b84d2970,inset 0 1px #fff9;color:#332c39}
+    .primary:disabled{opacity:.5}
+    .secondary{border:1px solid #ffffff5e;background:#ffffff13;color:#fff}
+    .google-button{background:#fff;color:#20242c}
+    .guest-button{margin-top:9px;border:1px solid #ffffff52;background:#ffffff10;color:#fff}
+    .auth-error{margin:12px 0 0!important;color:#ffc2cb!important;font-size:11px!important}
+    .sync-error{color:#ffc2cb!important}
+    .toast{position:absolute;z-index:4;left:50%;bottom:18px;max-width:calc(100% - 28px);padding:10px 14px;border:1px solid #ffffff4a;border-radius:12px;background:#17283bea;color:#fff;font-size:11px;font-weight:800;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .2s,transform .2s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
     @media(max-width:390px){.hud{padding-left:8px;padding-right:8px}.hud-pill{min-width:59px;padding:7px 6px}.hud-pill strong{font-size:12px}.wallet-button{min-width:52px;padding:8px 7px;font-size:9px}.fire-button{width:56px;height:56px;right:9px;bottom:12px}.dialog{padding:21px 18px}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
   <main class="game-stage" id="gameStage">
-    <canvas id="gameCanvas" aria-label="Cannon Clash physics game"></canvas>
+    <canvas id="gameCanvas" aria-label="Matter.js cannon tower physics game"></canvas>
     <header class="hud">
       <div class="hud-top">
         <div class="hud-cluster">
           <div class="hud-pill"><small>LEVEL</small><strong id="levelValue">1</strong></div>
-          <div class="hud-pill"><small>AMMO</small><strong id="ammoValue">⚪ 10</strong></div>
+          <div class="hud-pill"><small>AMMO</small><strong id="ammoValue">⚪ 12</strong></div>
           <div class="hud-pill"><small>BLOCKS LEFT</small><strong id="blocksValue">0</strong></div>
         </div>
         <a class="wallet-button" href="index.html">WALLET</a>
       </div>
       <div class="aim-hint" id="aimHint">DRAG TO AIM · RELEASE TO FIRE</div>
-      <button class="fire-button" id="fireButton" type="button" aria-label="Fire cannon">FIRE</button>
+      <button class="fire-button" id="fireButton" type="button" aria-label="Fire cannon" disabled>FIRE</button>
     </header>
     <div class="overlay show" id="authOverlay">
       <section class="dialog">
@@ -49,7 +87,7 @@
       <section class="dialog">
         <div class="eyebrow">CANNON CLASH · LEVEL <span id="startLevel">1</span></div>
         <h1>TOPPLE THE TOWERS</h1>
-        <p>Drag to line up your shot, then release. Drop every block from the sunlit platforms with 10 cannonballs.</p>
+        <p>Drag to aim, then release. Bring every crate, crystal, steel pillar, and fuel drum below the platform line.</p>
         <div class="dialog-actions">
           <button class="primary" id="startGame" type="button">START LEVEL</button>
           <a class="secondary" href="index.html">WALLET</a>
@@ -88,11 +126,23 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { browserLocalPersistence, getAuth, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { doc, getFirestore, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    const el = id => document.getElementById(id);
+    const Matter = window.Matter;
+    if (!Matter) {
+      el("loadingTitle").textContent = "PHYSICS ENGINE UNAVAILABLE";
+      el("loadingMessage").textContent = "Matter.js could not load. Check your connection and reload the game.";
+      el("loadingOverlay").classList.add("show");
+      el("authOverlay").classList.remove("show");
+      throw new Error("Matter.js failed to load from its CDN.");
+    }
+
+    const { Engine, World, Bodies, Body, Events, Composite } = Matter;
     const firebaseConfig = {
       apiKey: "AIzaSyCfJ0v8b3q9eagLRov_BlnKqLSoLuUp_yI",
       authDomain: "pulseplay-lk.firebaseapp.com",
@@ -105,13 +155,12 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const LOCAL_KEY = "pulseplay-lk-guest-v1";
-    const MAX_AMMO = 10;
-    const FIXED_STEP = 1 / 60;
-    const GRAVITY = 980;
-    const defaults = (account = null) => ({
-      email: account?.email || "",
-      displayName: account?.displayName || "Guest Player",
-      photoURL: account?.photoURL || "",
+    const FIXED_STEP = 1000 / 60;
+    const GRAVITY_PX_S2 = 980;
+    const defaults = (user = null) => ({
+      email: user?.email || "",
+      displayName: user?.displayName || "Guest Player",
+      photoURL: user?.photoURL || "",
       pts: 0,
       smashLevel: 1,
       energy: 10,
@@ -120,14 +169,14 @@
       appClaimed: false,
       claims: []
     });
-    const normalizeProfile = (value, account = null) => {
-      const base = defaults(account);
+    const normalizeProfile = (value, user = null) => {
+      const base = defaults(user);
       return {
         ...base,
         ...(value || {}),
-        email: account?.email || value?.email || base.email,
-        displayName: account?.displayName || value?.displayName || base.displayName,
-        photoURL: account?.photoURL || value?.photoURL || base.photoURL,
+        email: user?.email || value?.email || base.email,
+        displayName: user?.displayName || value?.displayName || base.displayName,
+        photoURL: user?.photoURL || value?.photoURL || base.photoURL,
         pts: Math.max(0, Number(value?.pts) || 0),
         smashLevel: Math.max(1, Math.floor(Number(value?.smashLevel) || 1)),
         energy: Math.max(0, Math.min(10, Math.floor(value?.energy == null ? base.energy : Number(value.energy) || 0))),
@@ -137,7 +186,13 @@
         claims: Array.isArray(value?.claims) ? value.claims : []
       };
     };
-    const el = id => document.getElementById(id);
+    const engine = Engine.create({ enableSleeping: true });
+    engine.gravity.x = 0;
+    engine.gravity.y = 1;
+    engine.gravity.scale = 0.001;
+    engine.positionIterations = 8;
+    engine.velocityIterations = 6;
+
     const canvas = el("gameCanvas");
     const ctx = canvas.getContext("2d", { alpha: false });
     let account = null;
@@ -153,39 +208,46 @@
     let cannonballs = [];
     let particles = [];
     let shockwaves = [];
-    let ammo = MAX_AMMO;
+    let pendingExplosions = [];
+    let processingExplosions = false;
+    let platformY = 0;
+    let ammo = 12;
+    let ballsFired = 0;
+    let alreadySaved = false;
     let aimAngle = -Math.PI / 2;
     let aiming = false;
     let activePointer = null;
-    let lastPointer = { x: 0, y: 0 };
     let accumulator = 0;
     let lastFrame = 0;
     let worldWidth = 0;
     let worldHeight = 0;
     let pixelRatio = 1;
-    let nextBodyId = 1;
     let screenShake = 0;
     let audioContext = null;
     let toastTimer = 0;
-    let saveInProgress = false;
 
     const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
     const rand = (low, high) => low + Math.random() * (high - low);
-    const dot = (a, b) => a.x * b.x + a.y * b.y;
-    const cross = (a, b) => a.x * b.y - a.y * b.x;
     const toast = message => {
       el("toast").textContent = message;
       el("toast").classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el("toast").classList.remove("show"), 2600);
+      toastTimer = setTimeout(() => el("toast").classList.remove("show"), 2800);
     };
     function showOverlay(id) {
       document.querySelectorAll(".overlay").forEach(overlay => overlay.classList.toggle("show", overlay.id === id));
     }
+    function clearGuestSession() {
+      sessionStorage.removeItem("pulseplay-guest");
+      sessionStorage.removeItem("pulseplay_guest");
+    }
+    function hasGuestSession() {
+      return sessionStorage.getItem("pulseplay-guest") === "1" || sessionStorage.getItem("pulseplay_guest") === "1";
+    }
     function updateHud() {
       el("levelValue").textContent = level;
       el("ammoValue").textContent = `⚪ ${ammo}`;
-      el("blocksValue").textContent = blocks.filter(block => !block.destroyed).length;
+      el("blocksValue").textContent = blocks.filter(body => !body.gameDestroyed).length;
       el("startLevel").textContent = level;
       el("fireButton").disabled = state !== "running" || ammo < 1;
     }
@@ -202,6 +264,7 @@
       guestMode = false;
       profileLoadUid = user.uid;
       if (profileListener) profileListener();
+      profileListener = null;
       state = "loading";
       el("retryCloud").hidden = true;
       el("loadingTitle").textContent = "SYNCING YOUR LEVEL";
@@ -225,12 +288,9 @@
           profileListener = onSnapshot(ref, snapshot => {
             if (!snapshot.exists()) return;
             profile = normalizeProfile(snapshot.data(), user);
-            if (state !== "running" && state !== "saving" && state !== "won") {
+            if (state === "ready") {
               level = profile.smashLevel;
-              if (state === "ready") {
-                createLevel(level);
-                el("startLevel").textContent = level;
-              }
+              createLevel(level);
               updateHud();
             }
           }, error => toast(`Cloud sync error: ${error.message}`));
@@ -244,9 +304,11 @@
     }
     function loadGuestProfile() {
       try {
-        profile = normalizeProfile(JSON.parse(localStorage.getItem(LOCAL_KEY) || "null"));
-      } catch {
+        const stored = localStorage.getItem(LOCAL_KEY);
+        profile = normalizeProfile(stored ? JSON.parse(stored) : null);
+      } catch (error) {
         profile = defaults();
+        toast(`Guest save could not be read: ${error.message}`);
       }
       account = null;
       guestMode = true;
@@ -256,485 +318,325 @@
       createLevel(level);
       state = "ready";
       sessionStorage.setItem("pulseplay-guest", "1");
+      sessionStorage.setItem("pulseplay_guest", "1");
       showOverlay("startOverlay");
       updateHud();
     }
-    function saveGuestProfile() {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
+    function saveGuestProfile(nextProfile) {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(nextProfile));
+    }
+
+    const materials = {
+      wood: { density: 0.002, friction: 0.85, restitution: 0.15, frictionStatic: 0.95 },
+      crystal: { density: 0.0011, friction: 0.62, restitution: 0.18, frictionStatic: 0.72 },
+      stone: { density: 0.008, friction: 0.9, restitution: 0.08, frictionStatic: 0.98 },
+      tnt: { density: 0.0017, friction: 0.72, restitution: 0.2, frictionStatic: 0.85 }
+    };
+    function makeBlock(x, y, width, height, type, extra = {}) {
+      const material = materials[type];
+      const body = Bodies.rectangle(x, y, width, height, {
+        label: `${type}-block`,
+        density: material.density,
+        friction: material.friction,
+        frictionStatic: material.frictionStatic,
+        frictionAir: type === "stone" ? 0.006 : 0.003,
+        restitution: material.restitution,
+        slop: 0.04,
+        chamfer: type === "tnt" ? { radius: 5 } : undefined
+      });
+      body.gameType = type;
+      body.gameDestroyed = false;
+      body.platformTop = platformY;
+      Object.assign(body, extra);
+      blocks.push(body);
+      return body;
     }
     function createLevel(levelNumber) {
-      const platformCount = levelNumber % 4 === 0 || levelNumber % 3 === 0 ? 3 : 2;
-      const platformWidth = platformCount === 3 ? Math.min(worldWidth * .25, 132) : Math.min(worldWidth * .34, 168);
-      const platformTops = platformCount === 3
-        ? [worldHeight * .52, worldHeight * .45, worldHeight * .53]
-        : [worldHeight * .52, worldHeight * .48];
+      alreadySaved = false;
+      ballsFired = 0;
+      ammo = clamp(12 - Math.floor((levelNumber - 1) / 8), 8, 12);
+      platformY = worldHeight * 0.56;
       platforms = [];
       blocks = [];
       cannonballs = [];
       particles = [];
       shockwaves = [];
-      nextBodyId = 1;
-      ammo = MAX_AMMO;
-      platformTops.forEach((top, index) => {
-        const centerX = worldWidth * (index + 1) / (platformCount + 1);
-        const platform = {
-          id: nextBodyId++,
-          x: centerX,
-          y: top + 13,
-          w: platformWidth,
-          h: 26,
-          angle: 0,
-          vx: 0,
-          vy: 0,
-          angularVelocity: 0,
-          mass: Infinity,
-          static: true,
-          top,
-          index
-        };
-        platforms.push(platform);
-        const rows = Math.min(5, 2 + Math.floor((levelNumber - 1) / 5));
-        const columns = Math.min(4, 2 + Math.floor((levelNumber - 1) / 9));
-        const blockW = Math.min(46, platformWidth / (columns + .22));
-        const blockH = blockW * .72;
-        const palette = [
-          ["crate", "crystal", "steel", "barrel"],
-          ["barrel", "steel", "crystal", "crate"],
-          ["crystal", "crate", "barrel", "steel"]
-        ][(index + levelNumber - 1) % 3];
+      pendingExplosions = [];
+      processingExplosions = false;
+      Engine.clear(engine);
+      Composite.clear(engine.world, false, true);
+
+      const platformCount = levelNumber >= 4 && levelNumber % 5 !== 0 ? 3 : 2;
+      const centers = platformCount === 3 ? [0.2, 0.5, 0.8] : [0.3, 0.7];
+      const platformWidth = Math.min(worldWidth * (platformCount === 3 ? 0.22 : 0.34), platformCount === 3 ? 112 : 174);
+      const platformBodies = [];
+      centers.forEach((ratio, index) => {
+        const x = worldWidth * ratio;
+        const pedestal = Bodies.rectangle(x, platformY + 13, platformWidth, 26, {
+          isStatic: true,
+          label: "steel-pedestal",
+          friction: 0.95,
+          frictionStatic: 0.98,
+          restitution: 0.08,
+          chamfer: { radius: 5 }
+        });
+        pedestal.gameType = "platform";
+        pedestal.platformIndex = index;
+        platforms.push(pedestal);
+        platformBodies.push(pedestal);
+      });
+      World.add(engine.world, platformBodies);
+
+      const columns = Math.min(4, platformCount === 3 ? 2 + Math.floor((levelNumber - 1) / 16) : 3 + Math.floor((levelNumber - 1) / 14));
+      const blockWidth = Math.min(45, platformWidth / (columns + 0.12));
+      const blockHeight = blockWidth * 0.72;
+      const desiredRows = Math.min(12, 2 + Math.floor((levelNumber - 1) / 5));
+      const rows = Math.max(2, Math.min(desiredRows, Math.floor((platformY - 120) / blockHeight)));
+      const towerTypes = ["wood", "crystal", "stone", "wood", "tnt", "crystal", "wood", "stone"];
+      const bodyList = [];
+
+      centers.forEach((ratio, index) => {
+        const centerX = worldWidth * ratio;
         for (let row = 0; row < rows; row++) {
-          const count = row === rows - 1 ? 1 : columns;
-          const spacing = blockW * .97;
+          const count = columns;
+          const spacing = blockWidth * 0.965;
           for (let column = 0; column < count; column++) {
-            const offset = (column - (count - 1) / 2) * spacing;
-            const type = palette[(row * columns + column) % palette.length];
-            blocks.push(makeBlock(
-              centerX + offset,
-              top - blockH / 2 - row * blockH * .96,
-              blockW,
-              blockH,
-              type,
-              index,
-              top
-            ));
+            let type = towerTypes[(row * 2 + column + index + levelNumber - 1) % towerTypes.length];
+            const protectedTnt = levelNumber >= 4 && index === levelNumber % platformCount && row === 0;
+            if (protectedTnt) {
+              if (column === Math.floor(columns / 2)) type = "tnt";
+              else if (column === 0 || column === columns - 1) type = "stone";
+            }
+            const x = centerX + (column - (count - 1) / 2) * spacing;
+            const y = platformY - blockHeight / 2 - row * blockHeight * 0.98;
+            bodyList.push(makeBlock(x, y, blockWidth, blockHeight, type));
           }
         }
       });
+
+      if (levelNumber >= 3 && platformCount === 2) {
+        const bridgeWidth = Math.min(worldWidth * 0.19, platformWidth * 0.9);
+        const bridgeHeight = blockHeight * 0.52;
+        const bridgeY = platformY - rows * blockHeight - bridgeHeight / 2;
+        bodyList.push(makeBlock(worldWidth / 2, bridgeY, bridgeWidth, bridgeHeight, levelNumber % 2 ? "wood" : "stone"));
+      }
+      World.add(engine.world, bodyList);
       aimAngle = -Math.PI / 2;
       updateHud();
     }
-    function makeBlock(x, y, w, h, type, platformIndex, platformTop) {
-      const material = {
-        crate: { mass: 1.15, friction: .68, restitution: .16 },
-        crystal: { mass: .78, friction: .3, restitution: .24 },
-        steel: { mass: 3.5, friction: .82, restitution: .08 },
-        barrel: { mass: 1.3, friction: .42, restitution: .3 }
-      }[type];
-      return {
-        id: nextBodyId++,
-        x, y, w, h, type, platformIndex, platformTop,
-        vx: rand(-2, 2),
-        vy: 0,
-        angle: rand(-.018, .018),
-        angularVelocity: 0,
-        mass: material.mass,
-        friction: material.friction,
-        restitution: material.restitution,
-        static: false,
-        destroyed: false
-      };
+
+    function cannonPosition() {
+      return { x: worldWidth / 2, y: worldHeight - 95 };
     }
-    function invMass(body) {
-      return body.static ? 0 : 1 / body.mass;
-    }
-    function invInertia(body) {
-      if (body.static) return 0;
-      return 12 / (body.mass * (body.w * body.w + body.h * body.h));
-    }
-    function axes(body) {
-      const c = Math.cos(body.angle), s = Math.sin(body.angle);
-      return [{ x: c, y: s }, { x: -s, y: c }];
-    }
-    function projectionRadius(body, axis) {
-      const local = axes(body);
-      return body.w / 2 * Math.abs(dot(local[0], axis)) + body.h / 2 * Math.abs(dot(local[1], axis));
-    }
-    function supportPoint(body, direction) {
-      const [xAxis, yAxis] = axes(body);
-      return {
-        x: body.x + xAxis.x * (dot(xAxis, direction) >= 0 ? body.w / 2 : -body.w / 2) + yAxis.x * (dot(yAxis, direction) >= 0 ? body.h / 2 : -body.h / 2),
-        y: body.y + xAxis.y * (dot(xAxis, direction) >= 0 ? body.w / 2 : -body.w / 2) + yAxis.y * (dot(yAxis, direction) >= 0 ? body.h / 2 : -body.h / 2)
-      };
-    }
-    function velocityAt(body, radius) {
-      return { x: body.vx - body.angularVelocity * radius.y, y: body.vy + body.angularVelocity * radius.x };
-    }
-    function applyImpulse(body, impulse, radius) {
-      if (body.static) return;
-      body.vx += impulse.x / body.mass;
-      body.vy += impulse.y / body.mass;
-      body.angularVelocity += cross(radius, impulse) * invInertia(body);
-    }
-    function resolveBoxBox(a, b) {
-      const tests = [...axes(a), ...axes(b)];
-      const centerDelta = { x: b.x - a.x, y: b.y - a.y };
-      let minimumOverlap = Infinity;
-      let normal = null;
-      for (const axis of tests) {
-        const overlap = projectionRadius(a, axis) + projectionRadius(b, axis) - Math.abs(dot(centerDelta, axis));
-        if (overlap <= 0) return 0;
-        if (overlap < minimumOverlap) {
-          minimumOverlap = overlap;
-          const sign = dot(centerDelta, axis) >= 0 ? 1 : -1;
-          normal = { x: axis.x * sign, y: axis.y * sign };
-        }
-      }
-      const inverseA = invMass(a), inverseB = invMass(b), inverseTotal = inverseA + inverseB;
-      if (!inverseTotal || !normal) return 0;
-      const correction = Math.max(minimumOverlap - .15, 0) * .78 / inverseTotal;
-      a.x -= normal.x * correction * inverseA;
-      a.y -= normal.y * correction * inverseA;
-      b.x += normal.x * correction * inverseB;
-      b.y += normal.y * correction * inverseB;
-      const pointA = supportPoint(a, normal);
-      const pointB = supportPoint(b, { x: -normal.x, y: -normal.y });
-      const contact = { x: (pointA.x + pointB.x) / 2, y: (pointA.y + pointB.y) / 2 };
-      const rA = { x: contact.x - a.x, y: contact.y - a.y };
-      const rB = { x: contact.x - b.x, y: contact.y - b.y };
-      const velocityA = velocityAt(a, rA), velocityB = velocityAt(b, rB);
-      const relative = { x: velocityB.x - velocityA.x, y: velocityB.y - velocityA.y };
-      const normalVelocity = dot(relative, normal);
-      const impact = Math.max(0, -normalVelocity);
-      if (normalVelocity >= 0) return impact;
-      const crossA = cross(rA, normal), crossB = cross(rB, normal);
-      const denominator = inverseTotal + crossA * crossA * invInertia(a) + crossB * crossB * invInertia(b);
-      const restitution = Math.min(a.restitution ?? .08, b.restitution ?? .08);
-      const magnitude = -(1 + restitution) * normalVelocity / denominator;
-      const impulse = { x: normal.x * magnitude, y: normal.y * magnitude };
-      applyImpulse(a, { x: -impulse.x, y: -impulse.y }, rA);
-      applyImpulse(b, impulse, rB);
-      const updatedA = velocityAt(a, rA), updatedB = velocityAt(b, rB);
-      const tangentVelocity = { x: updatedB.x - updatedA.x, y: updatedB.y - updatedA.y };
-      const tangentRaw = {
-        x: tangentVelocity.x - dot(tangentVelocity, normal) * normal.x,
-        y: tangentVelocity.y - dot(tangentVelocity, normal) * normal.y
-      };
-      const tangentLength = Math.hypot(tangentRaw.x, tangentRaw.y);
-      if (tangentLength > .001) {
-        const tangent = { x: tangentRaw.x / tangentLength, y: tangentRaw.y / tangentLength };
-        const crossTA = cross(rA, tangent), crossTB = cross(rB, tangent);
-        const frictionDenominator = inverseTotal + crossTA * crossTA * invInertia(a) + crossTB * crossTB * invInertia(b);
-        const coefficient = Math.sqrt((a.friction ?? .5) * (b.friction ?? .5));
-        const frictionMagnitude = clamp(-dot(tangentVelocity, tangent) / frictionDenominator, -magnitude * coefficient, magnitude * coefficient);
-        const frictionImpulse = { x: tangent.x * frictionMagnitude, y: tangent.y * frictionMagnitude };
-        applyImpulse(a, { x: -frictionImpulse.x, y: -frictionImpulse.y }, rA);
-        applyImpulse(b, frictionImpulse, rB);
-      }
-      return impact;
-    }
-    function resolveCircleBox(ball, box) {
-      const dx = ball.x - box.x, dy = ball.y - box.y;
-      const c = Math.cos(box.angle), s = Math.sin(box.angle);
-      const localX = c * dx + s * dy;
-      const localY = -s * dx + c * dy;
-      const nearestX = clamp(localX, -box.w / 2, box.w / 2);
-      const nearestY = clamp(localY, -box.h / 2, box.h / 2);
-      let normalX = localX - nearestX, normalY = localY - nearestY;
-      let distance = Math.hypot(normalX, normalY);
-      if (distance >= ball.radius) return 0;
-      let penetration;
-      if (distance < .001) {
-        const toX = box.w / 2 - Math.abs(localX);
-        const toY = box.h / 2 - Math.abs(localY);
-        if (toX < toY) {
-          normalX = localX < 0 ? -1 : 1;
-          normalY = 0;
-          penetration = ball.radius + toX;
-        } else {
-          normalX = 0;
-          normalY = localY < 0 ? -1 : 1;
-          penetration = ball.radius + toY;
-        }
-        distance = .001;
-      } else {
-        normalX /= distance;
-        normalY /= distance;
-        penetration = ball.radius - distance;
-      }
-      const normal = { x: c * normalX - s * normalY, y: s * normalX + c * normalY };
-      const inverseBall = 1 / ball.mass, inverseBox = invMass(box), total = inverseBall + inverseBox;
-      const contact = { x: ball.x - normal.x * ball.radius, y: ball.y - normal.y * ball.radius };
-      const radiusBox = { x: contact.x - box.x, y: contact.y - box.y };
-      const velocityBox = velocityAt(box, radiusBox);
-      const relative = { x: ball.vx - velocityBox.x, y: ball.vy - velocityBox.y };
-      const normalVelocity = dot(relative, normal);
-      const impact = Math.max(0, -normalVelocity);
-      ball.x += normal.x * penetration * inverseBall / total;
-      ball.y += normal.y * penetration * inverseBall / total;
-      if (!box.static) {
-        box.x -= normal.x * penetration * inverseBox / total;
-        box.y -= normal.y * penetration * inverseBox / total;
-      }
-      if (normalVelocity >= 0) return impact;
-      const radiusCross = cross(radiusBox, normal);
-      const denominator = total + radiusCross * radiusCross * invInertia(box);
-      const impulseMagnitude = -(1 + .38) * normalVelocity / denominator;
-      const impulse = { x: normal.x * impulseMagnitude, y: normal.y * impulseMagnitude };
-      ball.vx += impulse.x * inverseBall;
-      ball.vy += impulse.y * inverseBall;
-      applyImpulse(box, { x: -impulse.x, y: -impulse.y }, radiusBox);
-      const tangent = { x: -normal.y, y: normal.x };
-      const updatedBoxVelocity = velocityAt(box, radiusBox);
-      const tangentVelocity = dot({ x: ball.vx - updatedBoxVelocity.x, y: ball.vy - updatedBoxVelocity.y }, tangent);
-      const tangentCross = cross(radiusBox, tangent);
-      const tangentDenominator = total + tangentCross * tangentCross * invInertia(box);
-      const friction = clamp(-tangentVelocity / tangentDenominator, -impulseMagnitude * .22, impulseMagnitude * .22);
-      ball.vx += tangent.x * friction * inverseBall;
-      ball.vy += tangent.y * friction * inverseBall;
-      applyImpulse(box, { x: -tangent.x * friction, y: -tangent.y * friction }, radiusBox);
-      return impact;
-    }
-    function blockImpact(block, impactSpeed, x, y) {
-      if (!block || block.destroyed || impactSpeed < 240) return;
-      if (block.type === "crystal" && impactSpeed > 255) shatterCrystal(block, x, y);
-      if (block.type === "barrel" && impactSpeed > 190) detonateBarrel(block, x, y);
-    }
-    function shatterCrystal(block, x, y) {
-      if (block.destroyed) return;
-      block.destroyed = true;
-      playGlassSound();
-      burstShards(x, y, block.w, block.h);
-      screenShake = Math.max(screenShake, 4);
-    }
-    function detonateBarrel(block, x, y) {
-      if (block.destroyed) return;
-      block.destroyed = true;
-      const radius = 145 + Math.min(level, 30) * 2;
-      shockwaves.push({ x, y, radius, age: 0, duration: .42 });
-      screenShake = Math.max(screenShake, 14);
-      playBoomSound();
-      burstFire(x, y);
-      for (const neighbor of blocks) {
-        if (neighbor.destroyed || neighbor.id === block.id) continue;
-        const dx = neighbor.x - x, dy = neighbor.y - y;
-        const distance = Math.max(20, Math.hypot(dx, dy));
-        if (distance >= radius) continue;
-        const force = (1 - distance / radius) * (720 + Math.min(level, 25) * 12);
-        neighbor.vx += dx / distance * force / Math.sqrt(neighbor.mass);
-        neighbor.vy += dy / distance * force / Math.sqrt(neighbor.mass) - 100;
-        neighbor.angularVelocity += rand(-5, 5) * (1 - distance / radius);
-        if (neighbor.type === "crystal" && force > 380) shatterCrystal(neighbor, neighbor.x, neighbor.y);
-        if (neighbor.type === "barrel" && force > 500) detonateBarrel(neighbor, neighbor.x, neighbor.y);
-      }
-    }
-    function physicsStep(dt) {
-      for (const block of blocks) {
-        if (block.destroyed) continue;
-        block.vy += GRAVITY * dt;
-        block.x += block.vx * dt;
-        block.y += block.vy * dt;
-        block.angle += block.angularVelocity * dt;
-        block.angularVelocity *= Math.pow(.997, dt * 60);
-        block.vx *= Math.pow(.999, dt * 60);
-      }
-      for (const ball of cannonballs) {
-        if (!ball.alive) continue;
-        ball.age += dt;
-        ball.vy += GRAVITY * .22 * dt;
-        ball.x += ball.vx * dt;
-        ball.y += ball.vy * dt;
-        ball.angle += ball.spin * dt;
-        for (const block of blocks) {
-          if (block.destroyed) continue;
-          const impact = resolveCircleBox(ball, block);
-          if (impact > 0) {
-            blockImpact(block, Math.max(impact, Math.hypot(ball.vx, ball.vy) * .45), ball.x, ball.y);
-            createImpactSparks(ball.x, ball.y, block.type);
-            ball.alive = false;
-            break;
-          }
-        }
-      }
-      for (let i = 0; i < blocks.length; i++) {
-        const a = blocks[i];
-        if (a.destroyed) continue;
-        for (let j = i + 1; j < blocks.length; j++) {
-          const b = blocks[j];
-          if (b.destroyed) continue;
-          const impact = resolveBoxBox(a, b);
-          if (impact > 0) {
-            blockImpact(a, impact, (a.x + b.x) / 2, (a.y + b.y) / 2);
-            blockImpact(b, impact, (a.x + b.x) / 2, (a.y + b.y) / 2);
-          }
-        }
-        for (const platform of platforms) {
-          if (a.destroyed) break;
-          const impact = resolveBoxBox(a, platform);
-          if (impact > 0) blockImpact(a, impact, a.x, platform.top);
-        }
-      }
-      cannonballs = cannonballs.filter(ball => ball.alive && ball.age < 5 && ball.x > -80 && ball.x < worldWidth + 80 && ball.y < worldHeight + 80);
-      blocks = blocks.filter(block => !block.destroyed && block.y < block.platformTop + 60 && block.x > -150 && block.x < worldWidth + 150);
-      updateEffects(dt);
-      updateHud();
-    }
-    function updateEffects(dt) {
-      for (const particle of particles) {
-        particle.age += dt;
-        particle.vy += (particle.gravity ?? 500) * dt;
-        particle.x += particle.vx * dt;
-        particle.y += particle.vy * dt;
-        particle.rotation += particle.spin * dt;
-        particle.vx *= Math.pow(.995, dt * 60);
-      }
-      particles = particles.filter(particle => particle.age < particle.life);
-      for (const wave of shockwaves) wave.age += dt;
-      shockwaves = shockwaves.filter(wave => wave.age < wave.duration);
-      screenShake *= Math.pow(.08, dt);
-    }
-    function makeParticle(x, y, color, options = {}) {
-      particles.push({
-        x, y, color,
-        vx: options.vx ?? rand(-180, 180),
-        vy: options.vy ?? rand(-230, 60),
-        size: options.size ?? rand(2, 6),
-        age: 0,
-        life: options.life ?? rand(.35, .9),
-        rotation: rand(0, Math.PI * 2),
-        spin: rand(-12, 12),
-        gravity: options.gravity ?? 520,
-        shape: options.shape ?? "dot"
-      });
-    }
-    function createImpactSparks(x, y, type) {
-      const colors = type === "crystal" ? ["#b8ffff", "#70eaff", "#b8ffdf"] : ["#ffe195", "#fff4d0", "#ff8c56"];
-      for (let i = 0; i < 10; i++) makeParticle(x, y, colors[i % colors.length], { size: rand(2, 4), life: .32, gravity: 180 });
-      playImpactSound();
-    }
-    function burstShards(x, y, width, height) {
-      for (let i = 0; i < 18; i++) {
-        makeParticle(x + rand(-width / 2, width / 2), y + rand(-height / 2, height / 2), ["#baffff", "#64e8f4", "#e0ffff"][i % 3], {
-          vx: rand(-260, 260), vy: rand(-320, 80), size: rand(4, 10), life: rand(.5, 1.1), gravity: 720, shape: "shard"
-        });
-      }
-    }
-    function burstFire(x, y) {
-      for (let i = 0; i < 38; i++) makeParticle(x, y, ["#ff4838", "#ffb43c", "#ffe46f", "#a32df1"][i % 4], {
-        vx: rand(-380, 380), vy: rand(-410, 140), size: rand(3, 10), life: rand(.45, 1), gravity: 560, shape: "fire"
-      });
-    }
-    function confettiBurst() {
-      for (let i = 0; i < 100; i++) makeParticle(rand(0, worldWidth), rand(-worldHeight * .4, -10), ["#ffdf67", "#fd6070", "#6ce4d0", "#83cfff", "#bd88ff"][i % 5], {
-        vx: rand(-100, 100), vy: rand(80, 260), size: rand(4, 9), life: rand(1.2, 2.5), gravity: 350, shape: "confetti"
-      });
-    }
-    function audio() {
-      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioContext.state === "suspended") audioContext.resume();
-      return audioContext;
-    }
-    function tone(frequency, duration, waveform, volume, endFrequency = frequency) {
-      try {
-        const sound = audio();
-        const oscillator = sound.createOscillator(), gain = sound.createGain();
-        oscillator.type = waveform;
-        oscillator.frequency.setValueAtTime(frequency, sound.currentTime);
-        oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), sound.currentTime + duration);
-        gain.gain.setValueAtTime(volume, sound.currentTime);
-        gain.gain.exponentialRampToValueAtTime(.001, sound.currentTime + duration);
-        oscillator.connect(gain).connect(sound.destination);
-        oscillator.start();
-        oscillator.stop(sound.currentTime + duration);
-      } catch (error) {
-        console.warn("Audio unavailable", error);
-      }
-    }
-    function playImpactSound() { tone(210, .08, "triangle", .035, 90); }
-    function playShotSound() { tone(170, .16, "sawtooth", .08, 52); }
-    function playGlassSound() {
-      try {
-        const sound = audio();
-        const length = Math.floor(sound.sampleRate * .42);
-        const buffer = sound.createBuffer(1, length, sound.sampleRate);
-        const channel = buffer.getChannelData(0);
-        for (let i = 0; i < length; i++) channel[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.2);
-        const source = sound.createBufferSource(), filter = sound.createBiquadFilter(), gain = sound.createGain();
-        filter.type = "highpass"; filter.frequency.value = 1050;
-        gain.gain.setValueAtTime(.22, sound.currentTime);
-        gain.gain.exponentialRampToValueAtTime(.001, sound.currentTime + .42);
-        source.buffer = buffer;
-        source.connect(filter).connect(gain).connect(sound.destination);
-        source.start();
-        tone(1550, .17, "sine", .05, 380);
-      } catch (error) {
-        console.warn("Glass audio unavailable", error);
-      }
-    }
-    function playBoomSound() {
-      tone(105, .52, "sawtooth", .18, 30);
-      tone(62, .48, "sine", .2, 28);
-    }
-    function aimAt(clientX, clientY) {
+    function updateAim(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
       const targetX = clientX - rect.left;
       const targetY = clientY - rect.top;
-      lastPointer = { x: targetX, y: targetY };
       const cannon = cannonPosition();
-      const rawAngle = Math.atan2(targetY - cannon.y, targetX - cannon.x);
-      aimAngle = clamp(rawAngle, -Math.PI + .12, -.12);
+      aimAngle = clamp(Math.atan2(targetY - cannon.y, targetX - cannon.x), -Math.PI + 0.13, -0.12);
     }
-    function cannonPosition() {
-      return { x: worldWidth / 2, y: worldHeight - Math.max(57, worldHeight * .085) };
+    function ballStart() {
+      const cannon = cannonPosition();
+      const muzzle = 66;
+      return {
+        x: cannon.x + Math.cos(aimAngle) * muzzle,
+        y: cannon.y + Math.sin(aimAngle) * muzzle
+      };
+    }
+    function trajectoryPoints() {
+      const start = ballStart();
+      const speed = 14 * 60;
+      const vx = Math.cos(aimAngle) * speed;
+      const vy = Math.sin(aimAngle) * speed;
+      const points = [];
+      for (let t = 0.08; t <= 1.32; t += 0.08) {
+        const x = start.x + vx * t;
+        const y = start.y + vy * t + 0.5 * GRAVITY_PX_S2 * t * t;
+        if (x < -5 || x > worldWidth + 5 || y > platformY + 130) break;
+        points.push({ x, y });
+      }
+      return points;
     }
     function shoot() {
       if (state !== "running" || ammo <= 0) return;
-      const cannon = cannonPosition();
-      const muzzle = 65;
-      const startX = cannon.x + Math.cos(aimAngle) * muzzle;
-      const startY = cannon.y + Math.sin(aimAngle) * muzzle;
-      const speed = 790;
-      cannonballs.push({
-        x: startX,
-        y: startY,
-        vx: Math.cos(aimAngle) * speed,
-        vy: Math.sin(aimAngle) * speed,
-        radius: 8,
-        mass: .62,
-        angle: aimAngle,
-        spin: 14,
-        age: 0,
-        alive: true
+      const start = ballStart();
+      const ball = Bodies.circle(start.x, start.y, 11, {
+        label: "cyber-cannonball",
+        density: 0.008,
+        friction: 0.025,
+        frictionAir: 0.0015,
+        restitution: 0.45,
+        slop: 0.01
       });
+      ball.gameType = "cannonball";
+      ball.gameAge = 0;
+      World.add(engine.world, ball);
+      Body.setVelocity(ball, { x: Math.cos(aimAngle) * 14, y: Math.sin(aimAngle) * 14 });
+      cannonballs.push(ball);
       ammo--;
-      playShotSound();
+      ballsFired++;
+      particles.push({ kind: "muzzle", x: start.x, y: start.y, life: 0.22, maxLife: 0.22, size: 23 });
+      playCannonSound();
       updateHud();
     }
-    function startRun() {
-      if (state !== "ready") return;
-      state = "running";
-      ammo = MAX_AMMO;
-      cannonballs = [];
-      aiming = false;
-      accumulator = 0;
-      lastFrame = performance.now();
-      showOverlay("");
-      el("aimHint").textContent = "DRAG TO AIM · RELEASE TO FIRE";
-      updateHud();
+
+    function bodyImpactSpeed(bodyA, bodyB) {
+      return Math.max(bodyA.speed || 0, bodyB.speed || 0) * 60;
     }
+    function removeDestructible(body) {
+      if (!body || body.gameDestroyed) return;
+      body.gameDestroyed = true;
+      Composite.remove(engine.world, body);
+    }
+    function shatterCrystal(body) {
+      if (body.gameDestroyed) return;
+      const { x, y } = body.position;
+      const extent = Math.max(body.bounds.max.x - body.bounds.min.x, body.bounds.max.y - body.bounds.min.y);
+      for (let index = 0; index < 16; index++) {
+        const angle = Math.PI * 2 * index / 16 + rand(-0.15, 0.15);
+        particles.push({
+          kind: "shard",
+          x, y,
+          vx: Math.cos(angle) * rand(95, 250),
+          vy: Math.sin(angle) * rand(95, 250) - 70,
+          life: rand(0.55, 1.15),
+          maxLife: 1.15,
+          size: rand(4, Math.max(6, extent * 0.24)),
+          color: index % 2 ? "#78fff0" : "#b8fbff"
+        });
+      }
+      removeDestructible(body);
+      screenShake = Math.max(screenShake, 4);
+      playGlassSound();
+    }
+    function queueExplosion(body) {
+      if (!body || body.gameDestroyed || body.gameExploded) return;
+      body.gameExploded = true;
+      pendingExplosions.push(body);
+      if (processingExplosions) return;
+      processingExplosions = true;
+      while (pendingExplosions.length) detonateBarrel(pendingExplosions.shift());
+      processingExplosions = false;
+    }
+    function detonateBarrel(barrel) {
+      const { x, y } = barrel.position;
+      const radius = 180;
+      removeDestructible(barrel);
+      shockwaves.push({ x, y, radius: 0, maxRadius: radius, life: 0.45, maxLife: 0.45 });
+      screenShake = Math.max(screenShake, 13);
+      playExplosionSound();
+      for (let index = 0; index < 34; index++) {
+        const angle = rand(0, Math.PI * 2);
+        const speed = rand(70, 330);
+        particles.push({
+          kind: "fire",
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 70,
+          life: rand(0.35, 0.9),
+          maxLife: 0.9,
+          size: rand(3, 9),
+          color: index % 3 ? "#ff8a32" : "#ffe77a"
+        });
+      }
+      for (const body of [...blocks, ...cannonballs]) {
+        if (body === barrel || body.gameDestroyed || body.isStatic) continue;
+        const dx = body.position.x - x;
+        const dy = body.position.y - y;
+        const distance = Math.hypot(dx, dy);
+        if (distance > radius) continue;
+        const falloff = 1 - distance / radius;
+        const direction = distance > 0.01 ? { x: dx / distance, y: dy / distance } : { x: 0, y: -1 };
+        const force = 0.045 * falloff;
+        const torqueOffset = Math.max(body.bounds.max.x - body.bounds.min.x, body.bounds.max.y - body.bounds.min.y) * 0.18;
+        const applicationPoint = {
+          x: body.position.x - direction.y * torqueOffset,
+          y: body.position.y + direction.x * torqueOffset
+        };
+        Body.applyForce(body, applicationPoint, { x: direction.x * force, y: direction.y * force });
+        if (body.gameType === "tnt" && distance < radius * 0.68) {
+          body.gameExploded = true;
+          pendingExplosions.push(body);
+        }
+      }
+    }
+    Events.on(engine, "collisionStart", event => {
+      for (const pair of event.pairs) {
+        const { bodyA, bodyB } = pair;
+        const impact = bodyImpactSpeed(bodyA, bodyB);
+        for (const body of [bodyA, bodyB]) {
+          if (body.gameDestroyed) continue;
+          if (body.gameType === "crystal" && impact > 245) shatterCrystal(body);
+          if (body.gameType === "tnt" && impact > 135) queueExplosion(body);
+        }
+      }
+    });
+
+    function updatePhysicsState(stepSeconds) {
+      for (const ball of cannonballs) {
+        if (ball.gameDestroyed) continue;
+        ball.gameAge += stepSeconds;
+        if (ball.gameAge > 6 || ball.position.y > worldHeight + 110 || ball.position.x < -120 || ball.position.x > worldWidth + 120) {
+          ball.gameDestroyed = true;
+          Composite.remove(engine.world, ball);
+        }
+      }
+      cannonballs = cannonballs.filter(ball => !ball.gameDestroyed);
+      for (const body of blocks) {
+        if (!body.gameDestroyed && body.position.y > platformY + 65) removeDestructible(body);
+      }
+      blocks = blocks.filter(body => !body.gameDestroyed);
+      for (const particle of particles) {
+        particle.life -= stepSeconds;
+        particle.x += (particle.vx || 0) * stepSeconds;
+        particle.y += (particle.vy || 0) * stepSeconds;
+        if (particle.kind === "shard" || particle.kind === "fire") {
+          particle.vy += 420 * stepSeconds;
+          particle.vx *= 0.985;
+        }
+      }
+      particles = particles.filter(particle => particle.life > 0);
+      for (const wave of shockwaves) {
+        wave.life -= stepSeconds;
+        wave.radius = wave.maxRadius * (1 - wave.life / wave.maxLife);
+      }
+      shockwaves = shockwaves.filter(wave => wave.life > 0);
+      screenShake = Math.max(0, screenShake - 28 * stepSeconds);
+      updateHud();
+      if (state === "running" && ballsFired > 0 && blocks.length === 0 && !alreadySaved) completeRun();
+      else if (state === "running" && ammo === 0 && cannonballs.length === 0) failRun();
+    }
+
     function failRun() {
       if (state !== "running") return;
       state = "lost";
-      el("gameOverMessage").textContent = `${blocks.length} block${blocks.length === 1 ? "" : "s"} still stand. Aim for the lower crates or ignite a fuel drum.`;
+      el("gameOverMessage").textContent = `${blocks.length} block${blocks.length === 1 ? "" : "s"} remain above the fall line. Aim for the supports or ignite a fuel drum.`;
       showOverlay("gameOverOverlay");
       updateHud();
     }
+    function confettiBurst() {
+      const colors = ["#ff4157", "#ffd45b", "#45e4dc", "#fff4d6", "#9d81ff"];
+      for (let index = 0; index < 90; index++) {
+        particles.push({
+          kind: "confetti",
+          x: rand(0, worldWidth),
+          y: rand(-worldHeight * 0.3, -15),
+          vx: rand(-45, 45),
+          vy: rand(70, 240),
+          life: rand(1.3, 2.4),
+          maxLife: 2.4,
+          size: rand(3, 7),
+          color: colors[index % colors.length]
+        });
+      }
+    }
     async function completeRun() {
-      if (state !== "running" || saveInProgress) return;
+      if (state !== "running" || alreadySaved || ballsFired === 0 || blocks.length !== 0) return;
       state = "saving";
-      saveInProgress = true;
-      const completedLevel = level;
-      const reward = 15 + completedLevel * 2;
-      el("resultEyebrow").textContent = `LEVEL ${completedLevel} CLEARED`;
+      alreadySaved = true;
+      const clearedLevel = level;
+      const reward = 15 + clearedLevel * 2;
+      el("resultEyebrow").textContent = `LEVEL ${clearedLevel} CLEARED`;
       el("resultTitle").textContent = "TOWER TOPPLER!";
       el("resultPoints").textContent = `+${reward} PTS`;
       el("resultMessage").textContent = "Saving your cleared level and cannon bonus…";
@@ -742,58 +644,71 @@
       showOverlay("resultOverlay");
       confettiBurst();
       try {
+        let nextProfile;
+        let pointsAlreadyAwarded = false;
         if (account && !guestMode) {
           const ref = doc(db, "users", account.uid);
-          let updated;
-          let alreadySaved = false;
           await runTransaction(db, async transaction => {
             const snapshot = await transaction.get(ref);
             const current = normalizeProfile(snapshot.exists() ? snapshot.data() : defaults(account), account);
-            if (current.smashLevel > completedLevel) {
-              updated = current;
-              alreadySaved = true;
+            if (current.smashLevel > clearedLevel) {
+              nextProfile = current;
+              pointsAlreadyAwarded = true;
               return;
             }
-            current.smashLevel = completedLevel + 1;
-            current.pts += reward;
-            Object.assign(current, {
+            nextProfile = {
+              ...current,
+              smashLevel: clearedLevel + 1,
+              pts: current.pts + reward,
               email: account.email || "",
               displayName: account.displayName || current.displayName,
               photoURL: account.photoURL || ""
-            });
-            transaction.set(ref, current, { merge: true });
-            updated = current;
+            };
+            transaction.set(ref, nextProfile, { merge: true });
           });
-          profile = updated;
-          if (alreadySaved) {
-            el("resultEyebrow").textContent = "LEVEL ALREADY SAVED";
-            el("resultPoints").textContent = "SYNCED";
-            el("resultMessage").textContent = "Progress from another device is synced. No duplicate points were added.";
-          }
         } else {
-          profile.smashLevel = completedLevel + 1;
-          profile.pts += reward;
-          saveGuestProfile();
+          nextProfile = {
+            ...profile,
+            smashLevel: Math.max(profile.smashLevel, clearedLevel + 1),
+            pts: profile.pts + reward
+          };
+          saveGuestProfile(nextProfile);
         }
-        if (!alreadySaved) el("resultMessage").textContent = "Your next level and bonus points are saved.";
-        el("nextLevel").textContent = "NEXT LEVEL ➔";
+        profile = nextProfile;
+        if (pointsAlreadyAwarded) {
+          el("resultEyebrow").textContent = "LEVEL ALREADY SAVED";
+          el("resultPoints").textContent = "SYNCED";
+          el("resultMessage").textContent = "Progress from another device is synced. No duplicate points were added.";
+        } else {
+          el("resultMessage").textContent = "Your next level and bonus points are saved.";
+        }
         el("nextLevel").disabled = false;
         state = "won";
         updateHud();
       } catch (error) {
+        alreadySaved = false;
         state = "save-failed";
         el("resultEyebrow").textContent = "SAVE FAILED";
         el("resultTitle").textContent = "LEVEL CLEAR";
         el("resultMessage").textContent = `Could not save your points: ${error.message}. Retry the save before continuing.`;
         el("nextLevel").textContent = "RETRY SAVE";
         el("nextLevel").disabled = false;
-      } finally {
-        saveInProgress = false;
       }
     }
-    function advanceLevel() {
+    function startRun() {
+      if (state !== "ready") return;
+      state = "running";
+      aiming = false;
+      accumulator = 0;
+      lastFrame = performance.now();
+      showOverlay("");
+      el("aimHint").textContent = "DRAG TO AIM · RELEASE TO FIRE";
+      updateHud();
+    }
+    async function advanceLevel() {
       if (state === "save-failed") {
-        completeRunFromSaveRetry();
+        state = "running";
+        await completeRun();
         return;
       }
       if (state !== "won") return;
@@ -803,291 +718,349 @@
       showOverlay("startOverlay");
       updateHud();
     }
-    async function completeRunFromSaveRetry() {
-      state = "running";
-      await completeRun();
-    }
     function retryRun() {
       createLevel(level);
       state = "ready";
       showOverlay("startOverlay");
       updateHud();
     }
-    function drawBackground(w, h, time) {
-      const sky = ctx.createLinearGradient(0, 0, 0, h * .62);
-      sky.addColorStop(0, "#62c7ed");
-      sky.addColorStop(.52, "#a9e3ed");
-      sky.addColorStop(1, "#ffe6b7");
+
+    function drawBackground(width, height, time) {
+      const sky = ctx.createLinearGradient(0, 0, 0, height * 0.66);
+      sky.addColorStop(0, "#56b9e8");
+      sky.addColorStop(0.48, "#a6e2eb");
+      sky.addColorStop(1, "#ffe4b2");
       ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, w, h);
-      const sunX = w * .79, sunY = h * .17;
-      const sunGlow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, h * .27);
-      sunGlow.addColorStop(0, "#fff9c8d9");
-      sunGlow.addColorStop(.18, "#ffe99177");
-      sunGlow.addColorStop(1, "#ffe99100");
-      ctx.fillStyle = sunGlow;
-      ctx.fillRect(0, 0, w, h * .5);
+      ctx.fillRect(0, 0, width, height);
+      const sunX = width * 0.79, sunY = height * 0.16;
+      const glow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, height * 0.3);
+      glow.addColorStop(0, "#fff9c9dd");
+      glow.addColorStop(0.2, "#ffe99177");
+      glow.addColorStop(1, "#ffe99100");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height * 0.52);
       ctx.fillStyle = "#fff4c9";
-      ctx.beginPath(); ctx.arc(sunX, sunY, Math.max(17, h * .045), 0, Math.PI * 2); ctx.fill();
-      drawCloud(w * .18, h * .2, .8);
-      drawCloud(w * .49, h * .13, .57);
-      drawCloud(w * .91, h * .29, .68);
-      const horizon = h * .39;
-      ctx.fillStyle = "#71cbd3";
-      ctx.fillRect(0, horizon, w, h * .16);
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, Math.max(17, height * 0.045), 0, Math.PI * 2);
+      ctx.fill();
+      drawCloud(width * 0.16, height * 0.2, 0.76);
+      drawCloud(width * 0.48, height * 0.13, 0.55);
+      drawCloud(width * 0.92, height * 0.28, 0.65);
+      const horizon = height * 0.39;
+      ctx.fillStyle = "#67c5d2";
+      ctx.fillRect(0, horizon, width, height * 0.17);
       ctx.strokeStyle = "#d4fff37a";
       ctx.lineWidth = 1;
-      for (let i = 0; i < 9; i++) {
-        const y = horizon + 8 + i * 9;
+      for (let index = 0; index < 8; index++) {
+        const y = horizon + 9 + index * 8;
         ctx.beginPath();
-        ctx.moveTo(0, y + Math.sin(time / 500 + i) * 2);
-        ctx.quadraticCurveTo(w * .5, y - 4, w, y + Math.cos(time / 620 + i) * 2);
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y + Math.sin(time / 1000 + index) * 2);
         ctx.stroke();
       }
-      ctx.fillStyle = "#78a995";
-      ctx.beginPath(); ctx.moveTo(0, horizon + 7);
-      ctx.quadraticCurveTo(w * .21, horizon - 36, w * .43, horizon + 5);
-      ctx.quadraticCurveTo(w * .72, horizon - 29, w, horizon + 9);
-      ctx.lineTo(w, h * .6); ctx.lineTo(0, h * .6); ctx.closePath(); ctx.fill();
-      const sand = ctx.createLinearGradient(0, h * .48, 0, h);
-      sand.addColorStop(0, "#f5d69c");
-      sand.addColorStop(.5, "#eebd79");
-      sand.addColorStop(1, "#d6925f");
-      ctx.fillStyle = sand;
-      ctx.fillRect(0, h * .49, w, h * .51);
-      ctx.fillStyle = "#fff2be55";
-      ctx.beginPath(); ctx.ellipse(w * .5, h * .54, w * .55, h * .12, 0, 0, Math.PI * 2); ctx.fill();
-      for (let i = 0; i < 24; i++) {
-        const x = (i * 97 + 31) % w;
-        const y = h * (.52 + (i * 37 % 45) / 100);
-        ctx.fillStyle = i % 2 ? "#bd7f4e3b" : "#fff3c04a";
-        ctx.beginPath(); ctx.arc(x, y, 1 + (i % 3), 0, Math.PI * 2); ctx.fill();
-      }
+      ctx.fillStyle = "#f3d09a";
+      ctx.fillRect(0, horizon + height * 0.17, width, height);
+      ctx.fillStyle = "#e7bb7f";
+      ctx.beginPath();
+      ctx.moveTo(0, height * 0.67);
+      ctx.quadraticCurveTo(width * 0.52, height * 0.6, width, height * 0.69);
+      ctx.lineTo(width, height);
+      ctx.lineTo(0, height);
+      ctx.fill();
     }
     function drawCloud(x, y, scale) {
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(scale, scale);
-      ctx.fillStyle = "#ffffffb8";
+      ctx.fillStyle = "#ffffff8c";
       ctx.beginPath();
-      ctx.ellipse(0, 5, 29, 11, 0, 0, Math.PI * 2);
-      ctx.ellipse(-16, 1, 13, 11, 0, 0, Math.PI * 2);
-      ctx.ellipse(0, -5, 17, 15, 0, 0, Math.PI * 2);
-      ctx.ellipse(18, 2, 14, 10, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 6, 31, 10, 0, 0, Math.PI * 2);
+      ctx.ellipse(-15, 2, 13, 11, 0, 0, Math.PI * 2);
+      ctx.ellipse(1, -3, 17, 15, 0, 0, Math.PI * 2);
+      ctx.ellipse(17, 3, 14, 11, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
-    function drawPlatform(platform) {
-      const depth = 14;
-      const left = platform.x - platform.w / 2, right = platform.x + platform.w / 2;
-      const top = platform.top;
+    function drawPlatform(body) {
+      const vertices = body.vertices;
+      const { min, max } = body.bounds;
       ctx.save();
-      ctx.shadowColor = "#6b502c66";
+      ctx.shadowColor = "#44332166";
       ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 8;
+      ctx.shadowOffsetY = 9;
+      const gradient = ctx.createLinearGradient(min.x, min.y, max.x, max.y);
+      gradient.addColorStop(0, "#e9f1f0");
+      gradient.addColorStop(0.28, "#85949c");
+      gradient.addColorStop(0.55, "#455462");
+      gradient.addColorStop(1, "#273542");
       ctx.beginPath();
-      ctx.moveTo(left, top); ctx.lineTo(right, top); ctx.lineTo(right + 7, top + depth); ctx.lineTo(left - 7, top + depth); ctx.closePath();
-      const side = ctx.createLinearGradient(0, top, 0, top + depth);
-      side.addColorStop(0, "#b36b42"); side.addColorStop(1, "#784c47");
-      ctx.fillStyle = side; ctx.fill();
+      vertices.forEach((vertex, index) => index ? ctx.lineTo(vertex.x, vertex.y) : ctx.moveTo(vertex.x, vertex.y));
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
       ctx.shadowColor = "transparent";
-      ctx.beginPath();
-      ctx.moveTo(left, top); ctx.lineTo(left + 8, top - 8); ctx.lineTo(right + 8, top - 8); ctx.lineTo(right, top); ctx.closePath();
-      ctx.fillStyle = "#ffdc9b"; ctx.fill();
-      ctx.strokeStyle = "#fff2c2"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(right, top); ctx.strokeStyle = "#fff1bd"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = "#f8fbf2";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#d8a85f";
+      ctx.fillRect(min.x + 5, max.y - 5, max.x - min.x - 10, 4);
       ctx.restore();
     }
-    function drawBlock(block) {
-      const d = Math.max(4, block.w * .12);
+    function drawBody(body) {
+      if (body.gameDestroyed) return;
+      const vertices = body.vertices;
+      const bounds = body.bounds;
+      const gradient = ctx.createLinearGradient(bounds.min.x, bounds.min.y, bounds.max.x, bounds.max.y);
+      const palettes = {
+        wood: ["#ffe0a0", "#b96a31", "#71391f"],
+        crystal: ["#e6ffff", "#5de2e2", "#2a819b"],
+        stone: ["#c2d0d5", "#657680", "#33414e"],
+        tnt: ["#ffb45a", "#e13c47", "#702330"]
+      };
+      const colors = palettes[body.gameType] || palettes.wood;
+      gradient.addColorStop(0, colors[0]);
+      gradient.addColorStop(0.48, colors[1]);
+      gradient.addColorStop(1, colors[2]);
       ctx.save();
-      ctx.translate(block.x, block.y);
-      ctx.rotate(block.angle);
-      ctx.shadowColor = "#58452c66";
-      ctx.shadowBlur = 7;
+      ctx.shadowColor = body.gameType === "crystal" ? "#69fff1a8" : "#17233455";
+      ctx.shadowBlur = body.gameType === "crystal" ? 12 : 7;
       ctx.shadowOffsetY = 4;
-      if (block.type === "crate") drawCrate(block, d);
-      else if (block.type === "crystal") drawCrystal(block, d);
-      else if (block.type === "steel") drawSteel(block, d);
-      else drawBarrel(block, d);
+      ctx.beginPath();
+      vertices.forEach((vertex, index) => index ? ctx.lineTo(vertex.x, vertex.y) : ctx.moveTo(vertex.x, vertex.y));
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = body.gameType === "crystal" ? "#eaffff" : "#fff3c994";
+      ctx.stroke();
+      ctx.translate(body.position.x, body.position.y);
+      ctx.rotate(body.angle);
+      if (body.gameType === "wood") {
+        ctx.strokeStyle = "#542b1caa";
+        ctx.lineWidth = 2;
+        const width = Math.max(14, (bounds.max.x - bounds.min.x) * 0.5);
+        const height = Math.max(11, (bounds.max.y - bounds.min.y) * 0.5);
+        ctx.strokeRect(-width / 2, -height / 2, width, height);
+        ctx.beginPath();
+        ctx.moveTo(-width / 2, -height / 2);
+        ctx.lineTo(width / 2, height / 2);
+        ctx.moveTo(width / 2, -height / 2);
+        ctx.lineTo(-width / 2, height / 2);
+        ctx.stroke();
+      } else if (body.gameType === "crystal") {
+        ctx.strokeStyle = "#efffffdd";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-7, -8);
+        ctx.lineTo(3, 0);
+        ctx.lineTo(-2, 10);
+        ctx.moveTo(7, -10);
+        ctx.lineTo(1, -1);
+        ctx.stroke();
+      } else if (body.gameType === "stone") {
+        ctx.strokeStyle = "#eff6f644";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-8, -4);
+        ctx.lineTo(-1, -8);
+        ctx.lineTo(6, -6);
+        ctx.moveTo(-3, 5);
+        ctx.lineTo(6, 2);
+        ctx.stroke();
+      } else if (body.gameType === "tnt") {
+        const width = Math.max(17, bounds.max.x - bounds.min.x);
+        const height = Math.max(15, bounds.max.y - bounds.min.y);
+        ctx.fillStyle = "#542432";
+        ctx.fillRect(-width * 0.34, -height * 0.15, width * 0.68, height * 0.32);
+        ctx.fillStyle = "#ffe4a0";
+        ctx.font = "900 9px system-ui";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("TNT", 0, 0);
+        ctx.strokeStyle = "#ffe2a4";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(-width * 0.4, -height * 0.43, width * 0.8, height * 0.13);
+        ctx.strokeRect(-width * 0.4, height * 0.3, width * 0.8, height * 0.13);
+      }
       ctx.restore();
     }
-    function drawCrate(block, depth) {
-      const w = block.w, h = block.h;
-      const wood = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
-      wood.addColorStop(0, "#f4b65d"); wood.addColorStop(.55, "#bd742f"); wood.addColorStop(1, "#754329");
-      ctx.fillStyle = "#81462c";
-      ctx.fillRect(-w / 2 + 3, -h / 2 + 2, w, h);
-      ctx.fillStyle = wood;
-      ctx.fillRect(-w / 2, -h / 2, w - depth * .5, h - depth * .5);
-      ctx.fillStyle = "#f7ca78";
-      ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(-w / 2 + depth, -h / 2 - depth); ctx.lineTo(w / 2, -h / 2 - depth); ctx.lineTo(w / 2 - depth * .5, -h / 2); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "#704424"; ctx.lineWidth = 2;
-      ctx.strokeRect(-w / 2 + 4, -h / 2 + 4, w - depth * .5 - 8, h - depth * .5 - 8);
-      ctx.beginPath(); ctx.moveTo(-w * .34, -h * .33); ctx.lineTo(w * .28, h * .25); ctx.moveTo(w * .28, -h * .33); ctx.lineTo(-w * .34, h * .25); ctx.stroke();
-      for (const point of [[-w * .38, -h * .34], [w * .32, -h * .34], [-w * .38, h * .25], [w * .32, h * .25]]) {
-        ctx.fillStyle = "#ffe19c"; ctx.beginPath(); ctx.arc(point[0], point[1], 1.6, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    function drawCrystal(block, depth) {
-      const w = block.w, h = block.h;
-      ctx.shadowColor = "#1ed9e7aa"; ctx.shadowBlur = 12;
-      const ice = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
-      ice.addColorStop(0, "#edffff"); ice.addColorStop(.35, "#69e5ee"); ice.addColorStop(.75, "#45b7d5"); ice.addColorStop(1, "#68ffd0");
-      ctx.fillStyle = "#237a9b";
-      ctx.fillRect(-w / 2 + 3, -h / 2 + 2, w, h);
-      ctx.fillStyle = ice;
-      ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2 - depth, -h / 2); ctx.lineTo(w / 2, -h / 2 + depth); ctx.lineTo(w / 2, h / 2 - depth); ctx.lineTo(w / 2 - depth, h / 2); ctx.lineTo(-w / 2, h / 2); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "#efffff"; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = "#ffffff63"; ctx.beginPath(); ctx.moveTo(-w * .34, -h * .34); ctx.lineTo(-w * .05, -h * .34); ctx.lineTo(-w * .3, h * .24); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "#e9ffff80"; ctx.beginPath(); ctx.moveTo(w * .1, -h * .35); ctx.lineTo(-w * .02, h * .32); ctx.moveTo(w * .3, -h * .24); ctx.lineTo(w * .06, h * .28); ctx.stroke();
-    }
-    function drawSteel(block, depth) {
-      const w = block.w, h = block.h;
-      const metal = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-      metal.addColorStop(0, "#91a4b8"); metal.addColorStop(.4, "#3c5068"); metal.addColorStop(1, "#1c2a3c");
-      ctx.fillStyle = "#26374c";
-      ctx.fillRect(-w / 2 + 3, -h / 2 + 2, w, h);
-      ctx.fillStyle = metal;
-      ctx.fillRect(-w / 2, -h / 2, w - depth * .5, h - depth * .5);
-      ctx.fillStyle = "#d3e2e8";
-      ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(-w / 2 + depth, -h / 2 - depth); ctx.lineTo(w / 2, -h / 2 - depth); ctx.lineTo(w / 2 - depth * .5, -h / 2); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "#c5d3dc"; ctx.lineWidth = 1.5; ctx.strokeRect(-w / 2 + 4, -h / 2 + 4, w - depth * .5 - 8, h - depth * .5 - 8);
-      ctx.strokeStyle = "#24354a"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(0, -h * .32); ctx.lineTo(0, h * .23); ctx.moveTo(-w * .24, 0); ctx.lineTo(w * .24, 0); ctx.stroke();
-      for (const x of [-w * .36, w * .28]) for (const y of [-h * .3, h * .22]) {
-        ctx.fillStyle = "#d8e4ea"; ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    function drawBarrel(block, depth) {
-      const w = block.w, h = block.h;
-      ctx.fillStyle = "#56213f";
-      ctx.fillRect(-w / 2 + 3, -h / 2 + 2, w, h);
-      const paint = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-      paint.addColorStop(0, "#9d234c"); paint.addColorStop(.45, "#fb5360"); paint.addColorStop(1, "#6d1a50");
-      ctx.fillStyle = paint;
-      ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w - depth * .35, h - depth * .4, Math.min(7, h * .2)); ctx.fill();
-      ctx.fillStyle = "#f49a75";
-      ctx.fillRect(-w / 2 + 2, -h * .28, w - depth * .35 - 4, h * .13);
-      ctx.fillRect(-w / 2 + 2, h * .14, w - depth * .35 - 4, h * .13);
-      ctx.fillStyle = "#ffe6a5";
-      ctx.font = `900 ${Math.max(8, h * .31)}px system-ui`;
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("TNT", -depth * .15, -1);
-      ctx.strokeStyle = "#ffc7a6"; ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.ellipse(-w / 2 + 3, 0, 3, h * .44, 0, 0, Math.PI * 2); ctx.stroke();
+    function drawCannonball(ball) {
+      const radius = ball.circleRadius || 11;
+      const gradient = ctx.createRadialGradient(ball.position.x - 4, ball.position.y - 5, 1, ball.position.x, ball.position.y, radius);
+      gradient.addColorStop(0, "#ffffff");
+      gradient.addColorStop(0.2, "#c8eef5");
+      gradient.addColorStop(0.64, "#667a8b");
+      gradient.addColorStop(1, "#1c2b3a");
+      ctx.save();
+      ctx.shadowColor = "#fff";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.arc(ball.position.x, ball.position.y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      ctx.strokeStyle = "#edfaff";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
     }
     function drawCannon() {
       const cannon = cannonPosition();
       ctx.save();
       ctx.translate(cannon.x, cannon.y);
-      ctx.fillStyle = "#874b33";
-      ctx.beginPath(); ctx.ellipse(0, 9, 50, 16, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#c98049";
-      ctx.beginPath(); ctx.ellipse(0, 4, 44, 13, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#36475d";
-      ctx.beginPath(); ctx.arc(-24, 9, 13, 0, Math.PI * 2); ctx.arc(24, 9, 13, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#f2cb78"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(-24, 9, 6, 0, Math.PI * 2); ctx.arc(24, 9, 6, 0, Math.PI * 2); ctx.stroke();
       ctx.rotate(aimAngle);
-      ctx.shadowColor = "#19364b66"; ctx.shadowBlur = 9; ctx.shadowOffsetY = 5;
-      const tube = ctx.createLinearGradient(0, -16, 0, 16);
-      tube.addColorStop(0, "#f1f5ee"); tube.addColorStop(.3, "#607d91"); tube.addColorStop(.7, "#344b65"); tube.addColorStop(1, "#1a2c43");
-      ctx.fillStyle = tube;
-      ctx.beginPath(); ctx.roundRect(-4, -13, 71, 26, 7); ctx.fill();
-      ctx.shadowColor = "transparent";
-      ctx.fillStyle = "#c7d7d9";
-      ctx.beginPath(); ctx.roundRect(51, -16, 16, 32, 4); ctx.fill();
-      ctx.fillStyle = "#334962";
-      ctx.fillRect(56, -11, 9, 22);
-      ctx.fillStyle = "#f5cf72";
-      ctx.fillRect(14, -14, 7, 28);
+      const barrel = ctx.createLinearGradient(0, -13, 0, 13);
+      barrel.addColorStop(0, "#f7fbff");
+      barrel.addColorStop(0.24, "#617685");
+      barrel.addColorStop(0.55, "#263849");
+      barrel.addColorStop(1, "#111e2b");
+      ctx.fillStyle = barrel;
+      ctx.strokeStyle = "#ecf4f4";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(4, -11);
+      ctx.lineTo(60, -8);
+      ctx.lineTo(66, -13);
+      ctx.lineTo(66, 13);
+      ctx.lineTo(60, 8);
+      ctx.lineTo(4, 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#d0a45f";
+      ctx.fillRect(18, -12, 6, 24);
+      ctx.fillRect(49, -10, 5, 20);
       ctx.restore();
-      if (aiming && state === "running") drawTrajectory(cannon);
-    }
-    function drawTrajectory(cannon) {
-      const startX = cannon.x + Math.cos(aimAngle) * 70;
-      const startY = cannon.y + Math.sin(aimAngle) * 70;
       ctx.save();
-      ctx.fillStyle = "#fff5c9e8";
-      for (let i = 1; i <= 22; i++) {
-        const t = i * .075;
-        const x = startX + Math.cos(aimAngle) * 790 * t;
-        const y = startY + Math.sin(aimAngle) * 790 * t + .5 * GRAVITY * .22 * t * t;
-        if (y > worldHeight * .9 || x < 0 || x > worldWidth) break;
-        ctx.globalAlpha = 1 - i / 27;
-        ctx.beginPath(); ctx.arc(x, y, Math.max(1.5, 4 - i * .11), 0, Math.PI * 2); ctx.fill();
+      ctx.translate(cannon.x, cannon.y);
+      ctx.fillStyle = "#263849";
+      ctx.beginPath();
+      ctx.ellipse(0, 17, 39, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      const base = ctx.createRadialGradient(-7, -7, 1, 0, 0, 24);
+      base.addColorStop(0, "#f9faf3");
+      base.addColorStop(0.34, "#738a95");
+      base.addColorStop(0.75, "#344654");
+      base.addColorStop(1, "#1d2b37");
+      ctx.beginPath();
+      ctx.arc(0, 0, 22, 0, Math.PI * 2);
+      ctx.fillStyle = base;
+      ctx.fill();
+      ctx.strokeStyle = "#f4d184";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+      if (aiming && state === "running") {
+        const points = trajectoryPoints();
+        const start = ballStart();
+        ctx.save();
+        points.forEach((point, index) => {
+          const alpha = 1 - index / (points.length + 2);
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, Math.max(1.5, 3.4 - index * 0.1), 0, Math.PI * 2);
+          ctx.fillStyle = "#fff2bc";
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(start.x, start.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff";
+        ctx.shadowColor = "#ffb84e";
+        ctx.shadowBlur = 15;
+        ctx.fill();
+        ctx.restore();
       }
-      ctx.restore();
-    }
-    function drawBall(ball) {
-      ctx.save();
-      ctx.translate(ball.x, ball.y);
-      ctx.rotate(ball.angle);
-      const metal = ctx.createRadialGradient(-3, -4, 1, 0, 0, ball.radius * 1.5);
-      metal.addColorStop(0, "#ffffff"); metal.addColorStop(.18, "#d6f7ff"); metal.addColorStop(.52, "#718da1"); metal.addColorStop(1, "#1e3046");
-      ctx.fillStyle = metal;
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(0, 0, ball.radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.restore();
-    }
-    function drawParticle(particle) {
-      const fade = clamp(1 - particle.age / particle.life, 0, 1);
-      ctx.save();
-      ctx.globalAlpha = fade;
-      ctx.translate(particle.x, particle.y);
-      ctx.rotate(particle.rotation);
-      ctx.fillStyle = particle.color;
-      if (particle.shape === "shard") {
-        ctx.beginPath(); ctx.moveTo(0, -particle.size); ctx.lineTo(particle.size * .6, particle.size * .5); ctx.lineTo(-particle.size * .5, particle.size); ctx.closePath(); ctx.fill();
-      } else if (particle.shape === "confetti") {
-        ctx.fillRect(-particle.size / 2, -particle.size / 3, particle.size, particle.size * .65);
-      } else if (particle.shape === "fire") {
-        ctx.beginPath(); ctx.arc(0, 0, particle.size * fade, 0, Math.PI * 2); ctx.fill();
-      } else {
-        ctx.beginPath(); ctx.arc(0, 0, particle.size * fade, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
     }
     function drawEffects() {
       for (const wave of shockwaves) {
-        const progress = wave.age / wave.duration;
         ctx.save();
-        ctx.globalAlpha = 1 - progress;
-        ctx.strokeStyle = progress < .45 ? "#fff3a8" : "#ff7652";
-        ctx.lineWidth = 5 * (1 - progress) + 1;
-        ctx.beginPath(); ctx.arc(wave.x, wave.y, wave.radius * progress, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = clamp(wave.life / wave.maxLife, 0, 1);
+        ctx.strokeStyle = "#fff2a1";
+        ctx.lineWidth = 5 * wave.life / wave.maxLife + 1;
+        ctx.shadowColor = "#ff7638";
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
+        ctx.stroke();
         ctx.restore();
       }
-      for (const particle of particles) drawParticle(particle);
+      for (const particle of particles) {
+        const alpha = clamp(particle.life / particle.maxLife, 0, 1);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (particle.kind === "shard") {
+          ctx.translate(particle.x, particle.y);
+          ctx.rotate(Math.atan2(particle.vy, particle.vx));
+          ctx.fillStyle = particle.color;
+          ctx.strokeStyle = "#ffffffc9";
+          ctx.beginPath();
+          ctx.moveTo(-particle.size * 0.55, -particle.size);
+          ctx.lineTo(particle.size, 0);
+          ctx.lineTo(-particle.size * 0.45, particle.size);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (particle.kind === "muzzle") {
+          ctx.fillStyle = "#fff2a4";
+          ctx.shadowColor = "#ff9c36";
+          ctx.shadowBlur = 20;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.size * alpha, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.translate(particle.x, particle.y);
+          ctx.rotate((particle.maxLife - particle.life) * 7);
+          ctx.fillStyle = particle.color;
+          ctx.shadowColor = particle.kind === "fire" ? "#ff6d30" : "transparent";
+          ctx.shadowBlur = particle.kind === "fire" ? 9 : 0;
+          ctx.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * 0.72);
+        }
+        ctx.restore();
+      }
     }
     function drawFrame(now) {
-      const delta = Math.min(.04, Math.max(0, (now - lastFrame) / 1000));
+      const elapsed = Math.min(100, Math.max(0, now - lastFrame));
       lastFrame = now;
       if (state === "running") {
-        accumulator += delta;
+        accumulator += elapsed;
         let steps = 0;
-        while (accumulator >= FIXED_STEP && steps < 4) {
-          physicsStep(FIXED_STEP);
+        while (accumulator >= FIXED_STEP && steps < 5) {
+          Engine.update(engine, 1000 / 60);
+          updatePhysicsState(FIXED_STEP / 1000);
           accumulator -= FIXED_STEP;
           steps++;
+          if (state !== "running") break;
         }
-        if (blocks.length === 0) completeRun();
-        else if (ammo === 0 && cannonballs.length === 0) failRun();
+      } else {
+        updateEffectsOnly(Math.min(elapsed / 1000, 0.05));
       }
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       ctx.clearRect(0, 0, worldWidth, worldHeight);
       drawBackground(worldWidth, worldHeight, now);
       ctx.save();
-      if (screenShake > .2) ctx.translate(rand(-screenShake, screenShake), rand(-screenShake, screenShake));
+      if (screenShake > 0.2) ctx.translate(rand(-screenShake, screenShake), rand(-screenShake, screenShake));
       platforms.forEach(drawPlatform);
-      blocks.forEach(drawBlock);
-      cannonballs.forEach(drawBall);
+      blocks.forEach(drawBody);
+      cannonballs.forEach(drawCannonball);
       drawEffects();
       drawCannon();
       ctx.restore();
       requestAnimationFrame(drawFrame);
+    }
+    function updateEffectsOnly(dt) {
+      for (const particle of particles) {
+        particle.life -= dt;
+        particle.x += (particle.vx || 0) * dt;
+        particle.y += (particle.vy || 0) * dt;
+      }
+      particles = particles.filter(particle => particle.life > 0);
+      for (const wave of shockwaves) {
+        wave.life -= dt;
+        wave.radius = wave.maxRadius * (1 - wave.life / wave.maxLife);
+      }
+      shockwaves = shockwaves.filter(wave => wave.life > 0);
+      screenShake = Math.max(0, screenShake - 20 * dt);
     }
     function resizeCanvas() {
       const oldWidth = worldWidth, oldHeight = worldHeight;
@@ -1097,38 +1070,94 @@
       pixelRatio = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(worldWidth * pixelRatio);
       canvas.height = Math.round(worldHeight * pixelRatio);
-      if (oldWidth && oldHeight) {
+      if (oldWidth && oldHeight && (oldWidth !== worldWidth || oldHeight !== worldHeight)) {
         const sx = worldWidth / oldWidth, sy = worldHeight / oldHeight;
-        for (const body of [...platforms, ...blocks, ...cannonballs]) {
-          body.x *= sx; body.y *= sy;
-          if (body.w) body.w *= sx;
-          if (body.h) body.h *= sy;
-          if (body.radius) body.radius *= Math.min(sx, sy);
-          if (body.platformTop) body.platformTop *= sy;
-          if (body.top) body.top *= sy;
-          body.vx *= sx; body.vy *= sy;
+        for (const body of Composite.allBodies(engine.world)) {
+          Body.setPosition(body, { x: body.position.x * sx, y: body.position.y * sy });
+          Body.scale(body, sx, sy);
+          if (!body.isStatic) Body.setVelocity(body, { x: body.velocity.x * sx, y: body.velocity.y * sy });
+          if (Number.isFinite(body.platformTop)) body.platformTop *= sy;
         }
-        for (const particle of particles) { particle.x *= sx; particle.y *= sy; }
-        for (const wave of shockwaves) { wave.x *= sx; wave.y *= sy; wave.radius *= Math.min(sx, sy); }
+        for (const particle of particles) {
+          particle.x *= sx; particle.y *= sy;
+          particle.vx = (particle.vx || 0) * sx;
+          particle.vy = (particle.vy || 0) * sy;
+        }
+        for (const wave of shockwaves) {
+          wave.x *= sx; wave.y *= sy; wave.maxRadius *= Math.min(sx, sy);
+        }
+        platformY *= sy;
       }
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      if (platforms.length === 0 && state !== "auth" && state !== "loading") createLevel(level);
     }
+
+    function soundContext() {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) return null;
+      audioContext ||= new Context();
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+    function playTone(frequency, duration, type = "sine", volume = 0.04, endFrequency = frequency) {
+      const audio = soundContext();
+      if (!audio) return;
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, audio.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), audio.currentTime + duration);
+      gain.gain.setValueAtTime(volume, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start();
+      oscillator.stop(audio.currentTime + duration);
+    }
+    function playNoise(duration, volume, frequency = 900) {
+      const audio = soundContext();
+      if (!audio) return;
+      const length = Math.floor(audio.sampleRate * duration);
+      const buffer = audio.createBuffer(1, length, audio.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let index = 0; index < length; index++) samples[index] = (Math.random() * 2 - 1) * (1 - index / length);
+      const source = audio.createBufferSource();
+      const filter = audio.createBiquadFilter();
+      const gain = audio.createGain();
+      source.buffer = buffer;
+      filter.type = "lowpass";
+      filter.frequency.value = frequency;
+      gain.gain.setValueAtTime(volume, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+      source.connect(filter).connect(gain).connect(audio.destination);
+      source.start();
+    }
+    function playCannonSound() {
+      playTone(115, 0.23, "sawtooth", 0.08, 38);
+      playNoise(0.11, 0.075, 520);
+    }
+    function playGlassSound() {
+      playTone(1250, 0.2, "triangle", 0.035, 330);
+      playNoise(0.16, 0.045, 4200);
+    }
+    function playExplosionSound() {
+      playTone(78, 0.55, "sawtooth", 0.1, 27);
+      playNoise(0.38, 0.12, 650);
+    }
+
     canvas.addEventListener("pointerdown", event => {
       if (state !== "running") return;
       activePointer = event.pointerId;
       aiming = true;
       canvas.setPointerCapture(event.pointerId);
-      aimAt(event.clientX, event.clientY);
+      updateAim(event.clientX, event.clientY);
     });
     canvas.addEventListener("pointermove", event => {
       if (state !== "running") return;
-      aimAt(event.clientX, event.clientY);
+      updateAim(event.clientX, event.clientY);
       if (activePointer === event.pointerId) aiming = true;
     });
     canvas.addEventListener("pointerup", event => {
       if (activePointer !== event.pointerId) return;
-      aimAt(event.clientX, event.clientY);
+      updateAim(event.clientX, event.clientY);
       activePointer = null;
       aiming = false;
       shoot();
@@ -1147,18 +1176,17 @@
       try {
         const provider = new GoogleAuthProvider();
         const persistencePromise = setPersistence(auth, browserLocalPersistence);
-        const popupPromise = signInWithPopup(auth, provider);
-        const result = await popupPromise;
+        const signInPromise = signInWithPopup(auth, provider);
+        const [result] = await Promise.all([signInPromise, persistencePromise]);
         if (!result.user) throw new Error("Google did not return an authenticated user.");
-        sessionStorage.removeItem("pulseplay-guest");
+        clearGuestSession();
         loadCloudProfile(result.user);
-        await persistencePromise;
       } catch (error) {
         if (el("authOverlay").classList.contains("show")) {
           el("authError").textContent = `Sign-in failed: ${error.message}`;
           el("authError").hidden = false;
         } else {
-          toast(`Sign-in persistence failed: ${error.message}`);
+          toast(`Sign-in failed: ${error.message}`);
         }
       } finally {
         el("googleSignIn").disabled = false;
@@ -1167,9 +1195,9 @@
     el("guestContinue").addEventListener("click", loadGuestProfile);
     onAuthStateChanged(auth, user => {
       if (user) {
-        sessionStorage.removeItem("pulseplay-guest");
+        clearGuestSession();
         loadCloudProfile(user);
-      } else if (sessionStorage.getItem("pulseplay-guest") === "1") {
+      } else if (hasGuestSession()) {
         loadGuestProfile();
       } else {
         account = null;
@@ -1177,14 +1205,13 @@
         profileLoadPromise = null;
         if (profileListener) profileListener();
         profileListener = null;
-        if (document.querySelector(".banner-slot") && state !== "auth") location.reload();
+        if (state !== "auth") location.reload();
         state = "auth";
         showOverlay("authOverlay");
       }
     });
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-    createLevel(level);
     lastFrame = performance.now();
     requestAnimationFrame(drawFrame);
   </script>
