@@ -3,85 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090a0d">
-  <title>Pulse Smash — PulsePlay LK</title>
+  <meta name="theme-color" content="#69c7eb">
+  <title>Pulse Smash — Cannon Clash</title>
   <style>
-    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#08090d;color:#f5f6f8}
-    *{box-sizing:border-box}html,body{height:100%;height:100dvh;margin:0;overflow:hidden}body{display:flex;flex-direction:column;background:#08090d}.game-stage{height:calc(100dvh - 60px);min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 22%,#33202a,#111218 50%,#08090d 85%)}#gameCanvas{display:block;width:100%;height:100%;touch-action:manipulation}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 15px 20px}.hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:950;letter-spacing:.13em;text-shadow:0 2px 12px #000}.brand svg{width:30px;height:30px}.hud-stats{display:flex;gap:7px}.stat{min-width:76px;padding:8px 10px;text-align:center;border:1px solid #ffffff20;background:#11141bd9;backdrop-filter:blur(8px);border-radius:12px;box-shadow:0 6px 20px #0004}.stat small{display:block;color:#a7aab2;font-size:8px;font-weight:900;letter-spacing:.12em}.stat strong{font-size:14px}.progress-wrap{position:absolute;top:66px;left:15px;right:15px}.progress-copy{display:flex;justify-content:space-between;font-size:10px;font-weight:800;text-shadow:0 2px 5px #000}.progress-track{height:5px;margin-top:6px;border-radius:20px;background:#ffffff25;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f83249,#ffca67);transition:width .12s}.hud-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.hint{max-width:230px;color:#ddd;font-size:11px;line-height:1.45;text-shadow:0 2px 7px #000}.fire-button{pointer-events:auto;border:1px solid #ff7583;background:linear-gradient(145deg,#fa3d51,#a81128);border-radius:50%;width:74px;height:74px;box-shadow:0 5px 25px #e9214d75,inset 0 1px #ffffff50;font-size:10px;font-weight:950;letter-spacing:.04em}.fire-button:active{transform:scale(.94)}.ad-strip{position:fixed;z-index:3;left:0;right:0;bottom:0;height:60px;padding:0 13px calc(env(safe-area-inset-bottom) * .3);display:flex;align-items:center;justify-content:center;gap:10px;background:#111318;border-top:1px solid #30333b;box-shadow:0 -8px 22px #0007}.sponsored{font-size:8px;letter-spacing:.16em;color:#a5a8b1;font-weight:900;border:1px solid #41444c;border-radius:5px;padding:4px 5px}.ad-message{font-size:10px;color:#777e8a}.ad-link{font-size:10px;color:#f38390;text-decoration:none}.overlay{position:fixed;z-index:10;inset:0;display:none;place-items:center;padding:18px;background:#050609eF;backdrop-filter:blur(12px)}.overlay.show{display:grid}.dialog{width:min(100%,400px);text-align:center;padding:27px 24px;border:1px solid #582531;border-radius:24px;background:linear-gradient(145deg,#211219,#101216);box-shadow:0 25px 90px #000c}.dialog h1{font-size:24px;margin:0 0 8px}.dialog p{font-size:12px;color:#aeb0b9;line-height:1.55;margin:0 0 19px}.dialog .big-stat{font-size:34px;font-weight:950;color:#ffca66;margin:8px 0}.dialog-actions{display:grid;gap:9px;margin-top:18px}.primary,.secondary,.google-btn,.guest-btn{border-radius:12px;padding:13px;border:0;font:inherit;font-size:11px;font-weight:900;cursor:pointer;text-decoration:none}.primary{background:linear-gradient(120deg,#ff4559,#d91d38);color:white}.secondary,.guest-btn{background:#1c1f26;border:1px solid #41444d;color:#f4f4f5}.google-btn{width:100%;background:#f4f4f4;color:#17181b}.auth-error{color:#ff8795!important;margin-top:12px!important}.tiny{font-size:9px!important;margin:12px 0 0!important}.level-chip{position:absolute;top:112px;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid #ffffff20;border-radius:99px;background:#11141bd9;color:#e5e6e9;font-size:10px;font-weight:900;letter-spacing:.08em}.toast{position:absolute;top:90px;left:50%;transform:translateX(-50%);padding:9px 13px;border:1px solid #ffffff25;border-radius:10px;background:#171a20;color:#fff;font-size:11px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}@media(max-width:500px){.stat{min-width:64px;padding:7px 8px}.stat strong{font-size:12px}.progress-wrap{top:64px}.level-chip{top:106px}.hint{max-width:185px;font-size:10px}.fire-button{width:68px;height:68px}}
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#070709;color:#fff}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;height:100dvh;margin:0;overflow:hidden}body{display:flex;flex-direction:column;background:#070709;overscroll-behavior:none}.game-stage{position:relative;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:#76d4f1}#gameCanvas{display:block;width:100%;height:100%;touch-action:none}.hud{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;pointer-events:none}.hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.hud-cluster{display:flex;gap:6px;min-width:0}.hud-pill{min-width:67px;padding:8px 9px;border:1px solid #ffffff72;border-radius:13px;background:linear-gradient(145deg,#17263bdc,#12253bd0);box-shadow:0 6px 18px #0e294c35,inset 0 1px #fff4;backdrop-filter:blur(8px);text-align:center;text-shadow:0 2px 6px #0005}.hud-pill small{display:block;color:#d4edf6;font-size:8px;letter-spacing:.11em;font-weight:900}.hud-pill strong{display:block;margin-top:3px;font-size:14px;font-weight:950;white-space:nowrap}.wallet-button{pointer-events:auto;min-width:60px;padding:9px 10px;border:1px solid #fff9;border-radius:12px;background:linear-gradient(145deg,#fff,#dfedf1);color:#29354a;font-size:10px;font-weight:950;text-decoration:none;text-align:center;box-shadow:0 6px 18px #0c2e4838}.aim-hint{align-self:center;margin-bottom:8px;padding:7px 10px;border:1px solid #ffffff54;border-radius:99px;background:#17283b80;color:#fff;font-size:9px;font-weight:850;letter-spacing:.07em;text-shadow:0 2px 5px #0005;opacity:.92}.fire-button{position:absolute;right:13px;bottom:17px;pointer-events:auto;width:62px;height:62px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#ffcb4d,#fa7043 65%,#dc3a4b);box-shadow:0 7px 18px #7631237a,inset 0 2px 3px #fff9;color:#fff;font-size:9px;font-weight:950;letter-spacing:.04em;text-shadow:0 2px 4px #72311d}.fire-button:active{transform:scale(.94)}.banner-bar{position:relative;z-index:5;flex:0 0 60px;height:60px;display:grid;place-items:center;overflow:hidden;background:#070709;border-top:1px solid #2A151B;padding-bottom:env(safe-area-inset-bottom,0)}.banner-slot{position:relative;width:min(320px,100vw);height:50px;overflow:hidden;display:grid;place-items:center}.banner-slot script{display:block}.sponsored-label{position:absolute;z-index:1;top:1px;left:2px;padding:2px 4px;border-radius:3px;background:#070709d9;color:#f5bec8;font-size:7px;font-weight:900;letter-spacing:.12em;pointer-events:none}.overlay{position:fixed;z-index:10;inset:0;display:none;place-items:center;padding:18px;background:#08121bd9;backdrop-filter:blur(9px)}.overlay.show{display:grid}.dialog{width:min(100%,390px);padding:24px 23px;border:1px solid #ffffff8a;border-radius:24px;background:linear-gradient(150deg,#1d3043f2,#142231f2 55%,#20263bf0);box-shadow:0 24px 80px #10263e77,inset 0 1px #ffffff3b;text-align:center}.dialog h1{margin:0 0 9px;color:#fff;font-size:24px;font-weight:950;letter-spacing:.02em;text-shadow:0 3px 14px #08121a70}.dialog p{margin:0 0 17px;color:#d9e8ef;font-size:12px;line-height:1.55}.eyebrow{margin-bottom:8px;color:#ffe7a7;font-size:9px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}.dialog .big-stat{margin:8px 0;color:#ffdd75;font-size:35px;font-weight:950;text-shadow:0 3px 15px #8e541f88}.dialog-actions{display:grid;gap:9px;margin-top:17px}.primary,.secondary,.google-button,.guest-button{display:block;width:100%;padding:13px 15px;border:0;border-radius:13px;font:inherit;font-size:11px;font-weight:950;cursor:pointer;text-decoration:none}.primary{background:linear-gradient(115deg,#ffd451,#ff8b49 58%,#f34d57);box-shadow:0 8px 20px #b84d2970,inset 0 1px #fff9;color:#332c39}.secondary{border:1px solid #ffffff5e;background:#ffffff13;color:#fff}.google-button{background:#fff;color:#20242c}.guest-button{margin-top:9px;border:1px solid #ffffff52;background:#ffffff10;color:#fff}.auth-error{margin:12px 0 0!important;color:#ffc2cb!important;font-size:11px!important}.sync-error{color:#ffc2cb!important}.empty{height:60px}.banner-brand{font-size:7px}.game-title{font-size:10px!important;letter-spacing:.15em!important;color:#ffe39a!important}
+    @media(max-width:390px){.hud{padding-left:8px;padding-right:8px}.hud-pill{min-width:59px;padding:7px 6px}.hud-pill strong{font-size:12px}.wallet-button{min-width:52px;padding:8px 7px;font-size:9px}.fire-button{width:56px;height:56px;right:9px;bottom:12px}.dialog{padding:21px 18px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <main class="game-stage">
-    <canvas id="gameCanvas" aria-label="Pulse Smash 3D arcade game"></canvas>
-    <div class="hud">
+  <main class="game-stage" id="gameStage">
+    <canvas id="gameCanvas" aria-label="Cannon Clash physics game"></canvas>
+    <header class="hud">
       <div class="hud-top">
-        <a class="brand" href="index.html" aria-label="Back to PulsePlay LK wallet">
-          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2.5 36.5 12v16L20 37.5 3.5 28V12L20 2.5Z" fill="#F33449"/><path d="m8 21 7-1 3-8 5 16 3-8 6-1" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          PULSE SMASH
-        </a>
-        <div class="hud-stats">
-          <div class="stat"><small>DISTANCE</small><strong id="distanceValue">0 m</strong></div>
-          <div class="stat"><small>STEEL BALLS</small><strong id="ammoValue">15</strong></div>
+        <div class="hud-cluster">
+          <div class="hud-pill"><small>LEVEL</small><strong id="levelValue">1</strong></div>
+          <div class="hud-pill"><small>AMMO</small><strong id="ammoValue">⚪ 10</strong></div>
+          <div class="hud-pill"><small>BLOCKS LEFT</small><strong id="blocksValue">0</strong></div>
         </div>
+        <a class="wallet-button" href="index.html">WALLET</a>
       </div>
-      <div class="progress-wrap">
-        <div class="progress-copy"><span id="levelLabel">LEVEL 1</span><span id="targetLabel">0 / 1,050 m</span></div>
-        <div class="progress-track"><div class="progress-fill" id="levelProgress"></div></div>
-      </div>
-      <div class="level-chip" id="levelChip">LEVEL 1 · CYBER STEEL</div>
-      <div class="hud-bottom">
-        <div class="hint" id="gameHint">Tap the arena or FIRE to launch a Cyber Steel Ball at the incoming gate.</div>
-        <button class="fire-button" id="fireButton" type="button">FIRE<br>STEEL BALL</button>
-      </div>
+      <div class="aim-hint" id="aimHint">DRAG TO AIM · RELEASE TO FIRE</div>
+      <button class="fire-button" id="fireButton" type="button" aria-label="Fire cannon">FIRE</button>
+    </header>
+    <div class="overlay show" id="authOverlay">
+      <section class="dialog">
+        <div class="eyebrow">PULSEPLAY LK ARCADE</div>
+        <h1>READY, CANNON?</h1>
+        <p>Sign in to sync your cannon levels and points with your Google account.</p>
+        <button class="google-button" id="googleSignIn" type="button">G&nbsp; SIGN IN WITH GOOGLE</button>
+        <button class="guest-button" id="guestContinue" type="button">Continue as Guest · Save on this device</button>
+        <p class="auth-error" id="authError" hidden></p>
+      </section>
+    </div>
+    <div class="overlay" id="loadingOverlay">
+      <section class="dialog">
+        <div class="eyebrow">CLOUD SAVE</div>
+        <h1 id="loadingTitle">SYNCING YOUR LEVEL</h1>
+        <p class="sync-error" id="loadingMessage">Loading your saved cannon progress…</p>
+        <button class="primary" id="retryCloud" type="button" hidden>RETRY CLOUD SYNC</button>
+      </section>
+    </div>
+    <div class="overlay" id="startOverlay">
+      <section class="dialog">
+        <div class="eyebrow">CANNON CLASH · LEVEL <span id="startLevel">1</span></div>
+        <h1>TOPPLE THE TOWERS</h1>
+        <p>Drag to line up your shot, then release. Drop every block from the sunlit platforms with 10 cannonballs.</p>
+        <div class="dialog-actions">
+          <button class="primary" id="startGame" type="button">START LEVEL</button>
+          <a class="secondary" href="index.html">WALLET</a>
+        </div>
+      </section>
+    </div>
+    <div class="overlay" id="resultOverlay">
+      <section class="dialog">
+        <div class="eyebrow" id="resultEyebrow">LEVEL CLEAR</div>
+        <h1 id="resultTitle">TOWER TOPPLER!</h1>
+        <div class="big-stat" id="resultPoints">+17 PTS</div>
+        <p id="resultMessage">Your new level and points are saved.</p>
+        <div class="dialog-actions">
+          <button class="primary" id="nextLevel" type="button">NEXT LEVEL ➔</button>
+          <a class="secondary" href="index.html">WALLET</a>
+        </div>
+      </section>
+    </div>
+    <div class="overlay" id="gameOverOverlay">
+      <section class="dialog">
+        <div class="eyebrow">AMMO DEPLETED</div>
+        <h1>THE TOWERS STAND</h1>
+        <p id="gameOverMessage">Reset your aim and take another shot at this level.</p>
+        <div class="dialog-actions">
+          <button class="primary" id="retryLevel" type="button">RETRY LEVEL</button>
+          <a class="secondary" href="index.html">WALLET</a>
+        </div>
+      </section>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
-  <aside class="ad-strip" aria-label="Sponsored advertisement">
-    <span class="sponsored">SPONSORED</span>
-    <span class="ad-message">PulsePlay LK · supporting free arcade play</span>
-    <a class="ad-link" href="index.html">WALLET</a>
-  </aside>
-
-  <div class="overlay show" id="authOverlay">
-    <section class="dialog">
-      <h1>ENTER THE ARENA</h1>
-      <p>Sign in with Google to load your saved Pulse Smash level and sync progress across your devices.</p>
-      <button class="google-btn" id="googleSignIn" type="button">G  SIGN IN WITH GOOGLE</button>
-      <button class="guest-btn" id="guestContinue" type="button" style="width:100%;margin-top:9px">Continue as Guest (Local Preview)</button>
-      <p class="auth-error" id="authError" hidden></p>
-    </section>
-  </div>
-  <div class="overlay" id="resultOverlay">
-    <section class="dialog">
-      <div class="eyebrow" id="resultEyebrow">LEVEL COMPLETE</div>
-      <h1 id="resultTitle">CRYSTAL CLEAR</h1>
-      <div class="big-stat" id="resultPoints">+17 PTS</div>
-      <p id="resultDescription">Your progress is saved to your PulsePlay wallet.</p>
-      <div class="dialog-actions">
-        <button class="primary" id="nextLevel" type="button">NEXT LEVEL ➔</button>
-        <a class="secondary" href="index.html">BACK TO WALLET (index.html)</a>
-      </div>
-    </section>
-  </div>
-  <div class="overlay" id="gameOverOverlay">
-    <section class="dialog">
-      <div class="eyebrow">RUN ENDED</div>
-      <h1>OUT OF STEEL</h1>
-      <p id="gameOverMessage">Your balls are gone. Return to the wallet or try this level again.</p>
-      <div class="dialog-actions">
-        <button class="primary" id="retryLevel" type="button">RETRY LEVEL</button>
-        <a class="secondary" href="index.html">BACK TO WALLET (index.html)</a>
-      </div>
-    </section>
-  </div>
-  <div class="overlay" id="startOverlay">
-    <section class="dialog">
-      <div class="eyebrow">PULSE SMASH</div>
-      <h1 id="startTitle">LEVEL 1</h1>
-      <p id="startDescription">Shatter the glass gates, break armored crystals and collect bonus pyramids. Reach the target distance to advance.</p>
-      <div class="dialog-actions"><button class="primary" id="startGame" type="button">START RUN · 15 BALLS</button><a class="secondary" href="index.html">BACK TO WALLET (index.html)</a></div>
-    </section>
-  </div>
+  <footer class="banner-bar" aria-label="Sponsored banner advertisement">
+    <div class="banner-slot">
+      <span class="sponsored-label">SPONSORED</span>
+      <script async src="https://bauval.org/22/5ae74db236bdb4632e544479cd2baa9e"></script>
+    </div>
+  </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -100,539 +105,1088 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const LOCAL_KEY = "pulseplay-lk-guest-v1";
-    const ENERGY_MAX = 10;
-    const defaultProfile = (user = null) => ({
-      email: user?.email || "", displayName: user?.displayName || "Guest Player", photoURL: user?.photoURL || "",
-      pts: 0, smashLevel: 1, energy: ENERGY_MAX, lastEnergyUpdate: Date.now(), lastCheckin: "", appClaimed: false, claims: []
+    const MAX_AMMO = 10;
+    const FIXED_STEP = 1 / 60;
+    const GRAVITY = 980;
+    const defaults = (account = null) => ({
+      email: account?.email || "",
+      displayName: account?.displayName || "Guest Player",
+      photoURL: account?.photoURL || "",
+      pts: 0,
+      smashLevel: 1,
+      energy: 10,
+      lastEnergyUpdate: Date.now(),
+      lastCheckin: "",
+      appClaimed: false,
+      claims: []
     });
-    const normalizeProfile = (value, user = null) => {
-      const base = defaultProfile(user);
+    const normalizeProfile = (value, account = null) => {
+      const base = defaults(account);
       return {
-        ...base, ...(value || {}),
-        email: user?.email || value?.email || base.email,
-        displayName: user?.displayName || value?.displayName || base.displayName,
-        photoURL: user?.photoURL || value?.photoURL || base.photoURL,
+        ...base,
+        ...(value || {}),
+        email: account?.email || value?.email || base.email,
+        displayName: account?.displayName || value?.displayName || base.displayName,
+        photoURL: account?.photoURL || value?.photoURL || base.photoURL,
         pts: Math.max(0, Number(value?.pts) || 0),
         smashLevel: Math.max(1, Math.floor(Number(value?.smashLevel) || 1)),
-        energy: Math.min(ENERGY_MAX, Math.max(0, Math.floor(value?.energy == null ? base.energy : Number(value.energy) || 0))),
+        energy: Math.max(0, Math.min(10, Math.floor(value?.energy == null ? base.energy : Number(value.energy) || 0))),
         lastEnergyUpdate: Number(value?.lastEnergyUpdate) || Date.now(),
         lastCheckin: typeof value?.lastCheckin === "string" ? value.lastCheckin : "",
         appClaimed: Boolean(value?.appClaimed),
         claims: Array.isArray(value?.claims) ? value.claims : []
       };
     };
-    const clone = value => JSON.parse(JSON.stringify(value));
     const el = id => document.getElementById(id);
-    let user = null;
-    let guest = false;
-    let profile = defaultProfile();
-    let level = 1;
-    let unsubscribe = null;
-    let cloudProfileUid = "";
-    let cloudProfilePromise = null;
-    let running = false;
-    let complete = false;
-    let lastFrame = 0;
-    let distance = 0;
-    let ammo = 15;
-    let objects = [];
-    let projectiles = [];
-    let particles = [];
-    let objectId = 0;
-    let nextSpawnDistance = 120;
-    let gameTime = 0;
-    let audioContext;
-    let toastTimer;
     const canvas = el("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const targetDistance = value => 800 + value * 250;
-    const awardForLevel = value => 15 + value * 2;
-    const speedForLevel = value => 38 + Math.min(value, 30) * 2.6;
-    const rand = (min, max) => min + Math.random() * (max - min);
+    const ctx = canvas.getContext("2d", { alpha: false });
+    let account = null;
+    let guestMode = false;
+    let profile = defaults();
+    let profileListener = null;
+    let profileLoadUid = "";
+    let profileLoadPromise = null;
+    let level = 1;
+    let state = "auth";
+    let platforms = [];
+    let blocks = [];
+    let cannonballs = [];
+    let particles = [];
+    let shockwaves = [];
+    let ammo = MAX_AMMO;
+    let aimAngle = -Math.PI / 2;
+    let aiming = false;
+    let activePointer = null;
+    let lastPointer = { x: 0, y: 0 };
+    let accumulator = 0;
+    let lastFrame = 0;
+    let worldWidth = 0;
+    let worldHeight = 0;
+    let pixelRatio = 1;
+    let nextBodyId = 1;
+    let screenShake = 0;
+    let audioContext = null;
+    let toastTimer = 0;
+    let saveInProgress = false;
+
+    const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+    const rand = (low, high) => low + Math.random() * (high - low);
+    const dot = (a, b) => a.x * b.x + a.y * b.y;
+    const cross = (a, b) => a.x * b.y - a.y * b.x;
     const toast = message => {
       el("toast").textContent = message;
       el("toast").classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el("toast").classList.remove("show"), 2000);
+      toastTimer = setTimeout(() => el("toast").classList.remove("show"), 2600);
     };
-    function loadMonetagAds() {
-      if (document.getElementById("pulseplay-monetag")) return;
-      const script = document.createElement("script");
-      script.id = "pulseplay-monetag";
-      script.src = "https://quge5.com/88/tag.min.js";
-      script.setAttribute("data-zone", "325767");
-      script.async = true;
-      script.setAttribute("data-cfasync", "false");
-      document.head.appendChild(script);
-    }
-    const identity = account => ({ email: account?.email || "", displayName: account?.displayName || "Player", photoURL: account?.photoURL || "" });
-    async function mutateProfile(change) {
-      if (user && !guest) {
-        const ref = doc(db, "users", user.uid);
-        let updated;
-        await runTransaction(db, async transaction => {
-          const snapshot = await transaction.get(ref);
-          const value = normalizeProfile(snapshot.exists() ? snapshot.data() : defaultProfile(user), user);
-          const outcome = change(value);
-          if (outcome === false) throw new Error("ACTION_NOT_APPLIED");
-          Object.assign(value, identity(user));
-          transaction.set(ref, value, { merge: true });
-          updated = value;
-        });
-        profile = normalizeProfile(updated, user);
-      } else {
-        const value = normalizeProfile(clone(profile));
-        const outcome = change(value);
-        if (outcome === false) throw new Error("ACTION_NOT_APPLIED");
-        profile = value;
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(value));
-      }
-      if (!running && !complete) level = Math.max(1, profile.smashLevel);
-      updateHud();
-      return profile;
+    function showOverlay(id) {
+      document.querySelectorAll(".overlay").forEach(overlay => overlay.classList.toggle("show", overlay.id === id));
     }
     function updateHud() {
-      const target = targetDistance(level);
-      el("distanceValue").textContent = `${Math.floor(distance).toLocaleString()} m`;
-      el("ammoValue").textContent = ammo;
-      el("levelLabel").textContent = `LEVEL ${level}`;
-      el("levelChip").textContent = `LEVEL ${level} · CYBER STEEL`;
-      el("targetLabel").textContent = `${Math.floor(distance).toLocaleString()} / ${target.toLocaleString()} m`;
-      el("levelProgress").style.width = `${Math.min(100, distance / target * 100)}%`;
-      el("fireButton").disabled = !running || ammo < 1;
+      el("levelValue").textContent = level;
+      el("ammoValue").textContent = `⚪ ${ammo}`;
+      el("blocksValue").textContent = blocks.filter(block => !block.destroyed).length;
+      el("startLevel").textContent = level;
+      el("fireButton").disabled = state !== "running" || ammo < 1;
     }
-    function startLevel() {
-      distance = 0;
-      ammo = 15;
-      gameTime = 0;
-      nextSpawnDistance = 120;
-      objects = [];
-      projectiles = [];
-      particles = [];
-      objectId = 0;
-      complete = false;
-      running = true;
-      lastFrame = performance.now();
-      el("startOverlay").classList.remove("show");
-      el("gameOverOverlay").classList.remove("show");
-      el("resultOverlay").classList.remove("show");
-      el("gameHint").textContent = "Tap the arena or FIRE to launch a Cyber Steel Ball at the incoming gate.";
-      updateHud();
-      requestAnimationFrame(frame);
+    function loadingError(message) {
+      state = "sync-error";
+      el("loadingTitle").textContent = "CLOUD SAVE UNAVAILABLE";
+      el("loadingMessage").textContent = message;
+      el("retryCloud").hidden = false;
+      showOverlay("loadingOverlay");
     }
-    function spawnObject() {
-      const roll = Math.random();
-      const kind = roll < .12 ? "bonus" : roll < .33 ? "crystal" : roll < .45 ? "hazard" : "gate";
-      const lane = Math.floor(rand(0, 3));
-      objects.push({
-        id: objectId++, kind, lane, z: rand(650, 950),
-        hp: kind === "crystal" ? 2 : 1,
-        phase: rand(0, Math.PI * 2),
-        spin: rand(-1.5, 1.5),
-        width: kind === "gate" ? rand(.6, 1.05) : rand(.45, .72),
-        passed: false
-      });
-    }
-    function project(point, w, h) {
-      const depth = Math.max(0, Math.min(1, 1 - point.z / 1100));
-      const horizon = h * .28;
-      const y = horizon + Math.pow(depth, 1.42) * (h * .69);
-      const corridorHalf = 22 + Math.pow(depth, 1.2) * w * .47;
-      const center = w / 2;
-      const x = center + (point.lane - 1) * corridorHalf * .58;
-      const scale = .11 + depth * 1.05;
-      return { x, y, scale, corridorHalf, depth };
-    }
-    function drawBackground(w, h, now) {
-      const gradient = ctx.createLinearGradient(0, 0, 0, h);
-      gradient.addColorStop(0, "#25202b");
-      gradient.addColorStop(.33, "#171922");
-      gradient.addColorStop(1, "#08090d");
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, w, h);
-      const horizon = h * .28;
-      const pulse = .5 + Math.sin(now / 800) * .08;
-      ctx.fillStyle = `rgba(217,43,66,${pulse * .13})`;
-      ctx.beginPath(); ctx.ellipse(w / 2, horizon, w * .28, h * .035, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#ff526329";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(w * .5 - 22, horizon); ctx.lineTo(0, h);
-      ctx.moveTo(w * .5 + 22, horizon); ctx.lineTo(w, h);
-      for (let i = 0; i < 13; i++) {
-        const d = (i / 12 + (distance / 115) % 1) % 1;
-        const y = horizon + Math.pow(d, 1.6) * (h * .72);
-        ctx.beginPath(); ctx.moveTo(w * .5 - d * w * .48, y); ctx.lineTo(w * .5 + d * w * .48, y); ctx.stroke();
-      }
-      for (let i = 1; i < 3; i++) {
-        const x = w / 2 + (i - 1.5) * w * .17;
-        ctx.beginPath(); ctx.moveTo(w / 2, horizon); ctx.lineTo(x, h); ctx.stroke();
-      }
-      ctx.fillStyle = "#f7506621";
-      ctx.fillRect(w * .05, horizon, w * .09, h - horizon);
-      ctx.fillRect(w * .86, horizon, w * .09, h - horizon);
-    }
-    function drawGate(object, w, h, now) {
-      const movingLane = object.lane + Math.sin(now / 650 + object.phase) * .32;
-      const pos = project({ ...object, lane: movingLane }, w, h);
-      if (pos.depth < 0 || pos.depth > 1.05) return;
-      const width = Math.max(15, pos.scale * w * object.width * .42);
-      const height = Math.max(18, pos.scale * h * (object.kind === "gate" ? .19 : .13));
-      ctx.save();
-      ctx.translate(pos.x, pos.y);
-      if (object.kind === "gate") {
-        const glass = ctx.createLinearGradient(-width / 2, -height / 2, width / 2, height / 2);
-        glass.addColorStop(0, "#b2f6ff90"); glass.addColorStop(.5, "#4eb8d55c"); glass.addColorStop(1, "#ffffffa8");
-        ctx.fillStyle = glass;
-        ctx.strokeStyle = "#c8faffd9";
-        ctx.lineWidth = Math.max(1, pos.scale * 3);
-        ctx.beginPath(); ctx.roundRect(-width / 2, -height / 2, width, height, 5 * pos.scale); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#ffffffbd";
-        ctx.fillRect(-width * .38, -height * .29, width * .16, height * .58);
-      } else if (object.kind === "crystal") {
-        ctx.rotate(Math.sin(now / 560 + object.phase) * .18);
-        ctx.fillStyle = object.hp > 1 ? "#ae75ee" : "#6e9ff1";
-        ctx.strokeStyle = object.hp > 1 ? "#e5bdff" : "#b9d1ff";
-        ctx.lineWidth = Math.max(1, pos.scale * 2);
-        ctx.beginPath(); ctx.moveTo(0, -height * .62); ctx.lineTo(width * .53, 0); ctx.lineTo(0, height * .62); ctx.lineTo(-width * .53, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#fff";
-        ctx.font = `900 ${Math.max(8, pos.scale * 10)}px system-ui`;
-        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(object.hp > 1 ? "2" : "1", 0, 0);
-      } else if (object.kind === "bonus") {
-        const heightPyramid = height * 1.15;
-        const rotation = now / 450 + object.phase;
-        ctx.rotate(Math.sin(rotation) * .12);
-        ctx.fillStyle = "#ffcf57";
-        ctx.strokeStyle = "#fff0a7";
-        ctx.lineWidth = Math.max(1, pos.scale * 2);
-        ctx.beginPath(); ctx.moveTo(0, -heightPyramid * .6); ctx.lineTo(width * .58, heightPyramid * .45); ctx.lineTo(-width * .58, heightPyramid * .45); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = "#6e4112";
-        ctx.font = `900 ${Math.max(7, pos.scale * 9)}px system-ui`;
-        ctx.textAlign = "center"; ctx.fillText("+3", 0, heightPyramid * .18);
-      } else {
-        ctx.rotate(now / 150 + object.phase);
-        ctx.fillStyle = "#fa3449";
-        ctx.shadowColor = "#ff334d";
-        ctx.shadowBlur = 12 * pos.scale;
-        for (let blade = 0; blade < 4; blade++) {
-          ctx.rotate(Math.PI / 2);
-          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(width * .12, -height * .6); ctx.lineTo(width * .42, -height * .12); ctx.closePath(); ctx.fill();
+    async function loadCloudProfile(user) {
+      if (profileLoadUid === user.uid && profileLoadPromise) return profileLoadPromise;
+      account = user;
+      guestMode = false;
+      profileLoadUid = user.uid;
+      if (profileListener) profileListener();
+      state = "loading";
+      el("retryCloud").hidden = true;
+      el("loadingTitle").textContent = "SYNCING YOUR LEVEL";
+      el("loadingMessage").textContent = "Loading your saved cannon progress…";
+      showOverlay("loadingOverlay");
+      const ref = doc(db, "users", user.uid);
+      profileLoadPromise = (async () => {
+        try {
+          let loaded;
+          await runTransaction(db, async transaction => {
+            const snapshot = await transaction.get(ref);
+            loaded = normalizeProfile(snapshot.exists() ? snapshot.data() : defaults(user), user);
+            if (!snapshot.exists()) transaction.set(ref, loaded);
+          });
+          if (auth.currentUser?.uid !== user.uid) return;
+          profile = loaded;
+          level = profile.smashLevel;
+          createLevel(level);
+          state = "ready";
+          showOverlay("startOverlay");
+          profileListener = onSnapshot(ref, snapshot => {
+            if (!snapshot.exists()) return;
+            profile = normalizeProfile(snapshot.data(), user);
+            if (state !== "running" && state !== "saving" && state !== "won") {
+              level = profile.smashLevel;
+              if (state === "ready") {
+                createLevel(level);
+                el("startLevel").textContent = level;
+              }
+              updateHud();
+            }
+          }, error => toast(`Cloud sync error: ${error.message}`));
+        } catch (error) {
+          profileLoadUid = "";
+          profileLoadPromise = null;
+          loadingError(`Could not load your profile: ${error.message}`);
         }
-        ctx.beginPath(); ctx.arc(0, 0, Math.max(3, width * .09), 0, Math.PI * 2); ctx.fillStyle = "#fff0f2"; ctx.fill();
-      }
-      ctx.restore();
+      })();
+      return profileLoadPromise;
     }
-    function launchBall() {
-      if (!running || ammo <= 0) return;
-      ammo--;
-      projectiles.push({ x: canvas.width / 2, y: canvas.height * .87, lane: 1, age: 0, duration: .48 });
-      playBass();
+    function loadGuestProfile() {
+      try {
+        profile = normalizeProfile(JSON.parse(localStorage.getItem(LOCAL_KEY) || "null"));
+      } catch {
+        profile = defaults();
+      }
+      account = null;
+      guestMode = true;
+      profileLoadUid = "";
+      profileLoadPromise = null;
+      level = profile.smashLevel;
+      createLevel(level);
+      state = "ready";
+      sessionStorage.setItem("pulseplay-guest", "1");
+      showOverlay("startOverlay");
       updateHud();
     }
-    function resolveProjectile(projectile) {
-      const candidate = objects
-        .filter(object => !object.passed && object.z < 430 && object.z > 20)
-        .sort((a, b) => a.z - b.z)[0];
-      if (!candidate) {
-        burst(projectile.x, projectile.y, "#c8e8f4", 5);
-        return;
-      }
-      candidate.hp--;
-      const pos = project(candidate, canvas.clientWidth, canvas.clientHeight);
-      if (candidate.kind === "hazard") {
-        burst(pos.x, pos.y, "#ff4257", 12);
-        playBass();
-        candidate.passed = true;
-      } else if (candidate.kind === "bonus") {
-        ammo += 3;
-        candidate.passed = true;
-        burst(pos.x, pos.y, "#ffcc58", 18);
-        playChime();
-        el("gameHint").textContent = "Bonus pyramid collected · +3 Cyber Steel Balls!";
-      } else if (candidate.hp <= 0) {
-        candidate.passed = true;
-        burst(pos.x, pos.y, candidate.kind === "crystal" ? "#b493ff" : "#9deaff", 17);
-        playGlass();
-        if (candidate.kind === "gate") gameTime += .12;
-        el("gameHint").textContent = candidate.kind === "crystal" ? "Armored crystal shattered!" : "Glass gate shattered!";
-      } else {
-        burst(pos.x, pos.y, "#cda4ff", 8);
-        playTap();
-        el("gameHint").textContent = "Crystal armor damaged · hit it again!";
-      }
+    function saveGuestProfile() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
     }
-    function burst(x, y, color, count) {
-      for (let i = 0; i < count; i++) particles.push({ x, y, vx: rand(-130, 130), vy: rand(-145, 75), life: rand(.25, .65), max: .65, color, size: rand(2, 5) });
-    }
-    function drawProjectiles(dt, w, h) {
-      projectiles = projectiles.filter(projectile => {
-        projectile.age += dt;
-        const progress = Math.min(1, projectile.age / projectile.duration);
-        const target = objects.filter(object => !object.passed && object.z < 430).sort((a, b) => a.z - b.z)[0];
-        const targetPos = target ? project(target, w, h) : { x: w / 2, y: h * .3 };
-        const x = w / 2 + (targetPos.x - w / 2) * progress;
-        const y = h * .88 + (targetPos.y - h * .88) * progress;
-        const radius = 4 + progress * 13;
-        const glow = ctx.createRadialGradient(x, y, 0, x, y, radius * 2.5);
-        glow.addColorStop(0, "#ffffff"); glow.addColorStop(.25, "#9feaff"); glow.addColorStop(1, "#2a95da00");
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, radius * 2.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#e9fbff"; ctx.beginPath(); ctx.arc(x, y, radius * .55, 0, Math.PI * 2); ctx.fill();
-        projectile.x = x; projectile.y = y;
-        if (progress >= 1) { resolveProjectile(projectile); return false; }
-        return true;
-      });
-    }
-    function drawParticles(dt) {
-      particles = particles.filter(particle => {
-        particle.life -= dt;
-        particle.x += particle.vx * dt;
-        particle.y += particle.vy * dt;
-        particle.vy += 190 * dt;
-        ctx.globalAlpha = Math.max(0, particle.life / particle.max);
-        ctx.fillStyle = particle.color;
-        ctx.fillRect(particle.x, particle.y, particle.size, particle.size);
-        ctx.globalAlpha = 1;
-        return particle.life > 0;
-      });
-    }
-    function frame(now) {
-      if (!running) return;
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      if (!w || !h) { requestAnimationFrame(frame); return; }
-      const dt = Math.min(.045, (now - lastFrame) / 1000 || .016);
-      lastFrame = now;
-      const speed = speedForLevel(level);
-      distance += speed * dt;
-      gameTime += dt;
-      if (distance >= nextSpawnDistance) {
-        spawnObject();
-        nextSpawnDistance += Math.max(82, 180 - Math.min(level, 35) * 2);
-      }
-      objects.forEach(object => { object.z -= speed * dt; });
-      drawBackground(w, h, now);
-      objects.slice().sort((a, b) => b.z - a.z).forEach(object => {
-        drawGate(object, w, h, now);
-        if (object.z < 0 && !object.passed) {
-          object.passed = true;
-          if (object.kind === "gate" || object.kind === "crystal") {
-            el("gameHint").textContent = "Gate passed. Tap to clear the next obstacle!";
+    function createLevel(levelNumber) {
+      const platformCount = levelNumber % 4 === 0 || levelNumber % 3 === 0 ? 3 : 2;
+      const platformWidth = platformCount === 3 ? Math.min(worldWidth * .25, 132) : Math.min(worldWidth * .34, 168);
+      const platformTops = platformCount === 3
+        ? [worldHeight * .52, worldHeight * .45, worldHeight * .53]
+        : [worldHeight * .52, worldHeight * .48];
+      platforms = [];
+      blocks = [];
+      cannonballs = [];
+      particles = [];
+      shockwaves = [];
+      nextBodyId = 1;
+      ammo = MAX_AMMO;
+      platformTops.forEach((top, index) => {
+        const centerX = worldWidth * (index + 1) / (platformCount + 1);
+        const platform = {
+          id: nextBodyId++,
+          x: centerX,
+          y: top + 13,
+          w: platformWidth,
+          h: 26,
+          angle: 0,
+          vx: 0,
+          vy: 0,
+          angularVelocity: 0,
+          mass: Infinity,
+          static: true,
+          top,
+          index
+        };
+        platforms.push(platform);
+        const rows = Math.min(5, 2 + Math.floor((levelNumber - 1) / 5));
+        const columns = Math.min(4, 2 + Math.floor((levelNumber - 1) / 9));
+        const blockW = Math.min(46, platformWidth / (columns + .22));
+        const blockH = blockW * .72;
+        const palette = [
+          ["crate", "crystal", "steel", "barrel"],
+          ["barrel", "steel", "crystal", "crate"],
+          ["crystal", "crate", "barrel", "steel"]
+        ][(index + levelNumber - 1) % 3];
+        for (let row = 0; row < rows; row++) {
+          const count = row === rows - 1 ? 1 : columns;
+          const spacing = blockW * .97;
+          for (let column = 0; column < count; column++) {
+            const offset = (column - (count - 1) / 2) * spacing;
+            const type = palette[(row * columns + column) % palette.length];
+            blocks.push(makeBlock(
+              centerX + offset,
+              top - blockH / 2 - row * blockH * .96,
+              blockW,
+              blockH,
+              type,
+              index,
+              top
+            ));
           }
         }
       });
-      objects = objects.filter(object => object.z > -90);
-      drawProjectiles(dt, w, h);
-      drawParticles(dt);
-      if (distance >= targetDistance(level)) {
-        finishLevel();
-        return;
-      }
-      if (ammo <= 0 && projectiles.length === 0 && distance < targetDistance(level)) {
-        running = false;
-        el("gameOverMessage").textContent = `Reached ${Math.floor(distance)} m of ${targetDistance(level)} m. Collect gold pyramids for +3 balls and try again.`;
-        el("gameOverOverlay").classList.add("show");
-        updateHud();
-        return;
-      }
+      aimAngle = -Math.PI / 2;
       updateHud();
-      requestAnimationFrame(frame);
     }
-    async function finishLevel() {
-      if (complete) return;
-      complete = true;
-      running = false;
-      const completedLevel = level;
-      const reward = awardForLevel(completedLevel);
-      try {
-        await mutateProfile(state => {
-          if (state.smashLevel > completedLevel) return false;
-          state.smashLevel = completedLevel + 1;
-          state.pts += reward;
-        });
-        el("resultEyebrow").textContent = `LEVEL ${completedLevel} COMPLETE`;
-        el("resultTitle").textContent = "CRYSTAL CLEAR";
-        el("resultPoints").textContent = `+${reward} PTS`;
-        el("resultDescription").textContent = `Level ${completedLevel + 1} is unlocked. Your points and new level are saved to your account.`;
-        el("nextLevel").textContent = "NEXT LEVEL ➔";
-        el("nextLevel").disabled = false;
-        el("resultOverlay").classList.add("show");
-        playChime();
-      } catch (error) {
-        el("resultEyebrow").textContent = "SAVE FAILED";
-        el("resultTitle").textContent = "LEVEL COMPLETE";
-        el("resultPoints").textContent = `+${reward} PTS`;
-        el("resultDescription").textContent = `Progress could not be saved: ${error.message}. Retry the save before leaving.`;
-        el("nextLevel").textContent = "RETRY SAVE";
-        el("nextLevel").disabled = false;
-        el("resultOverlay").classList.add("show");
-      }
+    function makeBlock(x, y, w, h, type, platformIndex, platformTop) {
+      const material = {
+        crate: { mass: 1.15, friction: .68, restitution: .16 },
+        crystal: { mass: .78, friction: .3, restitution: .24 },
+        steel: { mass: 3.5, friction: .82, restitution: .08 },
+        barrel: { mass: 1.3, friction: .42, restitution: .3 }
+      }[type];
+      return {
+        id: nextBodyId++,
+        x, y, w, h, type, platformIndex, platformTop,
+        vx: rand(-2, 2),
+        vy: 0,
+        angle: rand(-.018, .018),
+        angularVelocity: 0,
+        mass: material.mass,
+        friction: material.friction,
+        restitution: material.restitution,
+        static: false,
+        destroyed: false
+      };
     }
-    async function retrySave() {
-      if (profile.smashLevel > level) {
-        level = profile.smashLevel;
-        el("resultOverlay").classList.remove("show");
-        showStart();
-        return;
-      }
-      complete = false;
-      await finishLevel();
+    function invMass(body) {
+      return body.static ? 0 : 1 / body.mass;
     }
-    function showStart() {
-      el("startTitle").textContent = `LEVEL ${level}`;
-      el("startDescription").textContent = `Target ${targetDistance(level).toLocaleString()} m · faster corridor · ${level > 4 ? "moving shields and armored crystals" : "moving glass gates and armored crystals"}. Reach the target distance to advance.`;
-      el("startOverlay").classList.add("show");
+    function invInertia(body) {
+      if (body.static) return 0;
+      return 12 / (body.mass * (body.w * body.w + body.h * body.h));
     }
-    function startCloud(account) {
-      if (cloudProfileUid === account.uid && cloudProfilePromise) return cloudProfilePromise;
-      user = account;
-      guest = false;
-      if (unsubscribe) unsubscribe();
-      cloudProfileUid = account.uid;
-      profile = defaultProfile(account);
-      level = profile.smashLevel;
-      el("authOverlay").classList.remove("show");
-      loadMonetagAds();
-      updateHud();
-      cloudProfilePromise = (async () => {
-        try {
-          const ref = doc(db, "users", account.uid);
-          await runTransaction(db, async transaction => {
-            const snapshot = await transaction.get(ref);
-            if (!snapshot.exists()) transaction.set(ref, defaultProfile(account));
-          });
-          if (auth.currentUser?.uid !== account.uid) return;
-          unsubscribe = onSnapshot(ref, snapshotNow => {
-            if (!snapshotNow.exists()) return;
-            profile = normalizeProfile(snapshotNow.data(), account);
-            if (!running && !complete) level = profile.smashLevel;
-            updateHud();
-            if (!running && !complete && !el("startOverlay").classList.contains("show")) showStart();
-          }, error => toast(`Cloud sync failed: ${error.message}`));
-        } catch (error) {
-          cloudProfileUid = "";
-          cloudProfilePromise = null;
-          toast(`Could not load your saved game: ${error.message}`);
+    function axes(body) {
+      const c = Math.cos(body.angle), s = Math.sin(body.angle);
+      return [{ x: c, y: s }, { x: -s, y: c }];
+    }
+    function projectionRadius(body, axis) {
+      const local = axes(body);
+      return body.w / 2 * Math.abs(dot(local[0], axis)) + body.h / 2 * Math.abs(dot(local[1], axis));
+    }
+    function supportPoint(body, direction) {
+      const [xAxis, yAxis] = axes(body);
+      return {
+        x: body.x + xAxis.x * (dot(xAxis, direction) >= 0 ? body.w / 2 : -body.w / 2) + yAxis.x * (dot(yAxis, direction) >= 0 ? body.h / 2 : -body.h / 2),
+        y: body.y + xAxis.y * (dot(xAxis, direction) >= 0 ? body.w / 2 : -body.w / 2) + yAxis.y * (dot(yAxis, direction) >= 0 ? body.h / 2 : -body.h / 2)
+      };
+    }
+    function velocityAt(body, radius) {
+      return { x: body.vx - body.angularVelocity * radius.y, y: body.vy + body.angularVelocity * radius.x };
+    }
+    function applyImpulse(body, impulse, radius) {
+      if (body.static) return;
+      body.vx += impulse.x / body.mass;
+      body.vy += impulse.y / body.mass;
+      body.angularVelocity += cross(radius, impulse) * invInertia(body);
+    }
+    function resolveBoxBox(a, b) {
+      const tests = [...axes(a), ...axes(b)];
+      const centerDelta = { x: b.x - a.x, y: b.y - a.y };
+      let minimumOverlap = Infinity;
+      let normal = null;
+      for (const axis of tests) {
+        const overlap = projectionRadius(a, axis) + projectionRadius(b, axis) - Math.abs(dot(centerDelta, axis));
+        if (overlap <= 0) return 0;
+        if (overlap < minimumOverlap) {
+          minimumOverlap = overlap;
+          const sign = dot(centerDelta, axis) >= 0 ? 1 : -1;
+          normal = { x: axis.x * sign, y: axis.y * sign };
         }
-      })();
-      return cloudProfilePromise;
+      }
+      const inverseA = invMass(a), inverseB = invMass(b), inverseTotal = inverseA + inverseB;
+      if (!inverseTotal || !normal) return 0;
+      const correction = Math.max(minimumOverlap - .15, 0) * .78 / inverseTotal;
+      a.x -= normal.x * correction * inverseA;
+      a.y -= normal.y * correction * inverseA;
+      b.x += normal.x * correction * inverseB;
+      b.y += normal.y * correction * inverseB;
+      const pointA = supportPoint(a, normal);
+      const pointB = supportPoint(b, { x: -normal.x, y: -normal.y });
+      const contact = { x: (pointA.x + pointB.x) / 2, y: (pointA.y + pointB.y) / 2 };
+      const rA = { x: contact.x - a.x, y: contact.y - a.y };
+      const rB = { x: contact.x - b.x, y: contact.y - b.y };
+      const velocityA = velocityAt(a, rA), velocityB = velocityAt(b, rB);
+      const relative = { x: velocityB.x - velocityA.x, y: velocityB.y - velocityA.y };
+      const normalVelocity = dot(relative, normal);
+      const impact = Math.max(0, -normalVelocity);
+      if (normalVelocity >= 0) return impact;
+      const crossA = cross(rA, normal), crossB = cross(rB, normal);
+      const denominator = inverseTotal + crossA * crossA * invInertia(a) + crossB * crossB * invInertia(b);
+      const restitution = Math.min(a.restitution ?? .08, b.restitution ?? .08);
+      const magnitude = -(1 + restitution) * normalVelocity / denominator;
+      const impulse = { x: normal.x * magnitude, y: normal.y * magnitude };
+      applyImpulse(a, { x: -impulse.x, y: -impulse.y }, rA);
+      applyImpulse(b, impulse, rB);
+      const updatedA = velocityAt(a, rA), updatedB = velocityAt(b, rB);
+      const tangentVelocity = { x: updatedB.x - updatedA.x, y: updatedB.y - updatedA.y };
+      const tangentRaw = {
+        x: tangentVelocity.x - dot(tangentVelocity, normal) * normal.x,
+        y: tangentVelocity.y - dot(tangentVelocity, normal) * normal.y
+      };
+      const tangentLength = Math.hypot(tangentRaw.x, tangentRaw.y);
+      if (tangentLength > .001) {
+        const tangent = { x: tangentRaw.x / tangentLength, y: tangentRaw.y / tangentLength };
+        const crossTA = cross(rA, tangent), crossTB = cross(rB, tangent);
+        const frictionDenominator = inverseTotal + crossTA * crossTA * invInertia(a) + crossTB * crossTB * invInertia(b);
+        const coefficient = Math.sqrt((a.friction ?? .5) * (b.friction ?? .5));
+        const frictionMagnitude = clamp(-dot(tangentVelocity, tangent) / frictionDenominator, -magnitude * coefficient, magnitude * coefficient);
+        const frictionImpulse = { x: tangent.x * frictionMagnitude, y: tangent.y * frictionMagnitude };
+        applyImpulse(a, { x: -frictionImpulse.x, y: -frictionImpulse.y }, rA);
+        applyImpulse(b, frictionImpulse, rB);
+      }
+      return impact;
     }
-    function loadGuest() {
-      try { profile = normalizeProfile(JSON.parse(localStorage.getItem(LOCAL_KEY) || "null")); }
-      catch { profile = defaultProfile(); }
-      guest = true;
-      user = null;
-      cloudProfileUid = "";
-      cloudProfilePromise = null;
-      level = profile.smashLevel;
-      sessionStorage.setItem("pulseplay-guest", "1");
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
-      el("authOverlay").classList.remove("show");
-      loadMonetagAds();
-      showStart();
+    function resolveCircleBox(ball, box) {
+      const dx = ball.x - box.x, dy = ball.y - box.y;
+      const c = Math.cos(box.angle), s = Math.sin(box.angle);
+      const localX = c * dx + s * dy;
+      const localY = -s * dx + c * dy;
+      const nearestX = clamp(localX, -box.w / 2, box.w / 2);
+      const nearestY = clamp(localY, -box.h / 2, box.h / 2);
+      let normalX = localX - nearestX, normalY = localY - nearestY;
+      let distance = Math.hypot(normalX, normalY);
+      if (distance >= ball.radius) return 0;
+      let penetration;
+      if (distance < .001) {
+        const toX = box.w / 2 - Math.abs(localX);
+        const toY = box.h / 2 - Math.abs(localY);
+        if (toX < toY) {
+          normalX = localX < 0 ? -1 : 1;
+          normalY = 0;
+          penetration = ball.radius + toX;
+        } else {
+          normalX = 0;
+          normalY = localY < 0 ? -1 : 1;
+          penetration = ball.radius + toY;
+        }
+        distance = .001;
+      } else {
+        normalX /= distance;
+        normalY /= distance;
+        penetration = ball.radius - distance;
+      }
+      const normal = { x: c * normalX - s * normalY, y: s * normalX + c * normalY };
+      const inverseBall = 1 / ball.mass, inverseBox = invMass(box), total = inverseBall + inverseBox;
+      const contact = { x: ball.x - normal.x * ball.radius, y: ball.y - normal.y * ball.radius };
+      const radiusBox = { x: contact.x - box.x, y: contact.y - box.y };
+      const velocityBox = velocityAt(box, radiusBox);
+      const relative = { x: ball.vx - velocityBox.x, y: ball.vy - velocityBox.y };
+      const normalVelocity = dot(relative, normal);
+      const impact = Math.max(0, -normalVelocity);
+      ball.x += normal.x * penetration * inverseBall / total;
+      ball.y += normal.y * penetration * inverseBall / total;
+      if (!box.static) {
+        box.x -= normal.x * penetration * inverseBox / total;
+        box.y -= normal.y * penetration * inverseBox / total;
+      }
+      if (normalVelocity >= 0) return impact;
+      const radiusCross = cross(radiusBox, normal);
+      const denominator = total + radiusCross * radiusCross * invInertia(box);
+      const impulseMagnitude = -(1 + .38) * normalVelocity / denominator;
+      const impulse = { x: normal.x * impulseMagnitude, y: normal.y * impulseMagnitude };
+      ball.vx += impulse.x * inverseBall;
+      ball.vy += impulse.y * inverseBall;
+      applyImpulse(box, { x: -impulse.x, y: -impulse.y }, radiusBox);
+      const tangent = { x: -normal.y, y: normal.x };
+      const updatedBoxVelocity = velocityAt(box, radiusBox);
+      const tangentVelocity = dot({ x: ball.vx - updatedBoxVelocity.x, y: ball.vy - updatedBoxVelocity.y }, tangent);
+      const tangentCross = cross(radiusBox, tangent);
+      const tangentDenominator = total + tangentCross * tangentCross * invInertia(box);
+      const friction = clamp(-tangentVelocity / tangentDenominator, -impulseMagnitude * .22, impulseMagnitude * .22);
+      ball.vx += tangent.x * friction * inverseBall;
+      ball.vy += tangent.y * friction * inverseBall;
+      applyImpulse(box, { x: -tangent.x * friction, y: -tangent.y * friction }, radiusBox);
+      return impact;
+    }
+    function blockImpact(block, impactSpeed, x, y) {
+      if (!block || block.destroyed || impactSpeed < 240) return;
+      if (block.type === "crystal" && impactSpeed > 255) shatterCrystal(block, x, y);
+      if (block.type === "barrel" && impactSpeed > 190) detonateBarrel(block, x, y);
+    }
+    function shatterCrystal(block, x, y) {
+      if (block.destroyed) return;
+      block.destroyed = true;
+      playGlassSound();
+      burstShards(x, y, block.w, block.h);
+      screenShake = Math.max(screenShake, 4);
+    }
+    function detonateBarrel(block, x, y) {
+      if (block.destroyed) return;
+      block.destroyed = true;
+      const radius = 145 + Math.min(level, 30) * 2;
+      shockwaves.push({ x, y, radius, age: 0, duration: .42 });
+      screenShake = Math.max(screenShake, 14);
+      playBoomSound();
+      burstFire(x, y);
+      for (const neighbor of blocks) {
+        if (neighbor.destroyed || neighbor.id === block.id) continue;
+        const dx = neighbor.x - x, dy = neighbor.y - y;
+        const distance = Math.max(20, Math.hypot(dx, dy));
+        if (distance >= radius) continue;
+        const force = (1 - distance / radius) * (720 + Math.min(level, 25) * 12);
+        neighbor.vx += dx / distance * force / Math.sqrt(neighbor.mass);
+        neighbor.vy += dy / distance * force / Math.sqrt(neighbor.mass) - 100;
+        neighbor.angularVelocity += rand(-5, 5) * (1 - distance / radius);
+        if (neighbor.type === "crystal" && force > 380) shatterCrystal(neighbor, neighbor.x, neighbor.y);
+        if (neighbor.type === "barrel" && force > 500) detonateBarrel(neighbor, neighbor.x, neighbor.y);
+      }
+    }
+    function physicsStep(dt) {
+      for (const block of blocks) {
+        if (block.destroyed) continue;
+        block.vy += GRAVITY * dt;
+        block.x += block.vx * dt;
+        block.y += block.vy * dt;
+        block.angle += block.angularVelocity * dt;
+        block.angularVelocity *= Math.pow(.997, dt * 60);
+        block.vx *= Math.pow(.999, dt * 60);
+      }
+      for (const ball of cannonballs) {
+        if (!ball.alive) continue;
+        ball.age += dt;
+        ball.vy += GRAVITY * .22 * dt;
+        ball.x += ball.vx * dt;
+        ball.y += ball.vy * dt;
+        ball.angle += ball.spin * dt;
+        for (const block of blocks) {
+          if (block.destroyed) continue;
+          const impact = resolveCircleBox(ball, block);
+          if (impact > 0) {
+            blockImpact(block, Math.max(impact, Math.hypot(ball.vx, ball.vy) * .45), ball.x, ball.y);
+            createImpactSparks(ball.x, ball.y, block.type);
+            ball.alive = false;
+            break;
+          }
+        }
+      }
+      for (let i = 0; i < blocks.length; i++) {
+        const a = blocks[i];
+        if (a.destroyed) continue;
+        for (let j = i + 1; j < blocks.length; j++) {
+          const b = blocks[j];
+          if (b.destroyed) continue;
+          const impact = resolveBoxBox(a, b);
+          if (impact > 0) {
+            blockImpact(a, impact, (a.x + b.x) / 2, (a.y + b.y) / 2);
+            blockImpact(b, impact, (a.x + b.x) / 2, (a.y + b.y) / 2);
+          }
+        }
+        for (const platform of platforms) {
+          if (a.destroyed) break;
+          const impact = resolveBoxBox(a, platform);
+          if (impact > 0) blockImpact(a, impact, a.x, platform.top);
+        }
+      }
+      cannonballs = cannonballs.filter(ball => ball.alive && ball.age < 5 && ball.x > -80 && ball.x < worldWidth + 80 && ball.y < worldHeight + 80);
+      blocks = blocks.filter(block => !block.destroyed && block.y < block.platformTop + 60 && block.x > -150 && block.x < worldWidth + 150);
+      updateEffects(dt);
       updateHud();
     }
-    function glassSound() {
-      const audio = sound();
-      if (!audio) return;
-      const size = audio.sampleRate * .22;
-      const buffer = audio.createBuffer(1, size, audio.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < size; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / size, 2);
-      const source = audio.createBufferSource();
-      const filter = audio.createBiquadFilter();
-      const gain = audio.createGain();
-      filter.type = "highpass"; filter.frequency.value = 1200;
-      gain.gain.value = .2;
-      source.buffer = buffer;
-      source.connect(filter).connect(gain).connect(audio.destination);
-      source.start();
+    function updateEffects(dt) {
+      for (const particle of particles) {
+        particle.age += dt;
+        particle.vy += (particle.gravity ?? 500) * dt;
+        particle.x += particle.vx * dt;
+        particle.y += particle.vy * dt;
+        particle.rotation += particle.spin * dt;
+        particle.vx *= Math.pow(.995, dt * 60);
+      }
+      particles = particles.filter(particle => particle.age < particle.life);
+      for (const wave of shockwaves) wave.age += dt;
+      shockwaves = shockwaves.filter(wave => wave.age < wave.duration);
+      screenShake *= Math.pow(.08, dt);
     }
-    function sound() {
-      audioContext ||= new AudioContext();
+    function makeParticle(x, y, color, options = {}) {
+      particles.push({
+        x, y, color,
+        vx: options.vx ?? rand(-180, 180),
+        vy: options.vy ?? rand(-230, 60),
+        size: options.size ?? rand(2, 6),
+        age: 0,
+        life: options.life ?? rand(.35, .9),
+        rotation: rand(0, Math.PI * 2),
+        spin: rand(-12, 12),
+        gravity: options.gravity ?? 520,
+        shape: options.shape ?? "dot"
+      });
+    }
+    function createImpactSparks(x, y, type) {
+      const colors = type === "crystal" ? ["#b8ffff", "#70eaff", "#b8ffdf"] : ["#ffe195", "#fff4d0", "#ff8c56"];
+      for (let i = 0; i < 10; i++) makeParticle(x, y, colors[i % colors.length], { size: rand(2, 4), life: .32, gravity: 180 });
+      playImpactSound();
+    }
+    function burstShards(x, y, width, height) {
+      for (let i = 0; i < 18; i++) {
+        makeParticle(x + rand(-width / 2, width / 2), y + rand(-height / 2, height / 2), ["#baffff", "#64e8f4", "#e0ffff"][i % 3], {
+          vx: rand(-260, 260), vy: rand(-320, 80), size: rand(4, 10), life: rand(.5, 1.1), gravity: 720, shape: "shard"
+        });
+      }
+    }
+    function burstFire(x, y) {
+      for (let i = 0; i < 38; i++) makeParticle(x, y, ["#ff4838", "#ffb43c", "#ffe46f", "#a32df1"][i % 4], {
+        vx: rand(-380, 380), vy: rand(-410, 140), size: rand(3, 10), life: rand(.45, 1), gravity: 560, shape: "fire"
+      });
+    }
+    function confettiBurst() {
+      for (let i = 0; i < 100; i++) makeParticle(rand(0, worldWidth), rand(-worldHeight * .4, -10), ["#ffdf67", "#fd6070", "#6ce4d0", "#83cfff", "#bd88ff"][i % 5], {
+        vx: rand(-100, 100), vy: rand(80, 260), size: rand(4, 9), life: rand(1.2, 2.5), gravity: 350, shape: "confetti"
+      });
+    }
+    function audio() {
+      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
       if (audioContext.state === "suspended") audioContext.resume();
       return audioContext;
     }
-    function oscillator(frequency, duration, type, volume, endFrequency = frequency) {
-      const audio = sound();
-      const osc = audio.createOscillator(), gain = audio.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(frequency, audio.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), audio.currentTime + duration);
-      gain.gain.setValueAtTime(volume, audio.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duration);
-      osc.connect(gain).connect(audio.destination);
-      osc.start(); osc.stop(audio.currentTime + duration);
-    }
-    function playGlass() { try { glassSound(); oscillator(1350, .13, "sine", .13, 420); } catch (error) { console.warn("Audio unavailable", error); } }
-    function playBass() { try { oscillator(110, .28, "sine", .16, 42); } catch (error) { console.warn("Audio unavailable", error); } }
-    function playTap() { try { oscillator(330, .07, "triangle", .08, 190); } catch (error) { console.warn("Audio unavailable", error); } }
-    function playChime() { try { oscillator(660, .16, "triangle", .11, 990); setTimeout(() => oscillator(880, .18, "sine", .09, 1320), 90); } catch (error) { console.warn("Audio unavailable", error); } }
-    function resizeCanvas() {
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(canvas.clientWidth * ratio);
-      canvas.height = Math.round(canvas.clientHeight * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    }
-    function updateHudOnResize() { resizeCanvas(); if (!running) { drawBackground(canvas.clientWidth, canvas.clientHeight, performance.now()); } }
-
-    onAuthStateChanged(auth, account => {
-      if (account) {
-        sessionStorage.removeItem("pulseplay-guest");
-        startCloud(account);
-      } else if (sessionStorage.getItem("pulseplay-guest") === "1") {
-        loadGuest();
-      } else {
-        user = null;
-        cloudProfileUid = "";
-        cloudProfilePromise = null;
-        if (unsubscribe) unsubscribe();
-        unsubscribe = null;
-        if (document.getElementById("pulseplay-monetag")) {
-          location.reload();
-          return;
-        }
-        el("authOverlay").classList.add("show");
+    function tone(frequency, duration, waveform, volume, endFrequency = frequency) {
+      try {
+        const sound = audio();
+        const oscillator = sound.createOscillator(), gain = sound.createGain();
+        oscillator.type = waveform;
+        oscillator.frequency.setValueAtTime(frequency, sound.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), sound.currentTime + duration);
+        gain.gain.setValueAtTime(volume, sound.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, sound.currentTime + duration);
+        oscillator.connect(gain).connect(sound.destination);
+        oscillator.start();
+        oscillator.stop(sound.currentTime + duration);
+      } catch (error) {
+        console.warn("Audio unavailable", error);
       }
+    }
+    function playImpactSound() { tone(210, .08, "triangle", .035, 90); }
+    function playShotSound() { tone(170, .16, "sawtooth", .08, 52); }
+    function playGlassSound() {
+      try {
+        const sound = audio();
+        const length = Math.floor(sound.sampleRate * .42);
+        const buffer = sound.createBuffer(1, length, sound.sampleRate);
+        const channel = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) channel[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.2);
+        const source = sound.createBufferSource(), filter = sound.createBiquadFilter(), gain = sound.createGain();
+        filter.type = "highpass"; filter.frequency.value = 1050;
+        gain.gain.setValueAtTime(.22, sound.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, sound.currentTime + .42);
+        source.buffer = buffer;
+        source.connect(filter).connect(gain).connect(sound.destination);
+        source.start();
+        tone(1550, .17, "sine", .05, 380);
+      } catch (error) {
+        console.warn("Glass audio unavailable", error);
+      }
+    }
+    function playBoomSound() {
+      tone(105, .52, "sawtooth", .18, 30);
+      tone(62, .48, "sine", .2, 28);
+    }
+    function aimAt(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const targetX = clientX - rect.left;
+      const targetY = clientY - rect.top;
+      lastPointer = { x: targetX, y: targetY };
+      const cannon = cannonPosition();
+      const rawAngle = Math.atan2(targetY - cannon.y, targetX - cannon.x);
+      aimAngle = clamp(rawAngle, -Math.PI + .12, -.12);
+    }
+    function cannonPosition() {
+      return { x: worldWidth / 2, y: worldHeight - Math.max(57, worldHeight * .085) };
+    }
+    function shoot() {
+      if (state !== "running" || ammo <= 0) return;
+      const cannon = cannonPosition();
+      const muzzle = 65;
+      const startX = cannon.x + Math.cos(aimAngle) * muzzle;
+      const startY = cannon.y + Math.sin(aimAngle) * muzzle;
+      const speed = 790;
+      cannonballs.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(aimAngle) * speed,
+        vy: Math.sin(aimAngle) * speed,
+        radius: 8,
+        mass: .62,
+        angle: aimAngle,
+        spin: 14,
+        age: 0,
+        alive: true
+      });
+      ammo--;
+      playShotSound();
+      updateHud();
+    }
+    function startRun() {
+      if (state !== "ready") return;
+      state = "running";
+      ammo = MAX_AMMO;
+      cannonballs = [];
+      aiming = false;
+      accumulator = 0;
+      lastFrame = performance.now();
+      showOverlay("");
+      el("aimHint").textContent = "DRAG TO AIM · RELEASE TO FIRE";
+      updateHud();
+    }
+    function failRun() {
+      if (state !== "running") return;
+      state = "lost";
+      el("gameOverMessage").textContent = `${blocks.length} block${blocks.length === 1 ? "" : "s"} still stand. Aim for the lower crates or ignite a fuel drum.`;
+      showOverlay("gameOverOverlay");
+      updateHud();
+    }
+    async function completeRun() {
+      if (state !== "running" || saveInProgress) return;
+      state = "saving";
+      saveInProgress = true;
+      const completedLevel = level;
+      const reward = 15 + completedLevel * 2;
+      el("resultEyebrow").textContent = `LEVEL ${completedLevel} CLEARED`;
+      el("resultTitle").textContent = "TOWER TOPPLER!";
+      el("resultPoints").textContent = `+${reward} PTS`;
+      el("resultMessage").textContent = "Saving your cleared level and cannon bonus…";
+      el("nextLevel").disabled = true;
+      showOverlay("resultOverlay");
+      confettiBurst();
+      try {
+        if (account && !guestMode) {
+          const ref = doc(db, "users", account.uid);
+          let updated;
+          let alreadySaved = false;
+          await runTransaction(db, async transaction => {
+            const snapshot = await transaction.get(ref);
+            const current = normalizeProfile(snapshot.exists() ? snapshot.data() : defaults(account), account);
+            if (current.smashLevel > completedLevel) {
+              updated = current;
+              alreadySaved = true;
+              return;
+            }
+            current.smashLevel = completedLevel + 1;
+            current.pts += reward;
+            Object.assign(current, {
+              email: account.email || "",
+              displayName: account.displayName || current.displayName,
+              photoURL: account.photoURL || ""
+            });
+            transaction.set(ref, current, { merge: true });
+            updated = current;
+          });
+          profile = updated;
+          if (alreadySaved) {
+            el("resultEyebrow").textContent = "LEVEL ALREADY SAVED";
+            el("resultPoints").textContent = "SYNCED";
+            el("resultMessage").textContent = "Progress from another device is synced. No duplicate points were added.";
+          }
+        } else {
+          profile.smashLevel = completedLevel + 1;
+          profile.pts += reward;
+          saveGuestProfile();
+        }
+        if (!alreadySaved) el("resultMessage").textContent = "Your next level and bonus points are saved.";
+        el("nextLevel").textContent = "NEXT LEVEL ➔";
+        el("nextLevel").disabled = false;
+        state = "won";
+        updateHud();
+      } catch (error) {
+        state = "save-failed";
+        el("resultEyebrow").textContent = "SAVE FAILED";
+        el("resultTitle").textContent = "LEVEL CLEAR";
+        el("resultMessage").textContent = `Could not save your points: ${error.message}. Retry the save before continuing.`;
+        el("nextLevel").textContent = "RETRY SAVE";
+        el("nextLevel").disabled = false;
+      } finally {
+        saveInProgress = false;
+      }
+    }
+    function advanceLevel() {
+      if (state === "save-failed") {
+        completeRunFromSaveRetry();
+        return;
+      }
+      if (state !== "won") return;
+      level = profile.smashLevel;
+      createLevel(level);
+      state = "ready";
+      showOverlay("startOverlay");
+      updateHud();
+    }
+    async function completeRunFromSaveRetry() {
+      state = "running";
+      await completeRun();
+    }
+    function retryRun() {
+      createLevel(level);
+      state = "ready";
+      showOverlay("startOverlay");
+      updateHud();
+    }
+    function drawBackground(w, h, time) {
+      const sky = ctx.createLinearGradient(0, 0, 0, h * .62);
+      sky.addColorStop(0, "#62c7ed");
+      sky.addColorStop(.52, "#a9e3ed");
+      sky.addColorStop(1, "#ffe6b7");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+      const sunX = w * .79, sunY = h * .17;
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, h * .27);
+      sunGlow.addColorStop(0, "#fff9c8d9");
+      sunGlow.addColorStop(.18, "#ffe99177");
+      sunGlow.addColorStop(1, "#ffe99100");
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, w, h * .5);
+      ctx.fillStyle = "#fff4c9";
+      ctx.beginPath(); ctx.arc(sunX, sunY, Math.max(17, h * .045), 0, Math.PI * 2); ctx.fill();
+      drawCloud(w * .18, h * .2, .8);
+      drawCloud(w * .49, h * .13, .57);
+      drawCloud(w * .91, h * .29, .68);
+      const horizon = h * .39;
+      ctx.fillStyle = "#71cbd3";
+      ctx.fillRect(0, horizon, w, h * .16);
+      ctx.strokeStyle = "#d4fff37a";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 9; i++) {
+        const y = horizon + 8 + i * 9;
+        ctx.beginPath();
+        ctx.moveTo(0, y + Math.sin(time / 500 + i) * 2);
+        ctx.quadraticCurveTo(w * .5, y - 4, w, y + Math.cos(time / 620 + i) * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#78a995";
+      ctx.beginPath(); ctx.moveTo(0, horizon + 7);
+      ctx.quadraticCurveTo(w * .21, horizon - 36, w * .43, horizon + 5);
+      ctx.quadraticCurveTo(w * .72, horizon - 29, w, horizon + 9);
+      ctx.lineTo(w, h * .6); ctx.lineTo(0, h * .6); ctx.closePath(); ctx.fill();
+      const sand = ctx.createLinearGradient(0, h * .48, 0, h);
+      sand.addColorStop(0, "#f5d69c");
+      sand.addColorStop(.5, "#eebd79");
+      sand.addColorStop(1, "#d6925f");
+      ctx.fillStyle = sand;
+      ctx.fillRect(0, h * .49, w, h * .51);
+      ctx.fillStyle = "#fff2be55";
+      ctx.beginPath(); ctx.ellipse(w * .5, h * .54, w * .55, h * .12, 0, 0, Math.PI * 2); ctx.fill();
+      for (let i = 0; i < 24; i++) {
+        const x = (i * 97 + 31) % w;
+        const y = h * (.52 + (i * 37 % 45) / 100);
+        ctx.fillStyle = i % 2 ? "#bd7f4e3b" : "#fff3c04a";
+        ctx.beginPath(); ctx.arc(x, y, 1 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function drawCloud(x, y, scale) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = "#ffffffb8";
+      ctx.beginPath();
+      ctx.ellipse(0, 5, 29, 11, 0, 0, Math.PI * 2);
+      ctx.ellipse(-16, 1, 13, 11, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -5, 17, 15, 0, 0, Math.PI * 2);
+      ctx.ellipse(18, 2, 14, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    function drawPlatform(platform) {
+      const depth = 14;
+      const left = platform.x - platform.w / 2, right = platform.x + platform.w / 2;
+      const top = platform.top;
+      ctx.save();
+      ctx.shadowColor = "#6b502c66";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 8;
+      ctx.beginPath();
+      ctx.moveTo(left, top); ctx.lineTo(right, top); ctx.lineTo(right + 7, top + depth); ctx.lineTo(left - 7, top + depth); ctx.closePath();
+      const side = ctx.createLinearGradient(0, top, 0, top + depth);
+      side.addColorStop(0, "#b36b42"); side.addColorStop(1, "#784c47");
+      ctx.fillStyle = side; ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.beginPath();
+      ctx.moveTo(left, top); ctx.lineTo(left + 8, top - 8); ctx.lineTo(right + 8, top - 8); ctx.lineTo(right, top); ctx.closePath();
+      ctx.fillStyle = "#ffdc9b"; ctx.fill();
+      ctx.strokeStyle = "#fff2c2"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(right, top); ctx.strokeStyle = "#fff1bd"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.restore();
+    }
+    function drawBlock(block) {
+      const d = Math.max(4, block.w * .12);
+      ctx.save();
+      ctx.translate(block.x, block.y);
+      ctx.rotate(block.angle);
+      ctx.shadowColor = "#58452c66";
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 4;
+      if (block.type === "crate") drawCrate(block, d);
+      else if (block.type === "crystal") drawCrystal(block, d);
+      else if (block.type === "steel") drawSteel(block, d);
+      else drawBarrel(block, d);
+      ctx.restore();
+    }
+    function drawCrate(block, depth) {
+      const w = block.w, h = block.h;
+      const wood = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      wood.addColorStop(0, "#f4b65d"); wood.addColorStop(.55, "#bd742f"); wood.addColorStop(1, "#754329");
+      ctx.fillStyle = "#81462c";
+      ctx.fillRect(-w / 2 + 3, -h / 2 + 2, w, h);
+      ctx.fillStyle = wood;
+      ctx.fillRect(-w / 2, -h / 2, w - depth * .5, h - depth * .5);
+      ctx.fillStyle = "#f7ca78";
+      ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(-w / 2 + depth, -h / 2 - depth); ctx.lineTo(w / 2, -h / 2 - depth); ctx.lineTo(w / 2 - depth * .5, -h / 2); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#704424"; ctx.lineWidth = 2;
+      ctx.strokeRect(-w / 2 + 4, -h / 2 + 4, w - depth * .5 - 8, h - depth * .5 - 8);
+      ctx.beginPath(); ctx.moveTo(-w * .34, -h * .33); ctx.lineTo(w * .28, h * .25); ctx.moveTo(w * .28, -h * .33); ctx.lineTo(-w * .34, h * .25); ctx.stroke();
+      for (const point of [[-w * .38, -h * .34], [w * .32, -h * .34], [-w * .38, h * .25], [w * .32, h * .25]]) {
+        ctx.fillStyle = "#ffe19c"; ctx.beginPath(); ctx.arc(point[0], point[1], 1.6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function drawCrystal(block, depth) {
+      const w = block.w, h = block.h;
+      ctx.shadowColor = "#1ed9e7aa"; ctx.shadowBlur = 12;
+      const ice = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      ice.addColorStop(0, "#edffff"); ice.addColorStop(.35, "#69e5ee"); ice.addColorStop(.75, "#45b7d5"); ice.addColorStop(1, "#68ffd0");
+      ctx.fillStyle = "#237a9b";
+      ctx.fillRect(-w / 2 + 3, -h / 2 + 2, w, h);
+      ctx.fillStyle = ice;
+      ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2 - depth, -h / 2); ctx.lineTo(w / 2, -h / 2 + depth); ctx.lineTo(w / 2, h / 2 - depth); ctx.lineTo(w / 2 - depth, h / 2); ctx.lineTo(-w / 2, h / 2); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#efffff"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#ffffff63"; ctx.beginPath(); ctx.moveTo(-w * .34, -h * .34); ctx.lineTo(-w * .05, -h * .34); ctx.lineTo(-w * .3, h * .24); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#e9ffff80"; ctx.beginPath(); ctx.moveTo(w * .1, -h * .35); ctx.lineTo(-w * .02, h * .32); ctx.moveTo(w * .3, -h * .24); ctx.lineTo(w * .06, h * .28); ctx.stroke();
+    }
+    function drawSteel(block, depth) {
+      const w = block.w, h = block.h;
+      const metal = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+      metal.addColorStop(0, "#91a4b8"); metal.addColorStop(.4, "#3c5068"); metal.addColorStop(1, "#1c2a3c");
+      ctx.fillStyle = "#26374c";
+      ctx.fillRect(-w / 2 + 3, -h / 2 + 2, w, h);
+      ctx.fillStyle = metal;
+      ctx.fillRect(-w / 2, -h / 2, w - depth * .5, h - depth * .5);
+      ctx.fillStyle = "#d3e2e8";
+      ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(-w / 2 + depth, -h / 2 - depth); ctx.lineTo(w / 2, -h / 2 - depth); ctx.lineTo(w / 2 - depth * .5, -h / 2); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#c5d3dc"; ctx.lineWidth = 1.5; ctx.strokeRect(-w / 2 + 4, -h / 2 + 4, w - depth * .5 - 8, h - depth * .5 - 8);
+      ctx.strokeStyle = "#24354a"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, -h * .32); ctx.lineTo(0, h * .23); ctx.moveTo(-w * .24, 0); ctx.lineTo(w * .24, 0); ctx.stroke();
+      for (const x of [-w * .36, w * .28]) for (const y of [-h * .3, h * .22]) {
+        ctx.fillStyle = "#d8e4ea"; ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function drawBarrel(block, depth) {
+      const w = block.w, h = block.h;
+      ctx.fillStyle = "#56213f";
+      ctx.fillRect(-w / 2 + 3, -h / 2 + 2, w, h);
+      const paint = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+      paint.addColorStop(0, "#9d234c"); paint.addColorStop(.45, "#fb5360"); paint.addColorStop(1, "#6d1a50");
+      ctx.fillStyle = paint;
+      ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w - depth * .35, h - depth * .4, Math.min(7, h * .2)); ctx.fill();
+      ctx.fillStyle = "#f49a75";
+      ctx.fillRect(-w / 2 + 2, -h * .28, w - depth * .35 - 4, h * .13);
+      ctx.fillRect(-w / 2 + 2, h * .14, w - depth * .35 - 4, h * .13);
+      ctx.fillStyle = "#ffe6a5";
+      ctx.font = `900 ${Math.max(8, h * .31)}px system-ui`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("TNT", -depth * .15, -1);
+      ctx.strokeStyle = "#ffc7a6"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.ellipse(-w / 2 + 3, 0, 3, h * .44, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    function drawCannon() {
+      const cannon = cannonPosition();
+      ctx.save();
+      ctx.translate(cannon.x, cannon.y);
+      ctx.fillStyle = "#874b33";
+      ctx.beginPath(); ctx.ellipse(0, 9, 50, 16, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#c98049";
+      ctx.beginPath(); ctx.ellipse(0, 4, 44, 13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#36475d";
+      ctx.beginPath(); ctx.arc(-24, 9, 13, 0, Math.PI * 2); ctx.arc(24, 9, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#f2cb78"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(-24, 9, 6, 0, Math.PI * 2); ctx.arc(24, 9, 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.rotate(aimAngle);
+      ctx.shadowColor = "#19364b66"; ctx.shadowBlur = 9; ctx.shadowOffsetY = 5;
+      const tube = ctx.createLinearGradient(0, -16, 0, 16);
+      tube.addColorStop(0, "#f1f5ee"); tube.addColorStop(.3, "#607d91"); tube.addColorStop(.7, "#344b65"); tube.addColorStop(1, "#1a2c43");
+      ctx.fillStyle = tube;
+      ctx.beginPath(); ctx.roundRect(-4, -13, 71, 26, 7); ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.fillStyle = "#c7d7d9";
+      ctx.beginPath(); ctx.roundRect(51, -16, 16, 32, 4); ctx.fill();
+      ctx.fillStyle = "#334962";
+      ctx.fillRect(56, -11, 9, 22);
+      ctx.fillStyle = "#f5cf72";
+      ctx.fillRect(14, -14, 7, 28);
+      ctx.restore();
+      if (aiming && state === "running") drawTrajectory(cannon);
+    }
+    function drawTrajectory(cannon) {
+      const startX = cannon.x + Math.cos(aimAngle) * 70;
+      const startY = cannon.y + Math.sin(aimAngle) * 70;
+      ctx.save();
+      ctx.fillStyle = "#fff5c9e8";
+      for (let i = 1; i <= 22; i++) {
+        const t = i * .075;
+        const x = startX + Math.cos(aimAngle) * 790 * t;
+        const y = startY + Math.sin(aimAngle) * 790 * t + .5 * GRAVITY * .22 * t * t;
+        if (y > worldHeight * .9 || x < 0 || x > worldWidth) break;
+        ctx.globalAlpha = 1 - i / 27;
+        ctx.beginPath(); ctx.arc(x, y, Math.max(1.5, 4 - i * .11), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    function drawBall(ball) {
+      ctx.save();
+      ctx.translate(ball.x, ball.y);
+      ctx.rotate(ball.angle);
+      const metal = ctx.createRadialGradient(-3, -4, 1, 0, 0, ball.radius * 1.5);
+      metal.addColorStop(0, "#ffffff"); metal.addColorStop(.18, "#d6f7ff"); metal.addColorStop(.52, "#718da1"); metal.addColorStop(1, "#1e3046");
+      ctx.fillStyle = metal;
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(0, 0, ball.radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    function drawParticle(particle) {
+      const fade = clamp(1 - particle.age / particle.life, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.translate(particle.x, particle.y);
+      ctx.rotate(particle.rotation);
+      ctx.fillStyle = particle.color;
+      if (particle.shape === "shard") {
+        ctx.beginPath(); ctx.moveTo(0, -particle.size); ctx.lineTo(particle.size * .6, particle.size * .5); ctx.lineTo(-particle.size * .5, particle.size); ctx.closePath(); ctx.fill();
+      } else if (particle.shape === "confetti") {
+        ctx.fillRect(-particle.size / 2, -particle.size / 3, particle.size, particle.size * .65);
+      } else if (particle.shape === "fire") {
+        ctx.beginPath(); ctx.arc(0, 0, particle.size * fade, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(0, 0, particle.size * fade, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    function drawEffects() {
+      for (const wave of shockwaves) {
+        const progress = wave.age / wave.duration;
+        ctx.save();
+        ctx.globalAlpha = 1 - progress;
+        ctx.strokeStyle = progress < .45 ? "#fff3a8" : "#ff7652";
+        ctx.lineWidth = 5 * (1 - progress) + 1;
+        ctx.beginPath(); ctx.arc(wave.x, wave.y, wave.radius * progress, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+      for (const particle of particles) drawParticle(particle);
+    }
+    function drawFrame(now) {
+      const delta = Math.min(.04, Math.max(0, (now - lastFrame) / 1000));
+      lastFrame = now;
+      if (state === "running") {
+        accumulator += delta;
+        let steps = 0;
+        while (accumulator >= FIXED_STEP && steps < 4) {
+          physicsStep(FIXED_STEP);
+          accumulator -= FIXED_STEP;
+          steps++;
+        }
+        if (blocks.length === 0) completeRun();
+        else if (ammo === 0 && cannonballs.length === 0) failRun();
+      }
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      ctx.clearRect(0, 0, worldWidth, worldHeight);
+      drawBackground(worldWidth, worldHeight, now);
+      ctx.save();
+      if (screenShake > .2) ctx.translate(rand(-screenShake, screenShake), rand(-screenShake, screenShake));
+      platforms.forEach(drawPlatform);
+      blocks.forEach(drawBlock);
+      cannonballs.forEach(drawBall);
+      drawEffects();
+      drawCannon();
+      ctx.restore();
+      requestAnimationFrame(drawFrame);
+    }
+    function resizeCanvas() {
+      const oldWidth = worldWidth, oldHeight = worldHeight;
+      const rect = el("gameStage").getBoundingClientRect();
+      worldWidth = Math.max(1, rect.width);
+      worldHeight = Math.max(1, rect.height);
+      pixelRatio = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(worldWidth * pixelRatio);
+      canvas.height = Math.round(worldHeight * pixelRatio);
+      if (oldWidth && oldHeight) {
+        const sx = worldWidth / oldWidth, sy = worldHeight / oldHeight;
+        for (const body of [...platforms, ...blocks, ...cannonballs]) {
+          body.x *= sx; body.y *= sy;
+          if (body.w) body.w *= sx;
+          if (body.h) body.h *= sy;
+          if (body.radius) body.radius *= Math.min(sx, sy);
+          if (body.platformTop) body.platformTop *= sy;
+          if (body.top) body.top *= sy;
+          body.vx *= sx; body.vy *= sy;
+        }
+        for (const particle of particles) { particle.x *= sx; particle.y *= sy; }
+        for (const wave of shockwaves) { wave.x *= sx; wave.y *= sy; wave.radius *= Math.min(sx, sy); }
+      }
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      if (platforms.length === 0 && state !== "auth" && state !== "loading") createLevel(level);
+    }
+    canvas.addEventListener("pointerdown", event => {
+      if (state !== "running") return;
+      activePointer = event.pointerId;
+      aiming = true;
+      canvas.setPointerCapture(event.pointerId);
+      aimAt(event.clientX, event.clientY);
+    });
+    canvas.addEventListener("pointermove", event => {
+      if (state !== "running") return;
+      aimAt(event.clientX, event.clientY);
+      if (activePointer === event.pointerId) aiming = true;
+    });
+    canvas.addEventListener("pointerup", event => {
+      if (activePointer !== event.pointerId) return;
+      aimAt(event.clientX, event.clientY);
+      activePointer = null;
+      aiming = false;
+      shoot();
+    });
+    canvas.addEventListener("pointercancel", () => { activePointer = null; aiming = false; });
+    el("fireButton").addEventListener("click", shoot);
+    el("startGame").addEventListener("click", startRun);
+    el("nextLevel").addEventListener("click", advanceLevel);
+    el("retryLevel").addEventListener("click", retryRun);
+    el("retryCloud").addEventListener("click", () => {
+      if (account) loadCloudProfile(account);
     });
     el("googleSignIn").addEventListener("click", async () => {
       el("googleSignIn").disabled = true;
+      el("authError").hidden = true;
       try {
         const provider = new GoogleAuthProvider();
         const persistencePromise = setPersistence(auth, browserLocalPersistence);
         const popupPromise = signInWithPopup(auth, provider);
         const result = await popupPromise;
         if (!result.user) throw new Error("Google did not return an authenticated user.");
-        startCloud(result.user);
+        sessionStorage.removeItem("pulseplay-guest");
+        loadCloudProfile(result.user);
         await persistencePromise;
-      }
-      catch (error) {
+      } catch (error) {
         if (el("authOverlay").classList.contains("show")) {
+          el("authError").textContent = `Sign-in failed: ${error.message}`;
           el("authError").hidden = false;
-          el("authError").textContent = `Google sign-in failed: ${error.message}`;
         } else {
           toast(`Sign-in persistence failed: ${error.message}`);
         }
-      } finally { el("googleSignIn").disabled = false; }
+      } finally {
+        el("googleSignIn").disabled = false;
+      }
     });
-    el("guestContinue").addEventListener("click", () => {
-      sessionStorage.setItem("pulseplay-guest", "1");
-      loadGuest();
+    el("guestContinue").addEventListener("click", loadGuestProfile);
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        sessionStorage.removeItem("pulseplay-guest");
+        loadCloudProfile(user);
+      } else if (sessionStorage.getItem("pulseplay-guest") === "1") {
+        loadGuestProfile();
+      } else {
+        account = null;
+        profileLoadUid = "";
+        profileLoadPromise = null;
+        if (profileListener) profileListener();
+        profileListener = null;
+        if (document.querySelector(".banner-slot") && state !== "auth") location.reload();
+        state = "auth";
+        showOverlay("authOverlay");
+      }
     });
-    el("startGame").addEventListener("click", startLevel);
-    el("fireButton").addEventListener("click", event => { event.stopPropagation(); launchBall(); });
-    canvas.addEventListener("pointerdown", event => {
-      if (!running) return;
-      event.preventDefault();
-      launchBall();
-    });
-    el("nextLevel").addEventListener("click", retrySave);
-    el("retryLevel").addEventListener("click", () => {
-      level = profile.smashLevel;
-      el("gameOverOverlay").classList.remove("show");
-      showStart();
-    });
-    window.addEventListener("resize", updateHudOnResize);
+    window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-    drawBackground(canvas.clientWidth, canvas.clientHeight, performance.now());
+    createLevel(level);
+    lastFrame = performance.now();
+    requestAnimationFrame(drawFrame);
   </script>
 </body>
 </html>
