@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090a0d">
   <title>Pulse Smash — PulsePlay LK</title>
-  <script src="https://quge5.com/88/tag.min.js" data-zone="325767" async data-cfasync="false"></script>
   <style>
     :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#08090d;color:#f5f6f8}
     *{box-sizing:border-box}html,body{height:100%;height:100dvh;margin:0;overflow:hidden}body{display:flex;flex-direction:column;background:#08090d}.game-stage{height:calc(100dvh - 60px);min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 22%,#33202a,#111218 50%,#08090d 85%)}#gameCanvas{display:block;width:100%;height:100%;touch-action:manipulation}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 15px 20px}.hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:950;letter-spacing:.13em;text-shadow:0 2px 12px #000}.brand svg{width:30px;height:30px}.hud-stats{display:flex;gap:7px}.stat{min-width:76px;padding:8px 10px;text-align:center;border:1px solid #ffffff20;background:#11141bd9;backdrop-filter:blur(8px);border-radius:12px;box-shadow:0 6px 20px #0004}.stat small{display:block;color:#a7aab2;font-size:8px;font-weight:900;letter-spacing:.12em}.stat strong{font-size:14px}.progress-wrap{position:absolute;top:66px;left:15px;right:15px}.progress-copy{display:flex;justify-content:space-between;font-size:10px;font-weight:800;text-shadow:0 2px 5px #000}.progress-track{height:5px;margin-top:6px;border-radius:20px;background:#ffffff25;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f83249,#ffca67);transition:width .12s}.hud-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.hint{max-width:230px;color:#ddd;font-size:11px;line-height:1.45;text-shadow:0 2px 7px #000}.fire-button{pointer-events:auto;border:1px solid #ff7583;background:linear-gradient(145deg,#fa3d51,#a81128);border-radius:50%;width:74px;height:74px;box-shadow:0 5px 25px #e9214d75,inset 0 1px #ffffff50;font-size:10px;font-weight:950;letter-spacing:.04em}.fire-button:active{transform:scale(.94)}.ad-strip{position:fixed;z-index:3;left:0;right:0;bottom:0;height:60px;padding:0 13px calc(env(safe-area-inset-bottom) * .3);display:flex;align-items:center;justify-content:center;gap:10px;background:#111318;border-top:1px solid #30333b;box-shadow:0 -8px 22px #0007}.sponsored{font-size:8px;letter-spacing:.16em;color:#a5a8b1;font-weight:900;border:1px solid #41444c;border-radius:5px;padding:4px 5px}.ad-message{font-size:10px;color:#777e8a}.ad-link{font-size:10px;color:#f38390;text-decoration:none}.overlay{position:fixed;z-index:10;inset:0;display:none;place-items:center;padding:18px;background:#050609eF;backdrop-filter:blur(12px)}.overlay.show{display:grid}.dialog{width:min(100%,400px);text-align:center;padding:27px 24px;border:1px solid #582531;border-radius:24px;background:linear-gradient(145deg,#211219,#101216);box-shadow:0 25px 90px #000c}.dialog h1{font-size:24px;margin:0 0 8px}.dialog p{font-size:12px;color:#aeb0b9;line-height:1.55;margin:0 0 19px}.dialog .big-stat{font-size:34px;font-weight:950;color:#ffca66;margin:8px 0}.dialog-actions{display:grid;gap:9px;margin-top:18px}.primary,.secondary,.google-btn,.guest-btn{border-radius:12px;padding:13px;border:0;font:inherit;font-size:11px;font-weight:900;cursor:pointer;text-decoration:none}.primary{background:linear-gradient(120deg,#ff4559,#d91d38);color:white}.secondary,.guest-btn{background:#1c1f26;border:1px solid #41444d;color:#f4f4f5}.google-btn{width:100%;background:#f4f4f4;color:#17181b}.auth-error{color:#ff8795!important;margin-top:12px!important}.tiny{font-size:9px!important;margin:12px 0 0!important}.level-chip{position:absolute;top:112px;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid #ffffff20;border-radius:99px;background:#11141bd9;color:#e5e6e9;font-size:10px;font-weight:900;letter-spacing:.08em}.toast{position:absolute;top:90px;left:50%;transform:translateX(-50%);padding:9px 13px;border:1px solid #ffffff25;border-radius:10px;background:#171a20;color:#fff;font-size:11px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}@media(max-width:500px){.stat{min-width:64px;padding:7px 8px}.stat strong{font-size:12px}.progress-wrap{top:64px}.level-chip{top:106px}.hint{max-width:185px;font-size:10px}.fire-button{width:68px;height:68px}}
@@ -86,7 +85,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, getRedirectResult, onAuthStateChanged, signInWithPopup, signInWithRedirect } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -154,6 +153,29 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el("toast").classList.remove("show"), 2000);
     };
+    function loadMonetagAds() {
+      if (document.getElementById("pulseplay-monetag")) return;
+      const script = document.createElement("script");
+      script.id = "pulseplay-monetag";
+      script.src = "https://quge5.com/88/tag.min.js";
+      script.setAttribute("data-zone", "325767");
+      script.async = true;
+      script.setAttribute("data-cfasync", "false");
+      document.head.appendChild(script);
+    }
+    const mobileSignIn = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.matchMedia("(max-width: 700px)").matches;
+    async function signInWithGoogle() {
+      const provider = new GoogleAuthProvider();
+      if (mobileSignIn()) return signInWithRedirect(auth, provider);
+      try {
+        return await signInWithPopup(auth, provider);
+      } catch (error) {
+        if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
+          return signInWithRedirect(auth, provider);
+        }
+        throw error;
+      }
+    }
     const identity = account => ({ email: account?.email || "", displayName: account?.displayName || "Player", photoURL: account?.photoURL || "" });
     async function mutateProfile(change) {
       if (user && !guest) {
@@ -474,13 +496,14 @@
       user = account;
       guest = false;
       if (unsubscribe) unsubscribe();
-      el("authOverlay").classList.remove("show");
       try {
         const ref = doc(db, "users", account.uid);
         await runTransaction(db, async transaction => {
           const snapshot = await transaction.get(ref);
           if (!snapshot.exists()) transaction.set(ref, defaultProfile(account));
         });
+        el("authOverlay").classList.remove("show");
+        loadMonetagAds();
         unsubscribe = onSnapshot(ref, snapshotNow => {
           if (!snapshotNow.exists()) return;
           profile = normalizeProfile(snapshotNow.data(), account);
@@ -500,8 +523,10 @@
       guest = true;
       user = null;
       level = profile.smashLevel;
+      sessionStorage.setItem("pulseplay-guest", "1");
       localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
       el("authOverlay").classList.remove("show");
+      loadMonetagAds();
       showStart();
       updateHud();
     }
@@ -559,15 +584,19 @@
         user = null;
         if (unsubscribe) unsubscribe();
         unsubscribe = null;
+        if (document.getElementById("pulseplay-monetag")) {
+          location.reload();
+          return;
+        }
         el("authOverlay").classList.add("show");
       }
     });
     el("googleSignIn").addEventListener("click", async () => {
       el("googleSignIn").disabled = true;
-      try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+      try { await signInWithGoogle(); }
       catch (error) {
         el("authError").hidden = false;
-        el("authError").textContent = error.code === "auth/popup-blocked" ? "Allow pop-ups to sign in, then try again." : `Google sign-in failed: ${error.message}`;
+        el("authError").textContent = `Google sign-in failed: ${error.message}`;
       } finally { el("googleSignIn").disabled = false; }
     });
     el("guestContinue").addEventListener("click", () => {
@@ -590,6 +619,10 @@
     window.addEventListener("resize", updateHudOnResize);
     resizeCanvas();
     drawBackground(canvas.clientWidth, canvas.clientHeight, performance.now());
+    getRedirectResult(auth).catch(error => {
+      el("authError").hidden = false;
+      el("authError").textContent = `Google sign-in failed: ${error.message}`;
+    });
   </script>
 </body>
 </html>
