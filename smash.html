@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0d">
+  <title>Pulse Smash — PulsePlay LK</title>
+  <script src="https://quge5.com/88/tag.min.js" data-zone="325767" async data-cfasync="false"></script>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#08090d;color:#f5f6f8}
+    *{box-sizing:border-box}html,body{height:100%;height:100dvh;margin:0;overflow:hidden}body{display:flex;flex-direction:column;background:#08090d}.game-stage{height:calc(100dvh - 60px);min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 22%,#33202a,#111218 50%,#08090d 85%)}#gameCanvas{display:block;width:100%;height:100%;touch-action:manipulation}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 15px 20px}.hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:950;letter-spacing:.13em;text-shadow:0 2px 12px #000}.brand svg{width:30px;height:30px}.hud-stats{display:flex;gap:7px}.stat{min-width:76px;padding:8px 10px;text-align:center;border:1px solid #ffffff20;background:#11141bd9;backdrop-filter:blur(8px);border-radius:12px;box-shadow:0 6px 20px #0004}.stat small{display:block;color:#a7aab2;font-size:8px;font-weight:900;letter-spacing:.12em}.stat strong{font-size:14px}.progress-wrap{position:absolute;top:66px;left:15px;right:15px}.progress-copy{display:flex;justify-content:space-between;font-size:10px;font-weight:800;text-shadow:0 2px 5px #000}.progress-track{height:5px;margin-top:6px;border-radius:20px;background:#ffffff25;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#f83249,#ffca67);transition:width .12s}.hud-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.hint{max-width:230px;color:#ddd;font-size:11px;line-height:1.45;text-shadow:0 2px 7px #000}.fire-button{pointer-events:auto;border:1px solid #ff7583;background:linear-gradient(145deg,#fa3d51,#a81128);border-radius:50%;width:74px;height:74px;box-shadow:0 5px 25px #e9214d75,inset 0 1px #ffffff50;font-size:10px;font-weight:950;letter-spacing:.04em}.fire-button:active{transform:scale(.94)}.ad-strip{position:fixed;z-index:3;left:0;right:0;bottom:0;height:60px;padding:0 13px calc(env(safe-area-inset-bottom) * .3);display:flex;align-items:center;justify-content:center;gap:10px;background:#111318;border-top:1px solid #30333b;box-shadow:0 -8px 22px #0007}.sponsored{font-size:8px;letter-spacing:.16em;color:#a5a8b1;font-weight:900;border:1px solid #41444c;border-radius:5px;padding:4px 5px}.ad-message{font-size:10px;color:#777e8a}.ad-link{font-size:10px;color:#f38390;text-decoration:none}.overlay{position:fixed;z-index:10;inset:0;display:none;place-items:center;padding:18px;background:#050609eF;backdrop-filter:blur(12px)}.overlay.show{display:grid}.dialog{width:min(100%,400px);text-align:center;padding:27px 24px;border:1px solid #582531;border-radius:24px;background:linear-gradient(145deg,#211219,#101216);box-shadow:0 25px 90px #000c}.dialog h1{font-size:24px;margin:0 0 8px}.dialog p{font-size:12px;color:#aeb0b9;line-height:1.55;margin:0 0 19px}.dialog .big-stat{font-size:34px;font-weight:950;color:#ffca66;margin:8px 0}.dialog-actions{display:grid;gap:9px;margin-top:18px}.primary,.secondary,.google-btn,.guest-btn{border-radius:12px;padding:13px;border:0;font:inherit;font-size:11px;font-weight:900;cursor:pointer;text-decoration:none}.primary{background:linear-gradient(120deg,#ff4559,#d91d38);color:white}.secondary,.guest-btn{background:#1c1f26;border:1px solid #41444d;color:#f4f4f5}.google-btn{width:100%;background:#f4f4f4;color:#17181b}.auth-error{color:#ff8795!important;margin-top:12px!important}.tiny{font-size:9px!important;margin:12px 0 0!important}.level-chip{position:absolute;top:112px;left:50%;transform:translateX(-50%);padding:7px 12px;border:1px solid #ffffff20;border-radius:99px;background:#11141bd9;color:#e5e6e9;font-size:10px;font-weight:900;letter-spacing:.08em}.toast{position:absolute;top:90px;left:50%;transform:translateX(-50%);padding:9px 13px;border:1px solid #ffffff25;border-radius:10px;background:#171a20;color:#fff;font-size:11px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}@media(max-width:500px){.stat{min-width:64px;padding:7px 8px}.stat strong{font-size:12px}.progress-wrap{top:64px}.level-chip{top:106px}.hint{max-width:185px;font-size:10px}.fire-button{width:68px;height:68px}}
+  </style>
+</head>
+<body>
+  <main class="game-stage">
+    <canvas id="gameCanvas" aria-label="Pulse Smash 3D arcade game"></canvas>
+    <div class="hud">
+      <div class="hud-top">
+        <a class="brand" href="index.html" aria-label="Back to PulsePlay LK wallet">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2.5 36.5 12v16L20 37.5 3.5 28V12L20 2.5Z" fill="#F33449"/><path d="m8 21 7-1 3-8 5 16 3-8 6-1" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          PULSE SMASH
+        </a>
+        <div class="hud-stats">
+          <div class="stat"><small>DISTANCE</small><strong id="distanceValue">0 m</strong></div>
+          <div class="stat"><small>STEEL BALLS</small><strong id="ammoValue">15</strong></div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-copy"><span id="levelLabel">LEVEL 1</span><span id="targetLabel">0 / 1,050 m</span></div>
+        <div class="progress-track"><div class="progress-fill" id="levelProgress"></div></div>
+      </div>
+      <div class="level-chip" id="levelChip">LEVEL 1 · CYBER STEEL</div>
+      <div class="hud-bottom">
+        <div class="hint" id="gameHint">Tap the arena or FIRE to launch a Cyber Steel Ball at the incoming gate.</div>
+        <button class="fire-button" id="fireButton" type="button">FIRE<br>STEEL BALL</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <aside class="ad-strip" aria-label="Sponsored advertisement">
+    <span class="sponsored">SPONSORED</span>
+    <span class="ad-message">PulsePlay LK · supporting free arcade play</span>
+    <a class="ad-link" href="index.html">WALLET</a>
+  </aside>
+
+  <div class="overlay show" id="authOverlay">
+    <section class="dialog">
+      <h1>ENTER THE ARENA</h1>
+      <p>Sign in with Google to load your saved Pulse Smash level and sync progress across your devices.</p>
+      <button class="google-btn" id="googleSignIn" type="button">G  SIGN IN WITH GOOGLE</button>
+      <button class="guest-btn" id="guestContinue" type="button" style="width:100%;margin-top:9px">Continue as Guest (Local Preview)</button>
+      <p class="auth-error" id="authError" hidden></p>
+    </section>
+  </div>
+  <div class="overlay" id="resultOverlay">
+    <section class="dialog">
+      <div class="eyebrow" id="resultEyebrow">LEVEL COMPLETE</div>
+      <h1 id="resultTitle">CRYSTAL CLEAR</h1>
+      <div class="big-stat" id="resultPoints">+17 PTS</div>
+      <p id="resultDescription">Your progress is saved to your PulsePlay wallet.</p>
+      <div class="dialog-actions">
+        <button class="primary" id="nextLevel" type="button">NEXT LEVEL ➔</button>
+        <a class="secondary" href="index.html">BACK TO WALLET (index.html)</a>
+      </div>
+    </section>
+  </div>
+  <div class="overlay" id="gameOverOverlay">
+    <section class="dialog">
+      <div class="eyebrow">RUN ENDED</div>
+      <h1>OUT OF STEEL</h1>
+      <p id="gameOverMessage">Your balls are gone. Return to the wallet or try this level again.</p>
+      <div class="dialog-actions">
+        <button class="primary" id="retryLevel" type="button">RETRY LEVEL</button>
+        <a class="secondary" href="index.html">BACK TO WALLET (index.html)</a>
+      </div>
+    </section>
+  </div>
+  <div class="overlay" id="startOverlay">
+    <section class="dialog">
+      <div class="eyebrow">PULSE SMASH</div>
+      <h1 id="startTitle">LEVEL 1</h1>
+      <p id="startDescription">Shatter the glass gates, break armored crystals and collect bonus pyramids. Reach the target distance to advance.</p>
+      <div class="dialog-actions"><button class="primary" id="startGame" type="button">START RUN · 15 BALLS</button><a class="secondary" href="index.html">BACK TO WALLET (index.html)</a></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCfJ0v8b3q9eagLRov_BlnKqLSoLuUp_yI",
+      authDomain: "pulseplay-lk.firebaseapp.com",
+      projectId: "pulseplay-lk",
+      storageBucket: "pulseplay-lk.firebasestorage.app",
+      messagingSenderId: "8334671066",
+      appId: "1:8334671066:web:450badf80e8cb67da039e3"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const LOCAL_KEY = "pulseplay-lk-guest-v1";
+    const ENERGY_MAX = 10;
+    const defaultProfile = (user = null) => ({
+      email: user?.email || "", displayName: user?.displayName || "Guest Player", photoURL: user?.photoURL || "",
+      pts: 0, smashLevel: 1, energy: ENERGY_MAX, lastEnergyUpdate: Date.now(), lastCheckin: "", appClaimed: false, claims: []
+    });
+    const normalizeProfile = (value, user = null) => {
+      const base = defaultProfile(user);
+      return {
+        ...base, ...(value || {}),
+        email: user?.email || value?.email || base.email,
+        displayName: user?.displayName || value?.displayName || base.displayName,
+        photoURL: user?.photoURL || value?.photoURL || base.photoURL,
+        pts: Math.max(0, Number(value?.pts) || 0),
+        smashLevel: Math.max(1, Math.floor(Number(value?.smashLevel) || 1)),
+        energy: Math.min(ENERGY_MAX, Math.max(0, Math.floor(value?.energy == null ? base.energy : Number(value.energy) || 0))),
+        lastEnergyUpdate: Number(value?.lastEnergyUpdate) || Date.now(),
+        lastCheckin: typeof value?.lastCheckin === "string" ? value.lastCheckin : "",
+        appClaimed: Boolean(value?.appClaimed),
+        claims: Array.isArray(value?.claims) ? value.claims : []
+      };
+    };
+    const clone = value => JSON.parse(JSON.stringify(value));
+    const el = id => document.getElementById(id);
+    let user = null;
+    let guest = false;
+    let profile = defaultProfile();
+    let level = 1;
+    let unsubscribe = null;
+    let running = false;
+    let complete = false;
+    let lastFrame = 0;
+    let distance = 0;
+    let ammo = 15;
+    let objects = [];
+    let projectiles = [];
+    let particles = [];
+    let objectId = 0;
+    let nextSpawnDistance = 120;
+    let gameTime = 0;
+    let audioContext;
+    let toastTimer;
+    const canvas = el("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const targetDistance = value => 800 + value * 250;
+    const awardForLevel = value => 15 + value * 2;
+    const speedForLevel = value => 38 + Math.min(value, 30) * 2.6;
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const toast = message => {
+      el("toast").textContent = message;
+      el("toast").classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el("toast").classList.remove("show"), 2000);
+    };
+    const identity = account => ({ email: account?.email || "", displayName: account?.displayName || "Player", photoURL: account?.photoURL || "" });
+    async function mutateProfile(change) {
+      if (user && !guest) {
+        const ref = doc(db, "users", user.uid);
+        let updated;
+        await runTransaction(db, async transaction => {
+          const snapshot = await transaction.get(ref);
+          const value = normalizeProfile(snapshot.exists() ? snapshot.data() : defaultProfile(user), user);
+          const outcome = change(value);
+          if (outcome === false) throw new Error("ACTION_NOT_APPLIED");
+          Object.assign(value, identity(user));
+          transaction.set(ref, value, { merge: true });
+          updated = value;
+        });
+        profile = normalizeProfile(updated, user);
+      } else {
+        const value = normalizeProfile(clone(profile));
+        const outcome = change(value);
+        if (outcome === false) throw new Error("ACTION_NOT_APPLIED");
+        profile = value;
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(value));
+      }
+      if (!running && !complete) level = Math.max(1, profile.smashLevel);
+      updateHud();
+      return profile;
+    }
+    function updateHud() {
+      const target = targetDistance(level);
+      el("distanceValue").textContent = `${Math.floor(distance).toLocaleString()} m`;
+      el("ammoValue").textContent = ammo;
+      el("levelLabel").textContent = `LEVEL ${level}`;
+      el("levelChip").textContent = `LEVEL ${level} · CYBER STEEL`;
+      el("targetLabel").textContent = `${Math.floor(distance).toLocaleString()} / ${target.toLocaleString()} m`;
+      el("levelProgress").style.width = `${Math.min(100, distance / target * 100)}%`;
+      el("fireButton").disabled = !running || ammo < 1;
+    }
+    function startLevel() {
+      distance = 0;
+      ammo = 15;
+      gameTime = 0;
+      nextSpawnDistance = 120;
+      objects = [];
+      projectiles = [];
+      particles = [];
+      objectId = 0;
+      complete = false;
+      running = true;
+      lastFrame = performance.now();
+      el("startOverlay").classList.remove("show");
+      el("gameOverOverlay").classList.remove("show");
+      el("resultOverlay").classList.remove("show");
+      el("gameHint").textContent = "Tap the arena or FIRE to launch a Cyber Steel Ball at the incoming gate.";
+      updateHud();
+      requestAnimationFrame(frame);
+    }
+    function spawnObject() {
+      const roll = Math.random();
+      const kind = roll < .12 ? "bonus" : roll < .33 ? "crystal" : roll < .45 ? "hazard" : "gate";
+      const lane = Math.floor(rand(0, 3));
+      objects.push({
+        id: objectId++, kind, lane, z: rand(650, 950),
+        hp: kind === "crystal" ? 2 : 1,
+        phase: rand(0, Math.PI * 2),
+        spin: rand(-1.5, 1.5),
+        width: kind === "gate" ? rand(.6, 1.05) : rand(.45, .72),
+        passed: false
+      });
+    }
+    function project(point, w, h) {
+      const depth = Math.max(0, Math.min(1, 1 - point.z / 1100));
+      const horizon = h * .28;
+      const y = horizon + Math.pow(depth, 1.42) * (h * .69);
+      const corridorHalf = 22 + Math.pow(depth, 1.2) * w * .47;
+      const center = w / 2;
+      const x = center + (point.lane - 1) * corridorHalf * .58;
+      const scale = .11 + depth * 1.05;
+      return { x, y, scale, corridorHalf, depth };
+    }
+    function drawBackground(w, h, now) {
+      const gradient = ctx.createLinearGradient(0, 0, 0, h);
+      gradient.addColorStop(0, "#25202b");
+      gradient.addColorStop(.33, "#171922");
+      gradient.addColorStop(1, "#08090d");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w, h);
+      const horizon = h * .28;
+      const pulse = .5 + Math.sin(now / 800) * .08;
+      ctx.fillStyle = `rgba(217,43,66,${pulse * .13})`;
+      ctx.beginPath(); ctx.ellipse(w / 2, horizon, w * .28, h * .035, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ff526329";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(w * .5 - 22, horizon); ctx.lineTo(0, h);
+      ctx.moveTo(w * .5 + 22, horizon); ctx.lineTo(w, h);
+      for (let i = 0; i < 13; i++) {
+        const d = (i / 12 + (distance / 115) % 1) % 1;
+        const y = horizon + Math.pow(d, 1.6) * (h * .72);
+        ctx.beginPath(); ctx.moveTo(w * .5 - d * w * .48, y); ctx.lineTo(w * .5 + d * w * .48, y); ctx.stroke();
+      }
+      for (let i = 1; i < 3; i++) {
+        const x = w / 2 + (i - 1.5) * w * .17;
+        ctx.beginPath(); ctx.moveTo(w / 2, horizon); ctx.lineTo(x, h); ctx.stroke();
+      }
+      ctx.fillStyle = "#f7506621";
+      ctx.fillRect(w * .05, horizon, w * .09, h - horizon);
+      ctx.fillRect(w * .86, horizon, w * .09, h - horizon);
+    }
+    function drawGate(object, w, h, now) {
+      const movingLane = object.lane + Math.sin(now / 650 + object.phase) * .32;
+      const pos = project({ ...object, lane: movingLane }, w, h);
+      if (pos.depth < 0 || pos.depth > 1.05) return;
+      const width = Math.max(15, pos.scale * w * object.width * .42);
+      const height = Math.max(18, pos.scale * h * (object.kind === "gate" ? .19 : .13));
+      ctx.save();
+      ctx.translate(pos.x, pos.y);
+      if (object.kind === "gate") {
+        const glass = ctx.createLinearGradient(-width / 2, -height / 2, width / 2, height / 2);
+        glass.addColorStop(0, "#b2f6ff90"); glass.addColorStop(.5, "#4eb8d55c"); glass.addColorStop(1, "#ffffffa8");
+        ctx.fillStyle = glass;
+        ctx.strokeStyle = "#c8faffd9";
+        ctx.lineWidth = Math.max(1, pos.scale * 3);
+        ctx.beginPath(); ctx.roundRect(-width / 2, -height / 2, width, height, 5 * pos.scale); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ffffffbd";
+        ctx.fillRect(-width * .38, -height * .29, width * .16, height * .58);
+      } else if (object.kind === "crystal") {
+        ctx.rotate(Math.sin(now / 560 + object.phase) * .18);
+        ctx.fillStyle = object.hp > 1 ? "#ae75ee" : "#6e9ff1";
+        ctx.strokeStyle = object.hp > 1 ? "#e5bdff" : "#b9d1ff";
+        ctx.lineWidth = Math.max(1, pos.scale * 2);
+        ctx.beginPath(); ctx.moveTo(0, -height * .62); ctx.lineTo(width * .53, 0); ctx.lineTo(0, height * .62); ctx.lineTo(-width * .53, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.font = `900 ${Math.max(8, pos.scale * 10)}px system-ui`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(object.hp > 1 ? "2" : "1", 0, 0);
+      } else if (object.kind === "bonus") {
+        const heightPyramid = height * 1.15;
+        const rotation = now / 450 + object.phase;
+        ctx.rotate(Math.sin(rotation) * .12);
+        ctx.fillStyle = "#ffcf57";
+        ctx.strokeStyle = "#fff0a7";
+        ctx.lineWidth = Math.max(1, pos.scale * 2);
+        ctx.beginPath(); ctx.moveTo(0, -heightPyramid * .6); ctx.lineTo(width * .58, heightPyramid * .45); ctx.lineTo(-width * .58, heightPyramid * .45); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#6e4112";
+        ctx.font = `900 ${Math.max(7, pos.scale * 9)}px system-ui`;
+        ctx.textAlign = "center"; ctx.fillText("+3", 0, heightPyramid * .18);
+      } else {
+        ctx.rotate(now / 150 + object.phase);
+        ctx.fillStyle = "#fa3449";
+        ctx.shadowColor = "#ff334d";
+        ctx.shadowBlur = 12 * pos.scale;
+        for (let blade = 0; blade < 4; blade++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(width * .12, -height * .6); ctx.lineTo(width * .42, -height * .12); ctx.closePath(); ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(0, 0, Math.max(3, width * .09), 0, Math.PI * 2); ctx.fillStyle = "#fff0f2"; ctx.fill();
+      }
+      ctx.restore();
+    }
+    function launchBall() {
+      if (!running || ammo <= 0) return;
+      ammo--;
+      projectiles.push({ x: canvas.width / 2, y: canvas.height * .87, lane: 1, age: 0, duration: .48 });
+      playBass();
+      updateHud();
+    }
+    function resolveProjectile(projectile) {
+      const candidate = objects
+        .filter(object => !object.passed && object.z < 430 && object.z > 20)
+        .sort((a, b) => a.z - b.z)[0];
+      if (!candidate) {
+        burst(projectile.x, projectile.y, "#c8e8f4", 5);
+        return;
+      }
+      candidate.hp--;
+      const pos = project(candidate, canvas.clientWidth, canvas.clientHeight);
+      if (candidate.kind === "hazard") {
+        burst(pos.x, pos.y, "#ff4257", 12);
+        playBass();
+        candidate.passed = true;
+      } else if (candidate.kind === "bonus") {
+        ammo += 3;
+        candidate.passed = true;
+        burst(pos.x, pos.y, "#ffcc58", 18);
+        playChime();
+        el("gameHint").textContent = "Bonus pyramid collected · +3 Cyber Steel Balls!";
+      } else if (candidate.hp <= 0) {
+        candidate.passed = true;
+        burst(pos.x, pos.y, candidate.kind === "crystal" ? "#b493ff" : "#9deaff", 17);
+        playGlass();
+        if (candidate.kind === "gate") gameTime += .12;
+        el("gameHint").textContent = candidate.kind === "crystal" ? "Armored crystal shattered!" : "Glass gate shattered!";
+      } else {
+        burst(pos.x, pos.y, "#cda4ff", 8);
+        playTap();
+        el("gameHint").textContent = "Crystal armor damaged · hit it again!";
+      }
+    }
+    function burst(x, y, color, count) {
+      for (let i = 0; i < count; i++) particles.push({ x, y, vx: rand(-130, 130), vy: rand(-145, 75), life: rand(.25, .65), max: .65, color, size: rand(2, 5) });
+    }
+    function drawProjectiles(dt, w, h) {
+      projectiles = projectiles.filter(projectile => {
+        projectile.age += dt;
+        const progress = Math.min(1, projectile.age / projectile.duration);
+        const target = objects.filter(object => !object.passed && object.z < 430).sort((a, b) => a.z - b.z)[0];
+        const targetPos = target ? project(target, w, h) : { x: w / 2, y: h * .3 };
+        const x = w / 2 + (targetPos.x - w / 2) * progress;
+        const y = h * .88 + (targetPos.y - h * .88) * progress;
+        const radius = 4 + progress * 13;
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, radius * 2.5);
+        glow.addColorStop(0, "#ffffff"); glow.addColorStop(.25, "#9feaff"); glow.addColorStop(1, "#2a95da00");
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, radius * 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#e9fbff"; ctx.beginPath(); ctx.arc(x, y, radius * .55, 0, Math.PI * 2); ctx.fill();
+        projectile.x = x; projectile.y = y;
+        if (progress >= 1) { resolveProjectile(projectile); return false; }
+        return true;
+      });
+    }
+    function drawParticles(dt) {
+      particles = particles.filter(particle => {
+        particle.life -= dt;
+        particle.x += particle.vx * dt;
+        particle.y += particle.vy * dt;
+        particle.vy += 190 * dt;
+        ctx.globalAlpha = Math.max(0, particle.life / particle.max);
+        ctx.fillStyle = particle.color;
+        ctx.fillRect(particle.x, particle.y, particle.size, particle.size);
+        ctx.globalAlpha = 1;
+        return particle.life > 0;
+      });
+    }
+    function frame(now) {
+      if (!running) return;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) { requestAnimationFrame(frame); return; }
+      const dt = Math.min(.045, (now - lastFrame) / 1000 || .016);
+      lastFrame = now;
+      const speed = speedForLevel(level);
+      distance += speed * dt;
+      gameTime += dt;
+      if (distance >= nextSpawnDistance) {
+        spawnObject();
+        nextSpawnDistance += Math.max(82, 180 - Math.min(level, 35) * 2);
+      }
+      objects.forEach(object => { object.z -= speed * dt; });
+      drawBackground(w, h, now);
+      objects.slice().sort((a, b) => b.z - a.z).forEach(object => {
+        drawGate(object, w, h, now);
+        if (object.z < 0 && !object.passed) {
+          object.passed = true;
+          if (object.kind === "gate" || object.kind === "crystal") {
+            el("gameHint").textContent = "Gate passed. Tap to clear the next obstacle!";
+          }
+        }
+      });
+      objects = objects.filter(object => object.z > -90);
+      drawProjectiles(dt, w, h);
+      drawParticles(dt);
+      if (distance >= targetDistance(level)) {
+        finishLevel();
+        return;
+      }
+      if (ammo <= 0 && projectiles.length === 0 && distance < targetDistance(level)) {
+        running = false;
+        el("gameOverMessage").textContent = `Reached ${Math.floor(distance)} m of ${targetDistance(level)} m. Collect gold pyramids for +3 balls and try again.`;
+        el("gameOverOverlay").classList.add("show");
+        updateHud();
+        return;
+      }
+      updateHud();
+      requestAnimationFrame(frame);
+    }
+    async function finishLevel() {
+      if (complete) return;
+      complete = true;
+      running = false;
+      const completedLevel = level;
+      const reward = awardForLevel(completedLevel);
+      try {
+        await mutateProfile(state => {
+          if (state.smashLevel > completedLevel) return false;
+          state.smashLevel = completedLevel + 1;
+          state.pts += reward;
+        });
+        el("resultEyebrow").textContent = `LEVEL ${completedLevel} COMPLETE`;
+        el("resultTitle").textContent = "CRYSTAL CLEAR";
+        el("resultPoints").textContent = `+${reward} PTS`;
+        el("resultDescription").textContent = `Level ${completedLevel + 1} is unlocked. Your points and new level are saved to your account.`;
+        el("nextLevel").textContent = "NEXT LEVEL ➔";
+        el("nextLevel").disabled = false;
+        el("resultOverlay").classList.add("show");
+        playChime();
+      } catch (error) {
+        el("resultEyebrow").textContent = "SAVE FAILED";
+        el("resultTitle").textContent = "LEVEL COMPLETE";
+        el("resultPoints").textContent = `+${reward} PTS`;
+        el("resultDescription").textContent = `Progress could not be saved: ${error.message}. Retry the save before leaving.`;
+        el("nextLevel").textContent = "RETRY SAVE";
+        el("nextLevel").disabled = false;
+        el("resultOverlay").classList.add("show");
+      }
+    }
+    async function retrySave() {
+      if (profile.smashLevel > level) {
+        level = profile.smashLevel;
+        el("resultOverlay").classList.remove("show");
+        showStart();
+        return;
+      }
+      complete = false;
+      await finishLevel();
+    }
+    function showStart() {
+      el("startTitle").textContent = `LEVEL ${level}`;
+      el("startDescription").textContent = `Target ${targetDistance(level).toLocaleString()} m · faster corridor · ${level > 4 ? "moving shields and armored crystals" : "moving glass gates and armored crystals"}. Reach the target distance to advance.`;
+      el("startOverlay").classList.add("show");
+    }
+    async function startCloud(account) {
+      user = account;
+      guest = false;
+      if (unsubscribe) unsubscribe();
+      el("authOverlay").classList.remove("show");
+      try {
+        const ref = doc(db, "users", account.uid);
+        await runTransaction(db, async transaction => {
+          const snapshot = await transaction.get(ref);
+          if (!snapshot.exists()) transaction.set(ref, defaultProfile(account));
+        });
+        unsubscribe = onSnapshot(ref, snapshotNow => {
+          if (!snapshotNow.exists()) return;
+          profile = normalizeProfile(snapshotNow.data(), account);
+          if (!running && !complete) level = profile.smashLevel;
+          updateHud();
+          if (!running && !complete && !el("startOverlay").classList.contains("show")) showStart();
+        }, error => toast(`Cloud sync failed: ${error.message}`));
+      } catch (error) {
+        el("authOverlay").classList.add("show");
+        el("authError").hidden = false;
+        el("authError").textContent = `Could not load your saved game: ${error.message}`;
+      }
+    }
+    function loadGuest() {
+      try { profile = normalizeProfile(JSON.parse(localStorage.getItem(LOCAL_KEY) || "null")); }
+      catch { profile = defaultProfile(); }
+      guest = true;
+      user = null;
+      level = profile.smashLevel;
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(profile));
+      el("authOverlay").classList.remove("show");
+      showStart();
+      updateHud();
+    }
+    function glassSound() {
+      const audio = sound();
+      if (!audio) return;
+      const size = audio.sampleRate * .22;
+      const buffer = audio.createBuffer(1, size, audio.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < size; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / size, 2);
+      const source = audio.createBufferSource();
+      const filter = audio.createBiquadFilter();
+      const gain = audio.createGain();
+      filter.type = "highpass"; filter.frequency.value = 1200;
+      gain.gain.value = .2;
+      source.buffer = buffer;
+      source.connect(filter).connect(gain).connect(audio.destination);
+      source.start();
+    }
+    function sound() {
+      audioContext ||= new AudioContext();
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+    function oscillator(frequency, duration, type, volume, endFrequency = frequency) {
+      const audio = sound();
+      const osc = audio.createOscillator(), gain = audio.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(frequency, audio.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), audio.currentTime + duration);
+      gain.gain.setValueAtTime(volume, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duration);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(); osc.stop(audio.currentTime + duration);
+    }
+    function playGlass() { try { glassSound(); oscillator(1350, .13, "sine", .13, 420); } catch (error) { console.warn("Audio unavailable", error); } }
+    function playBass() { try { oscillator(110, .28, "sine", .16, 42); } catch (error) { console.warn("Audio unavailable", error); } }
+    function playTap() { try { oscillator(330, .07, "triangle", .08, 190); } catch (error) { console.warn("Audio unavailable", error); } }
+    function playChime() { try { oscillator(660, .16, "triangle", .11, 990); setTimeout(() => oscillator(880, .18, "sine", .09, 1320), 90); } catch (error) { console.warn("Audio unavailable", error); } }
+    function resizeCanvas() {
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(canvas.clientWidth * ratio);
+      canvas.height = Math.round(canvas.clientHeight * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    function updateHudOnResize() { resizeCanvas(); if (!running) { drawBackground(canvas.clientWidth, canvas.clientHeight, performance.now()); } }
+
+    onAuthStateChanged(auth, account => {
+      if (account) {
+        sessionStorage.removeItem("pulseplay-guest");
+        startCloud(account);
+      } else if (sessionStorage.getItem("pulseplay-guest") === "1") {
+        loadGuest();
+      } else {
+        user = null;
+        if (unsubscribe) unsubscribe();
+        unsubscribe = null;
+        el("authOverlay").classList.add("show");
+      }
+    });
+    el("googleSignIn").addEventListener("click", async () => {
+      el("googleSignIn").disabled = true;
+      try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+      catch (error) {
+        el("authError").hidden = false;
+        el("authError").textContent = error.code === "auth/popup-blocked" ? "Allow pop-ups to sign in, then try again." : `Google sign-in failed: ${error.message}`;
+      } finally { el("googleSignIn").disabled = false; }
+    });
+    el("guestContinue").addEventListener("click", () => {
+      sessionStorage.setItem("pulseplay-guest", "1");
+      loadGuest();
+    });
+    el("startGame").addEventListener("click", startLevel);
+    el("fireButton").addEventListener("click", event => { event.stopPropagation(); launchBall(); });
+    canvas.addEventListener("pointerdown", event => {
+      if (!running) return;
+      event.preventDefault();
+      launchBall();
+    });
+    el("nextLevel").addEventListener("click", retrySave);
+    el("retryLevel").addEventListener("click", () => {
+      level = profile.smashLevel;
+      el("gameOverOverlay").classList.remove("show");
+      showStart();
+    });
+    window.addEventListener("resize", updateHudOnResize);
+    resizeCanvas();
+    drawBackground(canvas.clientWidth, canvas.clientHeight, performance.now());
+  </script>
+</body>
+</html>
