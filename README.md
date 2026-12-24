@@ -11,6 +11,10 @@ account keys, signing keys, or other credentials.
   owner. All client writes are denied by `firestore.rules`.
 - `users/{uid}/ledger/{rewardId}`: server-written append-only point history.
 - `users/{uid}/gameSessions/{sessionId}`: server-issued, one-finish game runs.
+- The saved Smash level is sent to the game iframe. Retries and iframe reopen
+  reuse the active session; replaying a non-current level uses a no-points
+  practice session. Embedded play waits for a valid session, while guests play
+  without rewards.
 - `users/{uid}/earningDays/{YYYY-MM-DD}`: server-side daily points-cap counters.
 - `claims/{claimId}`: server-created redemption requests, initially `pending`.
 - `weeklyLeaderboards/{weekStart}/entries/{uid}`: server-maintained weekly

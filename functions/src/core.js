@@ -29,7 +29,7 @@ function validateActionData(data) {
 
 function validateGameStartData(data) {
   if (!data || typeof data !== "object" || Object.keys(data).some(key => key !== "game")
-    || !["smash", "rocket"].includes(data.game)) {
+    || !["smash", "smash-practice", "rocket"].includes(data.game)) {
     throw new HttpsError("invalid-argument", "Only a supported game identifier is accepted.");
   }
   return data.game;
@@ -51,13 +51,20 @@ function validateGameFinishData(data) {
 
 function validateSessionFinish(session, profile, score, elapsed) {
   if (session.status !== "active") throw new HttpsError("already-exists", "This game session was already finished.");
-  const minimumMs = session.game === "smash" ? REWARDS.game.smashMinimumMs : REWARDS.game.rocketMinimumMs;
+  const isSmashGame = session.game === "smash" || session.game === "smash-practice";
+  const minimumMs = isSmashGame ? REWARDS.game.smashMinimumMs : REWARDS.game.rocketMinimumMs;
   if (elapsed < minimumMs || elapsed > REWARDS.game.maximumRunMs) {
     throw new HttpsError("failed-precondition", "The game session duration is invalid.");
   }
   if (session.game === "smash" && (session.level !== Number(profile.smashLevel) || score < 1)) {
     throw new HttpsError("failed-precondition", "The level result does not match your current level.");
   }
+}
+
+function calculateGameReward(session, score, chooseRocketReward) {
+  if (session.game === "smash") return Math.min(20, 5 + session.level);
+  if (session.game === "smash-practice") return 0;
+  return score === 0 ? 0 : chooseRocketReward();
 }
 
 function redeemClaimId(uid, day, rewardKey, playerUid = "") {
@@ -119,6 +126,7 @@ function validateRate(snapshot, action, day, now) {
 module.exports = {
   accrueEnergy,
   assertClaimNotRedeemed,
+  calculateGameReward,
   colomboDay,
   currentWeek,
   redeemClaimId,

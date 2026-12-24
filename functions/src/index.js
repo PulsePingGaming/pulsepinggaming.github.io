@@ -8,6 +8,7 @@ const { REWARDS } = require("./config");
 const {
   accrueEnergy,
   assertClaimNotRedeemed,
+  calculateGameReward,
   colomboDay,
   currentWeek,
   redeemClaimId,
@@ -464,9 +465,11 @@ exports.finishGame = onCall(callableOptions, async request => {
         transaction.get(referrerCapRef)
       ]);
     }
-    const gameReward = session.game === "smash"
-      ? Math.min(20, 5 + session.level)
-      : score === 0 ? 0 : REWARDS.prizes.rocket[randomInt(REWARDS.prizes.rocket.length)];
+    const gameReward = calculateGameReward(
+      session,
+      score,
+      () => REWARDS.prizes.rocket[randomInt(REWARDS.prizes.rocket.length)]
+    );
     let next = { ...profile };
     if (session.game === "smash") {
       next.smashLevel = Math.min(1000, Number(profile.smashLevel) + 1);

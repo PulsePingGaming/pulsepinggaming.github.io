@@ -182,6 +182,7 @@
   </div>
 
   <script type="module">
+    import { createSmashSessionController } from "./smash-session.mjs";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { browserLocalPersistence, getAuth, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { doc, getFirestore, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -253,11 +254,6 @@
     let rocketStarting = false;
     let scratchStarting = false;
     let smashLaunching = false;
-    let smashSessionId = "";
-    let smashSessionLevel = 0;
-    let smashStarting = false;
-    let smashFinishing = false;
-    let smashPendingLevel = 0;
     let rocketTimer = null;
     let rocketMultiplier = 1;
     let rocketCrashAt = 1.35;
@@ -895,59 +891,31 @@
     async function enterSmash() {
       if (smashLaunching) return;
       smashLaunching = true;
-      const frame = el("smashFrame");
-      frame.addEventListener("load", () => {
-        frame.contentWindow.postMessage({
-          source: "pulseplay-site",
-          type: "set-level",
-          level: Number(profile.smashLevel)
-        }, location.origin);
-      }, { once: true });
-      frame.src = "pulse-smash.html";
+      el("smashFrame").src = "pulse-smash.html";
       el("smashOverlay").classList.add("show");
       smashLaunching = false;
     }
-    async function startSmashLevel(level) {
-      if (!currentUser || guestMode || level !== Number(profile.smashLevel)) return;
-      if (smashStarting || smashFinishing) {
-        smashPendingLevel = level;
-        return;
-      }
-      if (smashSessionId) return;
-      smashStarting = true;
-      try {
-        const result = await startGame({ game: "smash" });
-        smashSessionId = result.data.sessionId;
-        smashSessionLevel = result.data.level;
-        await performCloudAction("bootstrap");
-      } catch (error) {
-        toast(`Could not start Smash level: ${error.message}`, true);
-      } finally {
-        smashStarting = false;
-        const pendingLevel = smashPendingLevel;
-        smashPendingLevel = 0;
-        if (pendingLevel) startSmashLevel(pendingLevel);
-      }
-    }
-    async function finishSmashLevel(level, count) {
-      if (!smashSessionId || smashFinishing || level !== smashSessionLevel) return;
-      smashFinishing = true;
-      try {
-        const result = await finishGame({ sessionId: smashSessionId, score: count });
-        smashSessionId = "";
-        smashSessionLevel = 0;
-        profile = normalizeProfile(result.data.profile, currentUser);
+    const smashSessions = createSmashSessionController({
+      startGame,
+      finishGame,
+      getProfile: () => profile,
+      getUserId: () => currentUser?.uid || "",
+      isGuest: () => !currentUser || guestMode,
+      sendToGame: data => el("smashFrame").contentWindow?.postMessage(
+        { source: "pulseplay-site", ...data },
+        location.origin
+      ),
+      onSessionStart: () => {
+        performCloudAction("bootstrap").catch(error => toast(`Energy refresh failed: ${error.message}`, true));
+      },
+      onResult: ({ mode, data }) => {
+        profile = normalizeProfile(data.profile, currentUser);
         render();
-        toast(`Smash level complete: +${result.data.amount} PTS!`);
-      } catch (error) {
-        toast(`Smash reward was not credited: ${error.message}`, true);
-      } finally {
-        smashFinishing = false;
-        const pendingLevel = smashPendingLevel;
-        smashPendingLevel = 0;
-        if (pendingLevel) startSmashLevel(pendingLevel);
-      }
-    }
+        if (mode === "reward") toast(`Smash level complete: +${data.amount} PTS!`);
+        else toast("Practice complete. No points were earned.");
+      },
+      onError: error => toast(`Smash session error: ${error.message}`, true)
+    });
 
     el("googleSignIn").addEventListener("click", async () => {
       el("googleSignIn").disabled = true;
@@ -1005,6 +973,17 @@
     });
     document.querySelectorAll(".nav-btn").forEach(button => button.addEventListener("click", () => setTab(button.dataset.tab)));
     el("playSmash").addEventListener("click", enterSmash);
+    el("smashFrame").addEventListener("load", () => {
+      const frame = el("smashFrame");
+      try {
+        if (!new URL(frame.contentWindow.location.href).pathname.endsWith("/pulse-smash.html")) return;
+      } catch { return; }
+      frame.contentWindow.postMessage({
+        source: "pulseplay-site",
+        type: "set-level",
+        level: Number(profile.smashLevel)
+      }, location.origin);
+    });
     el("closeSmash").addEventListener("click", () => {
       el("smashOverlay").classList.remove("show");
       el("smashFrame").src = "about:blank";
@@ -1055,9 +1034,9 @@
         || !Number.isInteger(event.data.level) || event.data.level < 1 || event.data.level > 1000) return;
       if (event.data.type === "level-win") {
         if (!Number.isInteger(event.data.count) || event.data.count < 1 || event.data.count > 3) return;
-        finishSmashLevel(event.data.level, event.data.count);
+        smashSessions.finishLevel(event.data.level, event.data.count);
       } else {
-        startSmashLevel(event.data.level);
+        smashSessions.startLevel(event.data.level);
       }
       el("smashLevelText").textContent = String(Math.max(1, Math.min(1000, event.data.level)));
     });

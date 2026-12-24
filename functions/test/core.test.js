@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const {
   accrueEnergy,
   assertClaimNotRedeemed,
+  calculateGameReward,
   colomboDay,
   currentWeek,
   redeemClaimId,
@@ -51,6 +52,7 @@ test("reward actions reject caller-supplied amounts", () => {
 
 test("game sessions reject fake levels, scores, and repeated finishes", () => {
   assert.equal(validateGameStartData({ game: "smash" }), "smash");
+  assert.equal(validateGameStartData({ game: "smash-practice" }), "smash-practice");
   assert.throws(() => validateGameStartData({ game: "smash", level: 99 }), error => error.code === "invalid-argument");
   assert.throws(() => validateGameFinishData({ sessionId: "123e4567-e89b-12d3-a456-426614174000", score: 2, level: 99 }), error => error.code === "invalid-argument");
   assert.throws(() => validateGameFinishData({ sessionId: "123e4567-e89b-12d3-a456-426614174000", score: 101 }), error => error.code === "invalid-argument");
@@ -72,6 +74,13 @@ test("game sessions reject fake levels, scores, and repeated finishes", () => {
     1,
     20000
   ), error => error.code === "already-exists");
+});
+
+test("old-level practice sessions never earn points or advance level rewards", () => {
+  const practice = { status: "active", game: "smash-practice", level: 8 };
+  assert.equal(calculateGameReward(practice, 3, () => 6), 0);
+  assert.doesNotThrow(() => validateSessionFinish(practice, { smashLevel: 10 }, 3, 20000));
+  assert.equal(calculateGameReward({ game: "smash", level: 10 }, 1, () => 6), 15);
 });
 
 test("a same-day repeat redemption resolves to the same claim ID and is rejected", () => {

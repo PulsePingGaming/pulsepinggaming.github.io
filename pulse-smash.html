@@ -725,6 +725,10 @@ T>=2*U&&(x._wakeUpAfterNarrowphase=!0)}if(R.allowSleep&&R.type===c.DYNAMIC&&R.sl
 
       let staticThings = [], targets = [], balls = [], particles = [];
       let level = 1, maxAmmo = 6, score = 0, combo = 0, comboTimer = 0;
+      const embedded = window.parent !== window;
+      let siteInitialized = !embedded;
+      let sitePlayReady = !embedded;
+      if (!embedded) document.getElementById('siteGate').hidden = true;
       let shakeMag = 0, slowMo = 0, selectedType = 'normal', ended = false;
       let isAiming = false, currentAim = null, towerAwake = false;
       let ammoLeft = { normal: 3, heavy: 1, split: 1, bomb: 1 };
@@ -910,7 +914,7 @@ T>=2*U&&(x._wakeUpAfterNarrowphase=!0)}if(R.allowSleep&&R.type===c.DYNAMIC&&R.sl
       document.querySelectorAll('.btype').forEach(b => b.addEventListener('click', () => selectAmmo(b.dataset.type)));
 
       function clearLevel() {
-        clearTimeout(endTimer); settle = 0; paused = false; isAiming = false; currentAim = null;
+        clearTimeout(endTimer); settle = 0; paused = embedded && !sitePlayReady; isAiming = false; currentAim = null;
         $('resume').style.display = 'none';
         if ($('adModal')) $('adModal').style.display = 'none';
         for (const o of [...targets, ...balls, ...staticThings, ...particles]) o.mesh.geometry.dispose();
@@ -929,23 +933,52 @@ T>=2*U&&(x._wakeUpAfterNarrowphase=!0)}if(R.allowSleep&&R.type===c.DYNAMIC&&R.sl
       }
 
       function notifyParent(type, details) {
-        if (window.parent !== window) {
+        if (embedded && siteInitialized) {
           window.parent.postMessage({ source: 'pulseplay-smash', type, ...details }, location.origin);
+        }
+      }
+
+      function setSitePlayState(ready, message = '') {
+        sitePlayReady = ready;
+        paused = !ready;
+        const gate = document.getElementById('siteGate');
+        if (gate) {
+          gate.hidden = ready;
+          if (!ready) gate.textContent = message;
+        }
+        if (!ready) {
+          isAiming = false;
+          hideAim();
         }
       }
 
       window.addEventListener('message', event => {
         if (event.origin !== location.origin || event.source !== window.parent
-          || event.data?.source !== 'pulseplay-site' || event.data.type !== 'set-level'
-          || !Number.isInteger(event.data.level) || event.data.level < 1 || event.data.level > 1000) return;
-        if (level !== event.data.level) {
-          level = event.data.level;
-          levelStartScore = score;
-          build();
+          || event.data?.source !== 'pulseplay-site') return;
+        if (event.data.type === 'set-level'
+          && Number.isInteger(event.data.level) && event.data.level >= 1 && event.data.level <= 1000) {
+          siteInitialized = true;
+          if (level !== event.data.level) {
+            level = event.data.level;
+            levelStartScore = score;
+            build();
+          } else {
+            setSitePlayState(false, 'Checking your server game session…');
+            notifyParent('level-start', { level });
+          }
+          return;
+        }
+        if (['session-ready', 'play-ready'].includes(event.data.type) && event.data.level === level) {
+          setSitePlayState(true);
+          return;
+        }
+        if (event.data.type === 'session-blocked' && event.data.level === level) {
+          setSitePlayState(false, event.data.reason || 'A server game session is required to play.');
         }
       });
 
       function build() {
+        if (embedded) setSitePlayState(false, 'Checking your server game session…');
         notifyParent('level-start', { level });
         clearLevel();
         ended = false;
@@ -1238,7 +1271,7 @@ T>=2*U&&(x._wakeUpAfterNarrowphase=!0)}if(R.allowSleep&&R.type===c.DYNAMIC&&R.sl
       cv.addEventListener('pointerdown', ensureAudio);
       cv.addEventListener('pointerdown', e => {
         e.preventDefault();
-        if (ended || totalAmmo() <= 0) return;
+        if (!sitePlayReady || ended || totalAmmo() <= 0) return;
         isAiming = true;
         currentAim = getAimPoint(e.clientX, e.clientY);
         if (currentAim) showAim(currentAim);
@@ -1782,5 +1815,8 @@ T>=2*U&&(x._wakeUpAfterNarrowphase=!0)}if(R.allowSleep&&R.type===c.DYNAMIC&&R.sl
       requestAnimationFrame(loop);
     });
   </script>
+  <div id="siteGate" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#090a0df2;color:#fff;text-align:center;font:700 16px system-ui">
+    Waiting for a verified game session…
+  </div>
 </body>
 </html>
