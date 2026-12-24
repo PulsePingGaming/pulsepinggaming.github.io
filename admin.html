@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0d">
+  <title>PulsePlay LK · Admin</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#090a0d;color:#f4f5f8}
+    *{box-sizing:border-box}body{margin:0;padding:24px 14px 80px}.shell{max-width:900px;margin:auto}header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:18px;border-bottom:1px solid #292d36}h1{font-size:21px;margin:0}h2{font-size:16px;margin:24px 0 10px}.muted{color:#9299a7;font-size:12px}.card{background:#14171d;border:1px solid #292d36;border-radius:16px;padding:15px;margin:10px 0}.warning{color:#ffb5be;border-color:#b33a4b}.ledger{font-size:12px;color:#c5c6cf;line-height:1.6;margin-top:8px}.actions{justify-content:flex-start;margin-top:12px}.button{border:1px solid #454a56;border-radius:10px;background:#22252d;color:#fff;padding:9px 12px;font-weight:800}.button.primary{background:#861b2a;border-color:#b33446}.button.approve{background:#174a39;border-color:#25805e}.error{color:#ff8795}.notice{padding:10px 12px;background:#121419;border-radius:10px;margin:14px 0;white-space:pre-wrap}.hidden{display:none!important}.badge{color:#ffca66;font-size:11px;font-weight:800}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><h1>PulsePlay LK · Admin review</h1><div class="muted" id="identity">Sign in with the configured administrator Google account.</div></div>
+      <button class="button" id="signIn" type="button">Sign in with Google</button>
+      <button class="button hidden" id="signOut" type="button">Sign out</button>
+    </header>
+    <div class="notice" id="status" role="status">Sign in to load pending reload requests, legacy balances, and weekly winners.</div>
+    <div id="adminContent" class="hidden">
+      <h2>Legacy balance verification · review before enabling redemption</h2>
+      <section id="legacyBalances"></section>
+      <div class="row"><h2>Pending redemptions</h2><button class="button" id="refresh" type="button">Refresh</button></div>
+      <section id="claims"></section>
+      <h2>This week's top 10 · approval required</h2>
+      <section id="leaderboard"></section>
+    </div>
+  </main>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { browserLocalPersistence, getAuth, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCfJ0v8b3q9eagLRov_BlnKqLSoLuUp_yI",
+      authDomain: "pulseplay-lk.firebaseapp.com",
+      projectId: "pulseplay-lk",
+      storageBucket: "pulseplay-lk.firebasestorage.app",
+      messagingSenderId: "8334671066",
+      appId: "1:8334671066:web:450badf80e8cb67da039e3"
+    };
+    const app = initializeApp(firebaseConfig);
+    const appCheckSiteKey = "CONFIGURE_FIREBASE_APPCHECK_RECAPTCHA_V3_SITE_KEY";
+    if (appCheckSiteKey !== "CONFIGURE_FIREBASE_APPCHECK_RECAPTCHA_V3_SITE_KEY") {
+      initializeAppCheck(app, { provider: new ReCaptchaV3Provider(appCheckSiteKey), isTokenAutoRefreshEnabled: true });
+    }
+    const auth = getAuth(app);
+    const functions = getFunctions(app, "asia-south1");
+    const adminQueue = httpsCallable(functions, "adminQueue");
+    const verifyLegacyBalance = httpsCallable(functions, "adminVerifyLegacyBalance");
+    const adminLeaderboard = httpsCallable(functions, "adminLeaderboard");
+    const reviewClaim = httpsCallable(functions, "adminReviewClaim");
+    const approveWinner = httpsCallable(functions, "adminApproveLeaderboard");
+    const el = id => document.getElementById(id);
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+    const showError = error => {
+      el("status").textContent = error.message || String(error);
+      el("status").classList.add("error");
+    };
+    async function loadAdminData() {
+      el("status").classList.remove("error");
+      el("status").textContent = "Loading secure admin data…";
+      try {
+        const [queueResult, leaderboardResult] = await Promise.all([adminQueue(), adminLeaderboard()]);
+        const ledgerByUser = new Map(queueResult.data.ledger.map(item => [item.userId, item.entries]));
+        el("legacyBalances").innerHTML = queueResult.data.legacyProfiles.map(profile => {
+          const ledger = profile.entries.map(entry => {
+            const date = entry.createdAt?.toDate ? entry.createdAt.toDate() : new Date(Number(entry.createdAt) || 0);
+            return `<div>${escapeHtml(date.toLocaleString())} · ${escapeHtml(entry.reason)} · ${Number(entry.delta) > 0 ? "+" : ""}${Number(entry.delta) || 0} pts</div>`;
+          }).join("");
+          return `<article class="card ${profile.suspiciousActivity ? "warning" : ""}">
+            <div class="row"><strong>${escapeHtml(profile.displayName)} · ${Number(profile.pts) || 0} pts</strong>
+              <span class="badge">${profile.suspiciousActivity ? "⚠ SUSPICIOUS ACTIVITY" : "REVIEW REQUIRED"}</span></div>
+            <div class="muted">${escapeHtml(profile.email)} · ${escapeHtml(profile.userId)}</div>
+            <div class="muted">${escapeHtml(profile.suspiciousReason)}</div>
+            <div class="ledger"><strong>Recent ledger</strong>${ledger || "<div>No ledger entries available.</div>"}</div>
+            <div class="actions"><button class="button approve" data-verify-legacy="${escapeHtml(profile.userId)}">Verify balance and enable redemption</button></div>
+          </article>`;
+        }).join("") || '<div class="card muted">No legacy balances need review.</div>';
+        el("claims").innerHTML = queueResult.data.claims.map(claim => {
+          const ledger = (ledgerByUser.get(claim.userId) || []).map(entry => {
+            const date = entry.createdAt?.toDate ? entry.createdAt.toDate() : new Date(Number(entry.createdAt) || 0);
+            return `<div>${escapeHtml(date.toLocaleString())} · ${escapeHtml(entry.reason)} · ${Number(entry.delta) > 0 ? "+" : ""}${Number(entry.delta) || 0} pts</div>`;
+          }).join("");
+          const requiresPhone = claim.requiresPhone === true;
+          const verifiedPhone = typeof claim.phoneNumber === "string" ? claim.phoneNumber : "";
+          return `<article class="card ${claim.suspiciousActivity ? "warning" : ""}">
+            <div class="row"><strong>${escapeHtml(claim.reward)} · ${Number(claim.cost) || 0} pts</strong>
+              <span class="badge">${claim.suspiciousActivity ? "⚠ SUSPICIOUS ACTIVITY" : "NORMAL"}</span></div>
+            <div class="muted">${escapeHtml(claim.displayName)} · ${escapeHtml(claim.email)} · ${escapeHtml(claim.userId)}</div>
+            <div class="muted">Claim ${escapeHtml(claim.id)} · Player UID ${escapeHtml(claim.playerUid || "—")}</div>
+            ${requiresPhone ? `<div class="muted">${verifiedPhone ? `Verified reload number: ${escapeHtml(verifiedPhone)}` : "No verified reload number; approval is blocked."}</div>` : ""}
+            <div class="ledger"><strong>Recent ledger</strong>${ledger || "<div>No ledger entries available.</div>"}</div>
+            <div class="actions"><button class="button approve" data-claim="${escapeHtml(claim.id)}" data-decision="approve" ${requiresPhone && !verifiedPhone ? "disabled" : ""}>Approve</button>
+              <button class="button" data-claim="${escapeHtml(claim.id)}" data-decision="reject">Reject and refund</button></div>
+          </article>`;
+        }).join("") || '<div class="card muted">No pending redemptions.</div>';
+        const entries = leaderboardResult.data.entries;
+        el("leaderboard").innerHTML = entries.map((entry, index) =>
+          `<article class="card row"><div><strong>#${index + 1} ${escapeHtml(entry.displayName || "Player")}</strong>
+            <div class="muted">${Number(entry.points) || 0} earned points · ${escapeHtml(entry.id)}</div></div>
+            <button class="button approve" data-week="${escapeHtml(leaderboardResult.data.weekId)}" data-winner="${escapeHtml(entry.id)}" ${entry.approvalStatus === "approved" ? "disabled" : ""}>
+              ${entry.approvalStatus === "approved" ? "Approved" : "Approve winner"}
+            </button></article>`
+        ).join("") || '<div class="card muted">No weekly scores yet.</div>';
+        el("status").textContent = `Loaded ${queueResult.data.legacyProfiles.length} legacy balances and ${entries.length} leaderboard entries. Only this UID's configured admin account can approve changes.`;
+      } catch (error) {
+        showError(error);
+      }
+    }
+    el("signIn").addEventListener("click", async () => {
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (error) { showError(error); }
+    });
+    el("signOut").addEventListener("click", () => signOut(auth).catch(showError));
+    el("refresh").addEventListener("click", loadAdminData);
+    el("legacyBalances").addEventListener("click", async event => {
+      const button = event.target.closest("[data-verify-legacy]");
+      if (!button) return;
+      if (!window.confirm("Confirm that you reviewed this user's legacy balance and ledger before enabling redemption?")) return;
+      button.disabled = true;
+      try {
+        await verifyLegacyBalance({ userId: button.dataset.verifyLegacy });
+        await loadAdminData();
+      } catch (error) { button.disabled = false; showError(error); }
+    });
+    el("claims").addEventListener("click", async event => {
+      const button = event.target.closest("[data-claim]");
+      if (!button) return;
+      button.disabled = true;
+      try {
+        await reviewClaim({ claimId: button.dataset.claim, decision: button.dataset.decision });
+        await loadAdminData();
+      } catch (error) { button.disabled = false; showError(error); }
+    });
+    el("leaderboard").addEventListener("click", async event => {
+      const button = event.target.closest("[data-winner]");
+      if (!button) return;
+      button.disabled = true;
+      try {
+        await approveWinner({ weekId: button.dataset.week, userId: button.dataset.winner });
+        await loadAdminData();
+      } catch (error) { button.disabled = false; showError(error); }
+    });
+    onAuthStateChanged(auth, user => {
+      el("signIn").classList.toggle("hidden", Boolean(user));
+      el("signOut").classList.toggle("hidden", !user);
+      el("adminContent").classList.toggle("hidden", !user);
+      el("identity").textContent = user ? `Signed in · ${user.email || user.uid} · UID ${user.uid}` : "Sign in with the configured administrator Google account.";
+      if (user) loadAdminData();
+      else el("status").textContent = "Sign in to load pending reload requests and weekly winners.";
+    });
+  </script>
+</body>
+</html>

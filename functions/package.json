@@ -1,0 +1,20 @@
+{
+  "name": "pulseplay-functions",
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/core.test.js test/frontend-security.test.js",
+    "test:rules": "node --test test/rules.test.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1"
+  }
+}
