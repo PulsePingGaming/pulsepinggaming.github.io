@@ -2,15 +2,22 @@
 
 const { createHash, randomInt, randomUUID } = require("node:crypto");
 const { initializeApp } = require("firebase-admin/app");
+const { getAuth } = require("firebase-admin/auth");
 const { FieldValue, getFirestore } = require("firebase-admin/firestore");
 const { HttpsError, onCall } = require("firebase-functions/v2/https");
 const { REWARDS } = require("./config");
 const {
   accrueEnergy,
+  assertPhoneBinding,
+  assertPhoneClaimAvailable,
   assertClaimNotRedeemed,
+  assertVerifiedReloadClaim,
   calculateGameReward,
+  claimRequiresPhone,
   colomboDay,
   currentWeek,
+  hashPhoneNumber,
+  isSriLankaPhoneNumber,
   redeemClaimId,
   validateActionData,
   validateGameFinishData,
@@ -21,6 +28,7 @@ const {
 
 initializeApp();
 const db = getFirestore();
+const adminAuth = getAuth();
 const REGION = "asia-south1";
 const callableOptions = { region: REGION, enforceAppCheck: true };
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -180,6 +188,9 @@ async function attachReferral(uid, referrerUid) {
       referredAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp()
     });
+    if (phoneClaimLimitSnapshot?.exists && phoneClaimLimitSnapshot.data().claimId === claimId) {
+      transaction.delete(phoneClaimLimitRef);
+    }
   });
 }
 
@@ -188,7 +199,7 @@ exports.performAction = onCall(callableOptions, async request => {
   let action;
   try { action = validateActionData(request.data); }
   catch (error) {
-    if (request.data && ["amount", "points", "energy", "level", "cost"].some(key => Object.hasOwn(request.data, key))) {
+    if (request.data && ["amount", "points", "energy", "level", "cost", "phoneNumber"].some(key => Object.hasOwn(request.data, key))) {
       await markSuspicious(uid, "Client attempted to supply a protected reward value.");
     }
     throw error;
@@ -205,6 +216,8 @@ exports.performAction = onCall(callableOptions, async request => {
   const now = Date.now();
   const day = colomboDay(new Date(now));
   let redeemReward;
+  let verifiedPhoneNumber = "";
+  let phoneHash = "";
   if (action === "redeem") {
     const { rewardKey, playerUid } = request.data;
     if (typeof rewardKey !== "string" || !Object.hasOwn(REWARDS.redemptionCatalog, rewardKey)) {
@@ -217,6 +230,14 @@ exports.performAction = onCall(callableOptions, async request => {
     if (!redeemReward.needsPlayerUid && playerUid !== undefined) {
       throw new HttpsError("invalid-argument", "This reward does not use a player UID.");
     }
+    if (!redeemReward.needsPlayerUid) {
+      const authUser = await adminAuth.getUser(uid);
+      verifiedPhoneNumber = authUser.phoneNumber || "";
+      if (!isSriLankaPhoneNumber(verifiedPhoneNumber)) {
+        throw new HttpsError("failed-precondition", "Verify a Sri Lankan +94 mobile number before claiming a reload.");
+      }
+      phoneHash = hashPhoneNumber(verifiedPhoneNumber);
+    }
   }
   const userRef = profileRef(uid);
   const isBootstrap = action === "bootstrap";
@@ -226,6 +247,8 @@ exports.performAction = onCall(callableOptions, async request => {
   const claimRef = action === "redeem"
     ? db.collection("claims").doc(redeemClaimId(uid, day, request.data.rewardKey, request.data.playerUid || ""))
     : null;
+  const phoneBindingRef = phoneHash ? db.collection("verifiedPhoneNumbers").doc(phoneHash) : null;
+  const phoneClaimLimitRef = phoneHash ? db.collection("phoneClaimLimits").doc(phoneHash) : null;
 
   let response;
   await runUserTransaction(uid, async transaction => {
@@ -233,6 +256,19 @@ exports.performAction = onCall(callableOptions, async request => {
     const profile = getProfile(profileSnapshot, request.auth);
     const rateSnapshot = rateRef ? await transaction.get(rateRef) : null;
     const rateState = rateSnapshot ? validateRate(rateSnapshot, action, day, now) : null;
+    let phoneBindingSnapshot = null;
+    let phoneClaimLimitSnapshot = null;
+    if (phoneBindingRef && phoneClaimLimitRef) {
+      [phoneBindingSnapshot, phoneClaimLimitSnapshot] = await Promise.all([
+        transaction.get(phoneBindingRef),
+        transaction.get(phoneClaimLimitRef)
+      ]);
+      assertPhoneBinding(phoneBindingSnapshot, uid);
+      if (profile.verifiedPhoneHash && profile.verifiedPhoneHash !== phoneHash) {
+        throw new HttpsError("failed-precondition", "This account is already bound to another verified phone number.");
+      }
+      assertPhoneClaimAvailable(phoneClaimLimitSnapshot, now);
+    }
     const energy = accrueEnergy(profile, now);
     const next = { ...profile, ...energy, updatedAt: now };
 
@@ -255,6 +291,8 @@ exports.performAction = onCall(callableOptions, async request => {
         const migrationRows = pending.map(({ claim, index }) => {
           const legacyId = String(claim.id || `claim-${index}`);
           const id = `legacy-${createHash("sha256").update(`${uid}:${legacyId}`).digest("hex").slice(0, 40)}`;
+          const knownReward = Object.values(REWARDS.redemptionCatalog)
+            .find(reward => reward.title === String(claim.reward || ""));
           return {
             index,
             ref: db.collection("claims").doc(id),
@@ -264,6 +302,7 @@ exports.performAction = onCall(callableOptions, async request => {
               reward: String(claim.reward || "Legacy reward"),
               cost: Math.max(0, Number(claim.cost) || 0),
               playerUid: String(claim.playerUid || ""),
+              requiresPhone: !knownReward || !knownReward.needsPlayerUid,
               status: "pending",
               createdAt: Number.isFinite(Date.parse(claim.createdAt)) ? Date.parse(claim.createdAt) : now,
               legacyUnverified: true,
@@ -364,10 +403,28 @@ exports.performAction = onCall(callableOptions, async request => {
         reward: reward.title,
         cost: reward.cost,
         playerUid: reward.needsPlayerUid ? playerUid : "",
+        requiresPhone: !reward.needsPlayerUid,
+        phoneNumber: verifiedPhoneNumber,
+        phoneHash,
         status: "pending",
         createdAt: now,
         rewardId
       };
+      if (phoneBindingRef && phoneBindingSnapshot && !phoneBindingSnapshot.exists) {
+        transaction.create(phoneBindingRef, {
+          userId: uid,
+          createdAt: FieldValue.serverTimestamp()
+        });
+      }
+      if (phoneClaimLimitRef) {
+        transaction.set(phoneClaimLimitRef, {
+          userId: uid,
+          claimId: rewardId,
+          lastClaimAt: now,
+          updatedAt: FieldValue.serverTimestamp()
+        });
+        next.verifiedPhoneHash = phoneHash;
+      }
       next.claims = [...(Array.isArray(profile.claims) ? profile.claims : []), claim].slice(-100);
       next.badges = maybeBadge(next);
       transaction.create(ledgerRef, ledgerRecord(uid, -reward.cost, "redeem", currentBalance, rewardId));
@@ -546,6 +603,7 @@ exports.adminQueue = onCall(callableOptions, async request => {
     return {
       claim: {
         ...claim,
+        requiresPhone: claimRequiresPhone(claim),
         id: doc.id,
         email: user.email || "",
         displayName: user.displayName || "Player",
@@ -632,6 +690,22 @@ exports.adminReviewClaim = onCall(callableOptions, async request => {
     const userSnapshot = await transaction.get(userRef);
     if (!userSnapshot.exists) throw new HttpsError("not-found", "Claim owner profile not found.");
     const user = userSnapshot.data();
+    const requiresPhone = claimRequiresPhone(claim);
+    let phoneBindingRef = null;
+    if (decision === "approve" && requiresPhone) {
+      if (!isSriLankaPhoneNumber(claim.phoneNumber)
+        || typeof claim.phoneHash !== "string"
+        || hashPhoneNumber(claim.phoneNumber) !== claim.phoneHash) {
+        throw new HttpsError("failed-precondition", "This reload claim has no valid server-verified phone number and cannot be approved.");
+      }
+      phoneBindingRef = db.collection("verifiedPhoneNumbers").doc(claim.phoneHash);
+      const phoneBindingSnapshot = await transaction.get(phoneBindingRef);
+      assertVerifiedReloadClaim(claim, user, phoneBindingSnapshot);
+    }
+    const phoneClaimLimitRef = decision === "reject" && requiresPhone && claim.phoneHash
+      ? db.collection("phoneClaimLimits").doc(claim.phoneHash)
+      : null;
+    const phoneClaimLimitSnapshot = phoneClaimLimitRef ? await transaction.get(phoneClaimLimitRef) : null;
     const status = decision === "approve" ? "approved" : "rejected";
     transaction.update(claimRef, {
       status,

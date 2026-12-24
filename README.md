@@ -17,6 +17,11 @@ account keys, signing keys, or other credentials.
   without rewards.
 - `users/{uid}/earningDays/{YYYY-MM-DD}`: server-side daily points-cap counters.
 - `claims/{claimId}`: server-created redemption requests, initially `pending`.
+- `verifiedPhoneNumbers/{sha256}`: permanent server-only binding from a
+  verified Sri Lankan phone number to one account.
+- `phoneClaimLimits/{sha256}`: server-only 30-day reload-claim limit, shared
+  across accounts using that phone number. Rejected reload claims release the
+  matching limit; approved claims remain bound to the verified number.
 - `weeklyLeaderboards/{weekStart}/entries/{uid}`: server-maintained weekly
   score and approval status.
 - Cloud Functions require Google Authentication and Firebase App Check.
@@ -26,8 +31,11 @@ redemption catalog live in `functions/src/config.js`.
 
 ## One-time Firebase setup
 
-1. In Firebase Console, enable Google Authentication and create/enable
-   Firestore. Cloud Functions deployment requires the Blaze billing plan.
+1. In Firebase Console, enable Google and Phone Authentication, add
+   `pulsepinggaming.github.io` to Authentication's authorized domains, restrict
+   phone-auth SMS to Sri Lanka, and create/enable Firestore. Cloud Functions
+   deployment requires the Blaze billing plan; Firebase phone-auth SMS usage
+   may also incur charges and is subject to project quotas.
 2. Register Firebase App Check for the web app with reCAPTCHA v3. Add
    `pulsepinggaming.github.io` to the allowed domain list. Replace
    `CONFIGURE_FIREBASE_APPCHECK_RECAPTCHA_V3_SITE_KEY` in `index.html` and
@@ -57,6 +65,8 @@ redemption catalog live in `functions/src/config.js`.
 6. Open `/admin.html` with the configured Google account to review legacy
    balances, inspect the claimant's recent ledger, approve/reject claims
    (rejections refund points), and approve weekly leaderboard winners.
+   Reload claims show the server-verified +94 destination; legacy reload claims
+   without a verified phone cannot be approved.
 
 App Check enforcement is enabled in the callable functions. Configure the
 client key and register the site before deploying those functions; without a
@@ -71,10 +81,11 @@ stays locked until an administrator reviews the user's displayed balance and
 ledger in `/admin.html` and explicitly verifies it. Review legacy claims
 separately before approving them.
 
-GitHub Pages hosting is static and has no hosting fee. Cloud Functions and
-Firestore require billing-enabled Firebase and incur usage-based charges; this
-repository does not set a billing budget or estimate usage. reCAPTCHA/App Check
-and Google Authentication are configured in Firebase Console.
+GitHub Pages hosting is static and has no hosting fee. Cloud Functions,
+Firestore, and phone-auth SMS require billing-enabled Firebase and may incur
+usage-based charges; this repository does not set a billing budget or estimate
+usage. reCAPTCHA/App Check, Google Authentication, and the Phone provider are
+configured in Firebase Console.
 
 Run the local server validation and full dependency audit from the repository
 root, then run Firestore rules tests with:

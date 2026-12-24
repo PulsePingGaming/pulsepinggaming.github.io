@@ -86,13 +86,16 @@
             const date = entry.createdAt?.toDate ? entry.createdAt.toDate() : new Date(Number(entry.createdAt) || 0);
             return `<div>${escapeHtml(date.toLocaleString())} · ${escapeHtml(entry.reason)} · ${Number(entry.delta) > 0 ? "+" : ""}${Number(entry.delta) || 0} pts</div>`;
           }).join("");
+          const requiresPhone = claim.requiresPhone === true;
+          const verifiedPhone = typeof claim.phoneNumber === "string" ? claim.phoneNumber : "";
           return `<article class="card ${claim.suspiciousActivity ? "warning" : ""}">
             <div class="row"><strong>${escapeHtml(claim.reward)} · ${Number(claim.cost) || 0} pts</strong>
               <span class="badge">${claim.suspiciousActivity ? "⚠ SUSPICIOUS ACTIVITY" : "NORMAL"}</span></div>
             <div class="muted">${escapeHtml(claim.displayName)} · ${escapeHtml(claim.email)} · ${escapeHtml(claim.userId)}</div>
             <div class="muted">Claim ${escapeHtml(claim.id)} · Player UID ${escapeHtml(claim.playerUid || "—")}</div>
+            ${requiresPhone ? `<div class="muted">${verifiedPhone ? `Verified reload number: ${escapeHtml(verifiedPhone)}` : "No verified reload number; approval is blocked."}</div>` : ""}
             <div class="ledger"><strong>Recent ledger</strong>${ledger || "<div>No ledger entries available.</div>"}</div>
-            <div class="actions"><button class="button approve" data-claim="${escapeHtml(claim.id)}" data-decision="approve">Approve</button>
+            <div class="actions"><button class="button approve" data-claim="${escapeHtml(claim.id)}" data-decision="approve" ${requiresPhone && !verifiedPhone ? "disabled" : ""}>Approve</button>
               <button class="button" data-claim="${escapeHtml(claim.id)}" data-decision="reject">Reject and refund</button></div>
           </article>`;
         }).join("") || '<div class="card muted">No pending redemptions.</div>';

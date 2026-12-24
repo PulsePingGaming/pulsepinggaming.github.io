@@ -75,6 +75,42 @@ function assertClaimNotRedeemed(snapshot) {
   if (snapshot.exists) throw new HttpsError("already-exists", "This reward has already been requested today.");
 }
 
+function isSriLankaPhoneNumber(phoneNumber) {
+  return typeof phoneNumber === "string" && /^\+947\d{8}$/.test(phoneNumber);
+}
+
+function hashPhoneNumber(phoneNumber) {
+  return createHash("sha256").update(phoneNumber).digest("hex");
+}
+
+function assertPhoneBinding(snapshot, uid) {
+  if (snapshot.exists && snapshot.data().userId !== uid) {
+    throw new HttpsError("already-exists", "This phone number is already linked to another account.");
+  }
+}
+
+function claimRequiresPhone(claim) {
+  if (typeof claim.requiresPhone === "boolean") return claim.requiresPhone;
+  const reward = Object.values(REWARDS.redemptionCatalog).find(item => item.title === claim.reward);
+  return !reward || !reward.needsPlayerUid;
+}
+
+function assertVerifiedReloadClaim(claim, user, bindingSnapshot) {
+  if (!bindingSnapshot?.exists
+    || bindingSnapshot.data().userId !== claim.userId
+    || user.verifiedPhoneHash !== claim.phoneHash) {
+    throw new HttpsError("failed-precondition", "The verified reload number is not bound to this account.");
+  }
+}
+
+function assertPhoneClaimAvailable(snapshot, now) {
+  if (!snapshot.exists) return;
+  const lastClaimAt = Number(snapshot.data().lastClaimAt) || 0;
+  if (now - lastClaimAt < REWARDS.phoneClaimIntervalMs) {
+    throw new HttpsError("resource-exhausted", "This phone number can claim a reload once every 30 days.");
+  }
+}
+
 function colomboDay(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Colombo",
@@ -126,9 +162,15 @@ function validateRate(snapshot, action, day, now) {
 module.exports = {
   accrueEnergy,
   assertClaimNotRedeemed,
+  assertVerifiedReloadClaim,
+  claimRequiresPhone,
   calculateGameReward,
   colomboDay,
   currentWeek,
+  assertPhoneBinding,
+  assertPhoneClaimAvailable,
+  hashPhoneNumber,
+  isSriLankaPhoneNumber,
   redeemClaimId,
   validateActionData,
   validateGameFinishData,

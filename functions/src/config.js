@@ -5,6 +5,7 @@ const REWARDS = Object.freeze({
   energyIntervalMs: 2 * 60 * 1000,
   dailyPointCap: 250,
   referralReward: 50,
+  phoneClaimIntervalMs: 30 * 24 * 60 * 60 * 1000,
   rates: Object.freeze({
     spin: Object.freeze({ cooldownMs: 1500, dailyLimit: 20 }),
     scratch: Object.freeze({ cooldownMs: 1500, dailyLimit: 20 }),

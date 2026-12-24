@@ -180,11 +180,28 @@
       <p class="auth-error" id="authError" hidden></p>
     </section>
   </div>
+  <div class="overlay" id="phoneVerifyOverlay" role="dialog" aria-modal="true" aria-labelledby="phoneVerifyTitle">
+    <section class="auth-card">
+      <h1 id="phoneVerifyTitle" data-en="VERIFY RELOAD NUMBER" data-si="රීලෝඩ් අංකය තහවුරු කරන්න">VERIFY RELOAD NUMBER</h1>
+      <p data-en="Verify a Sri Lankan +94 mobile number once before your first reload claim. Reloads are sent only to this number." data-si="පළමු රීලෝඩ් ඉල්ලීමට පෙර ශ්‍රී ලංකා +94 ජංගම අංකය එක් වරක් තහවුරු කරන්න. රීලෝඩ් යවන්නේ මෙම අංකයට පමණි.">Verify a Sri Lankan +94 mobile number once before your first reload claim. Reloads are sent only to this number.</p>
+      <label for="reloadPhone" data-en="Mobile number (+947XXXXXXXX)" data-si="ජංගම අංකය (+947XXXXXXXX)">Mobile number (+947XXXXXXXX)</label>
+      <input class="input-full" id="reloadPhone" type="tel" placeholder="+947XXXXXXXX" inputmode="tel" autocomplete="tel" maxlength="12" aria-describedby="phoneVerifyStatus">
+      <button class="google-btn" id="sendPhoneCode" type="button" data-en="SEND SMS CODE" data-si="SMS කේතය යවන්න">SEND SMS CODE</button>
+      <label for="reloadOtp" id="reloadOtpLabel" data-en="SMS verification code" data-si="SMS තහවුරු කිරීමේ කේතය" hidden>SMS verification code</label>
+      <input class="input-full" id="reloadOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" hidden>
+      <div id="phoneRecaptcha"></div>
+      <p class="auth-error" id="phoneVerifyStatus" role="status" hidden></p>
+      <div class="modal-actions">
+        <button class="guest-btn" id="verifyPhoneCode" type="button" data-en="VERIFY AND CONTINUE" data-si="තහවුරු කර ඉදිරියට යන්න" hidden>VERIFY AND CONTINUE</button>
+        <button class="guest-btn" id="cancelPhoneVerification" type="button" data-en="CANCEL" data-si="අවලංගු කරන්න">CANCEL</button>
+      </div>
+    </section>
+  </div>
 
   <script type="module">
     import { createSmashSessionController } from "./smash-session.mjs";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { browserLocalPersistence, getAuth, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { browserLocalPersistence, getAuth, GoogleAuthProvider, linkWithCredential, onAuthStateChanged, PhoneAuthProvider, RecaptchaVerifier, setPersistence, signInWithPopup, signOut, updatePhoneNumber } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { doc, getFirestore, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
@@ -259,6 +276,10 @@
     let rocketCrashAt = 1.35;
     let rocketSessionId = "";
     let dailyChallengeBusy = false;
+    let phoneVerificationId = "";
+    let phoneVerificationNumber = "";
+    let phoneRecaptcha = null;
+    let phonePendingClaimButton = null;
     let currentLanguage = "en";
     let lastRenderedPoints = null;
     let pointsInitialized = false;
@@ -269,6 +290,10 @@
     const el = id => document.getElementById(id);
     const todayKey = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Colombo" }).format(new Date());
     const number = value => Math.floor(Number(value) || 0).toLocaleString("en-LK");
+    const normalizeSriLankaPhone = value => {
+      const phone = String(value || "").trim().replace(/[\s()-]/g, "");
+      return /^\+947\d{8}$/.test(phone) ? phone : "";
+    };
     function applyLanguage() {
       document.documentElement.lang = currentLanguage === "si" ? "si" : "en";
       document.querySelectorAll("[data-en][data-si]").forEach(node => {
@@ -288,6 +313,37 @@
       el("authError").textContent = message;
       el("authError").hidden = false;
     };
+    function setPhoneStatus(english, sinhala, isError = false) {
+      const status = el("phoneVerifyStatus");
+      status.textContent = currentLanguage === "si" ? sinhala : english;
+      status.classList.toggle("error", isError);
+      status.hidden = false;
+    }
+    function closePhoneVerification() {
+      el("phoneVerifyOverlay").classList.remove("show");
+      el("reloadPhone").value = "";
+      el("reloadPhone").readOnly = false;
+      el("reloadOtp").value = "";
+      el("reloadOtp").hidden = true;
+      el("reloadOtpLabel").hidden = true;
+      el("sendPhoneCode").hidden = false;
+      el("verifyPhoneCode").hidden = true;
+      el("phoneVerifyStatus").hidden = true;
+      phoneVerificationId = "";
+      phoneVerificationNumber = "";
+      phonePendingClaimButton = null;
+      if (phoneRecaptcha) {
+        phoneRecaptcha.clear();
+        phoneRecaptcha = null;
+      }
+    }
+    function openPhoneVerification(button) {
+      phonePendingClaimButton = button;
+      el("reloadPhone").value = normalizeSriLankaPhone(currentUser?.phoneNumber) || "";
+      el("phoneVerifyStatus").hidden = true;
+      el("phoneVerifyOverlay").classList.add("show");
+      el("reloadPhone").focus();
+    }
     function loadMonetagAds() {
       if (document.getElementById("pulseplay-monetag")) return;
       const script = document.createElement("script");
@@ -790,11 +846,15 @@
         toast(`Cash out could not be saved: ${error.message}`, true);
       }
     }
-    async function redeem(button) {
+    async function redeem(button, pendingPopup = null) {
       const rewardKey = button.dataset.rewardKey;
       const cost = Number(button.dataset.cost);
       const isFreeFire = button.dataset.needsPlayerUid === "true";
       const playerUid = el("playerUid").value.trim();
+      if (!currentUser || guestMode) {
+        toast("Sign in with Google before claiming a reward.", true);
+        return;
+      }
       if (isFreeFire && !playerUid) {
         toast("Enter your Free Fire Player UID first.", true);
         el("playerUid").focus();
@@ -804,7 +864,11 @@
         toast(`You need ${number(cost)} PTS for this reward.`, true);
         return;
       }
-      const popup = window.open("about:blank", "_blank");
+      if (!isFreeFire && !normalizeSriLankaPhone(currentUser.phoneNumber)) {
+        openPhoneVerification(button);
+        return;
+      }
+      const popup = pendingPopup || window.open("about:blank", "_blank");
       button.disabled = true;
       try {
         const result = await performCloudAction("redeem", { rewardKey, ...(isFreeFire ? { playerUid } : {}) });
@@ -814,6 +878,7 @@
           `Reward: ${claim.reward}`,
           `Player: ${profile.displayName}`,
           ...(isFreeFire ? [`Player UID: ${playerUid}`] : []),
+          ...(claim.phoneNumber ? [`Verified reload number: ${claim.phoneNumber}`] : []),
           `Points: ${claim.cost}`
         ].join("\n");
         if (popup) popup.location.href = `https://wa.me/94741328464?text=${encodeURIComponent(text)}`;
@@ -823,6 +888,71 @@
         toast(`Claim failed: ${error.message}`, true);
       } finally {
         button.disabled = false;
+      }
+    }
+    async function sendPhoneCode() {
+      const user = auth.currentUser;
+      const phone = normalizeSriLankaPhone(el("reloadPhone").value);
+      if (!user || guestMode || user.uid !== currentUser?.uid) {
+        setPhoneStatus("Sign in with Google before verifying a reload number.", "රීලෝඩ් අංකයක් තහවුරු කිරීමට Google හරහා පිවිසෙන්න.", true);
+        return;
+      }
+      if (!phone) {
+        setPhoneStatus("Enter a valid Sri Lankan mobile number in +947XXXXXXXX format.", "+947XXXXXXXX ආකෘතියේ වලංගු ශ්‍රී ලාංකික ජංගම අංකයක් ඇතුළත් කරන්න.", true);
+        el("reloadPhone").focus();
+        return;
+      }
+      el("sendPhoneCode").disabled = true;
+      try {
+        if (!phoneRecaptcha) phoneRecaptcha = new RecaptchaVerifier(auth, el("phoneRecaptcha"), { size: "invisible" });
+        phoneVerificationId = await new PhoneAuthProvider(auth).verifyPhoneNumber(phone, phoneRecaptcha);
+        phoneVerificationNumber = phone;
+        el("reloadPhone").readOnly = true;
+        el("reloadOtp").hidden = false;
+        el("reloadOtpLabel").hidden = false;
+        el("sendPhoneCode").hidden = true;
+        el("verifyPhoneCode").hidden = false;
+        setPhoneStatus("SMS code sent. Enter it below to continue your reload claim.", "SMS කේතය යවා ඇත. රීලෝඩ් ඉල්ලීම කරගෙන යාමට පහත කේතය ඇතුළත් කරන්න.");
+        el("reloadOtp").focus();
+      } catch (error) {
+        setPhoneStatus(`Could not send the SMS code: ${error.message}`, `SMS කේතය යැවිය නොහැකි විය: ${error.message}`, true);
+      } finally {
+        el("sendPhoneCode").disabled = false;
+      }
+    }
+    async function verifyPhoneCode() {
+      const code = el("reloadOtp").value.trim();
+      if (!phoneVerificationId || !/^\d{6}$/.test(code)) {
+        setPhoneStatus("Enter the 6-digit SMS code.", "අංක 6ක SMS කේතය ඇතුළත් කරන්න.", true);
+        return;
+      }
+      const user = auth.currentUser;
+      if (!user || user.uid !== currentUser?.uid) {
+        setPhoneStatus("Your sign-in expired. Sign in again before claiming.", "ඔබගේ පිවිසුම කල් ඉකුත් වී ඇත. නැවත පිවිසෙන්න.", true);
+        return;
+      }
+      el("verifyPhoneCode").disabled = true;
+      const popup = window.open("about:blank", "_blank");
+      try {
+        const credential = PhoneAuthProvider.credential(phoneVerificationId, code);
+        if (user.phoneNumber) await updatePhoneNumber(user, credential);
+        else await linkWithCredential(user, credential);
+        await user.reload();
+        const updatedUser = auth.currentUser;
+        if (!updatedUser || normalizeSriLankaPhone(updatedUser.phoneNumber) !== phoneVerificationNumber) {
+          throw new Error("Firebase did not confirm the phone number.");
+        }
+        currentUser = updatedUser;
+        await updatedUser.getIdToken(true);
+        const pendingButton = phonePendingClaimButton;
+        closePhoneVerification();
+        if (pendingButton) await redeem(pendingButton, popup);
+        else if (popup) popup.close();
+      } catch (error) {
+        if (popup) popup.close();
+        setPhoneStatus(`Phone verification failed: ${error.message}`, `දුරකථන අංකය තහවුරු කිරීම අසාර්ථකයි: ${error.message}`, true);
+      } finally {
+        el("verifyPhoneCode").disabled = false;
       }
     }
     async function claimDaily() {
@@ -1009,6 +1139,9 @@
       const button = event.target.closest(".redeem-item");
       if (button) redeem(button);
     });
+    el("sendPhoneCode").addEventListener("click", sendPhoneCode);
+    el("verifyPhoneCode").addEventListener("click", verifyPhoneCode);
+    el("cancelPhoneVerification").addEventListener("click", closePhoneVerification);
     el("copyReferral").addEventListener("click", async () => {
       const link = el("referralLink").textContent;
       try { await navigator.clipboard.writeText(link); toast("Referral link copied."); }

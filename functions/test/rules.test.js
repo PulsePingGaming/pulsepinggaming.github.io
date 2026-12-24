@@ -40,3 +40,11 @@ test("clients cannot write claims, ledgers, game sessions, or leaderboard entrie
   await assertFails(owner.doc("users/player-1/gameSessions/fake-session").set({ level: 999 }));
   await assertFails(owner.doc("weeklyLeaderboards/2026-12-21/entries/player-1").set({ points: 999999 }));
 });
+
+test("clients cannot read or write verified-phone bindings or reload limits", async () => {
+  const owner = environment.authenticatedContext("player-1").firestore();
+  await assertFails(owner.doc("verifiedPhoneNumbers/phone-hash").set({ userId: "player-1" }));
+  await assertFails(owner.doc("verifiedPhoneNumbers/phone-hash").get());
+  await assertFails(owner.doc("phoneClaimLimits/phone-hash").set({ claimId: "fake" }));
+  await assertFails(owner.doc("phoneClaimLimits/phone-hash").get());
+});

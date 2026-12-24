@@ -5,9 +5,15 @@ const assert = require("node:assert/strict");
 const {
   accrueEnergy,
   assertClaimNotRedeemed,
+  assertPhoneBinding,
+  assertPhoneClaimAvailable,
+  assertVerifiedReloadClaim,
   calculateGameReward,
+  claimRequiresPhone,
   colomboDay,
   currentWeek,
+  hashPhoneNumber,
+  isSriLankaPhoneNumber,
   redeemClaimId,
   validateActionData,
   validateGameFinishData,
@@ -48,6 +54,58 @@ test("reward actions reject caller-supplied amounts", () => {
   assert.throws(() => validateActionData({ action: "spin", amount: 999999 }), error => error.code === "invalid-argument");
   assert.throws(() => validateActionData({ action: "daily", points: 999999 }), error => error.code === "invalid-argument");
   assert.throws(() => validateActionData({ action: "__proto__" }), error => error.code === "invalid-argument");
+  assert.throws(() => validateActionData({
+    action: "redeem",
+    rewardKey: "dialog100",
+    phoneNumber: "+94771234567"
+  }), error => error.code === "invalid-argument");
+});
+
+test("reload phone numbers must be Sri Lankan E.164 mobile numbers", () => {
+  assert.equal(isSriLankaPhoneNumber("+94771234567"), true);
+  assert.equal(isSriLankaPhoneNumber("+9477123456"), false);
+  assert.equal(isSriLankaPhoneNumber("0771234567"), false);
+  assert.equal(isSriLankaPhoneNumber("+94771234567abc"), false);
+  assert.equal(isSriLankaPhoneNumber("+14155550123"), false);
+  assert.equal(hashPhoneNumber("+94771234567"), hashPhoneNumber("+94771234567"));
+  assert.notEqual(hashPhoneNumber("+94771234567"), "+94771234567");
+});
+
+test("a verified phone can bind to one account and reload claims are limited to 30 days", () => {
+  const binding = { exists: true, data: () => ({ userId: "player-1" }) };
+  assert.doesNotThrow(() => assertPhoneBinding(binding, "player-1"));
+  assert.throws(() => assertPhoneBinding(binding, "player-2"), error => error.code === "already-exists");
+
+  const now = 1_800_000_000_000;
+  const cooldown = 30 * 24 * 60 * 60 * 1000;
+  assert.throws(() => assertPhoneClaimAvailable({
+    exists: true,
+    data: () => ({ lastClaimAt: now - cooldown + 1 })
+  }, now), error => error.code === "resource-exhausted");
+  assert.doesNotThrow(() => assertPhoneClaimAvailable({
+    exists: true,
+    data: () => ({ lastClaimAt: now - cooldown })
+  }, now));
+  assert.doesNotThrow(() => assertPhoneClaimAvailable({ exists: false }, now));
+});
+
+test("reload approval requires the verified phone binding; Free Fire claims do not", () => {
+  const claim = {
+    userId: "player-1",
+    requiresPhone: true,
+    phoneNumber: "+94771234567",
+    phoneHash: hashPhoneNumber("+94771234567")
+  };
+  const user = { verifiedPhoneHash: claim.phoneHash };
+  const binding = { exists: true, data: () => ({ userId: "player-1" }) };
+  assert.equal(claimRequiresPhone(claim), true);
+  assert.doesNotThrow(() => assertVerifiedReloadClaim(claim, user, binding));
+  assert.throws(() => assertVerifiedReloadClaim(claim, user, { exists: false }), error => error.code === "failed-precondition");
+  assert.throws(() => assertVerifiedReloadClaim(claim, { verifiedPhoneHash: "other" }, binding), error => error.code === "failed-precondition");
+  assert.equal(claimRequiresPhone({ requiresPhone: false, playerUid: "123456" }), false);
+  assert.equal(claimRequiresPhone({ reward: "Free Fire 100 Diamonds", playerUid: "123456" }), false);
+  assert.equal(claimRequiresPhone({ reward: "Dialog Rs. 100 Reload", playerUid: "fake" }), true);
+  assert.equal(claimRequiresPhone({}), true);
 });
 
 test("game sessions reject fake levels, scores, and repeated finishes", () => {

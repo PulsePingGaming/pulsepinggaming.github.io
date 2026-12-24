@@ -41,6 +41,26 @@ test("the saved level handshake is same-origin and the game gates embedded input
   assert.ok(game.includes("session-blocked"));
 });
 
+test("reload phone OTP is claim-triggered and the browser cannot choose the reload destination", () => {
+  const site = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const functions = fs.readFileSync(path.join(root, "functions/src/index.js"), "utf8");
+  const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+  const redeemCall = 'performCloudAction("redeem", { rewardKey, ...(isFreeFire ? { playerUid } : {}) })';
+  assert.ok(site.includes(redeemCall));
+  assert.doesNotMatch(redeemCall, /\bphoneNumber\b/);
+  assert.match(site, /if \(!isFreeFire && !normalizeSriLankaPhone\(currentUser\.phoneNumber\)\) \{\s*openPhoneVerification\(button\)/);
+  assert.ok(site.includes("new PhoneAuthProvider(auth).verifyPhoneNumber(phone, phoneRecaptcha)"));
+  assert.ok(site.includes("linkWithCredential(user, credential)"));
+  assert.ok(site.includes("updatePhoneNumber(user, credential)"));
+  assert.ok(functions.includes("adminAuth.getUser(uid)"));
+  assert.ok(functions.includes("verifiedPhoneNumbers"));
+  assert.ok(functions.includes("phoneClaimLimits"));
+  assert.match(functions, /claim\.phoneNumber/);
+  assert.ok(functions.includes("assertVerifiedReloadClaim(claim, user, phoneBindingSnapshot)"));
+  assert.ok(admin.includes("Verified reload number:"));
+  assert.ok(admin.includes("No verified reload number; approval is blocked."));
+});
+
 test("game session controller reuses sessions, blocks failures, and grants guests no rewards", async () => {
   const { createSmashSessionController } = await import("../../smash-session.mjs");
   const messages = [];
