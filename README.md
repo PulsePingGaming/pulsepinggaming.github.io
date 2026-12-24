@@ -26,8 +26,8 @@ redemption catalog live in `functions/src/config.js`.
    Firestore. Cloud Functions deployment requires the Blaze billing plan.
 2. Register Firebase App Check for the web app with reCAPTCHA v3. Add
    `pulsepinggaming.github.io` to the allowed domain list. Replace
-   `CONFIGURE_FIREBASE_APPCHECK_RECAPTCHA_V3_SITE_KEY` in `index.html`,
-   `smash.html`, and `admin.html` with the public reCAPTCHA v3 site key. This is
+   `CONFIGURE_FIREBASE_APPCHECK_RECAPTCHA_V3_SITE_KEY` in `index.html` and
+   `admin.html` with the public reCAPTCHA v3 site key. This is
    a site key, not a secret key.
 3. Sign in once with Google, then copy your UID from Firebase Authentication
    (or from the identity line on `/admin.html`). Create the ignored local file
@@ -72,10 +72,11 @@ Firestore require billing-enabled Firebase and incur usage-based charges; this
 repository does not set a billing budget or estimate usage. reCAPTCHA/App Check
 and Google Authentication are configured in Firebase Console.
 
-Run the local server validation and Firestore rules tests with:
+Run the local server validation and full dependency audit from the repository
+root, then run Firestore rules tests with:
 
 ```sh
-npm --prefix functions test
+npm test && npm audit
 npx firebase-tools emulators:exec --project demo-pulseplay-rules --only firestore "npm --prefix functions run test:rules"
 ```
 
