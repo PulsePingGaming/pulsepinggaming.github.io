@@ -17,3 +17,13 @@ for (const filename of ["index.html", "smash.html", "pulse-smash.html", "admin.h
     assert.doesNotMatch(browserCode, /\b(?:profile|state)\.(?:pts|energy|smashLevel)\s*(?:\+\+|--|\+=|-=|=(?!=))/);
   });
 }
+
+test("pulse-smash reward messages are restricted to its same-origin iframe", () => {
+  const game = fs.readFileSync(path.join(root, "pulse-smash.html"), "utf8");
+  const site = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.ok(game.includes("window.parent.postMessage({ source: 'pulseplay-smash'"));
+  assert.ok(game.includes("window.parent.postMessage({ source: 'pulseplay-smash', type, ...details }, location.origin)"));
+  assert.ok(game.includes("event.origin !== location.origin || event.source !== window.parent"));
+  assert.ok(site.includes("event.origin !== location.origin || event.source !== el(\"smashFrame\").contentWindow"));
+  assert.ok(site.includes('senderPath.endsWith("/pulse-smash.html")'));
+});
