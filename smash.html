@@ -130,7 +130,9 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { browserLocalPersistence, getAuth, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { doc, getFirestore, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { doc, getFirestore, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
     const el = id => document.getElementById(id);
     const Matter = window.Matter;
@@ -152,9 +154,16 @@
       appId: "1:8334671066:web:450badf80e8cb67da039e3"
     };
     const app = initializeApp(firebaseConfig);
+    const appCheckSiteKey = "CONFIGURE_FIREBASE_APPCHECK_RECAPTCHA_V3_SITE_KEY";
+    if (appCheckSiteKey !== "CONFIGURE_FIREBASE_APPCHECK_RECAPTCHA_V3_SITE_KEY") {
+      initializeAppCheck(app, { provider: new ReCaptchaV3Provider(appCheckSiteKey), isTokenAutoRefreshEnabled: true });
+    }
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const LOCAL_KEY = "pulseplay-lk-guest-v1";
+    const functions = getFunctions(app, "asia-south1");
+    const performAction = httpsCallable(functions, "performAction");
+    const startGame = httpsCallable(functions, "startGame");
+    const finishGame = httpsCallable(functions, "finishGame");
     const FIXED_STEP = 1000 / 60;
     const GRAVITY_PX_S2 = 980;
     const defaults = (user = null) => ({
@@ -163,11 +172,13 @@
       photoURL: user?.photoURL || "",
       pts: 0,
       smashLevel: 1,
-      energy: 10,
+      energy: user ? 10 : 0,
       lastEnergyUpdate: Date.now(),
       lastCheckin: "",
+      streak: 0,
       appClaimed: false,
-      claims: []
+      claims: [],
+      badges: []
     });
     const normalizeProfile = (value, user = null) => {
       const base = defaults(user);
@@ -182,8 +193,10 @@
         energy: Math.max(0, Math.min(10, Math.floor(value?.energy == null ? base.energy : Number(value.energy) || 0))),
         lastEnergyUpdate: Number(value?.lastEnergyUpdate) || Date.now(),
         lastCheckin: typeof value?.lastCheckin === "string" ? value.lastCheckin : "",
+        streak: Math.max(0, Math.floor(Number(value?.streak) || 0)),
         appClaimed: Boolean(value?.appClaimed),
-        claims: Array.isArray(value?.claims) ? value.claims : []
+        claims: Array.isArray(value?.claims) ? value.claims : [],
+        badges: Array.isArray(value?.badges) ? value.badges : []
       };
     };
     const engine = Engine.create({ enableSleeping: true });
@@ -201,6 +214,7 @@
     let profileListener = null;
     let profileLoadUid = "";
     let profileLoadPromise = null;
+    let gameSessionId = "";
     let level = 1;
     let state = "auth";
     let platforms = [];
@@ -251,6 +265,13 @@
       el("startLevel").textContent = level;
       el("fireButton").disabled = state !== "running" || ammo < 1;
     }
+    function notifyParent(type, details) {
+      if (window.parent === window) return;
+      window.parent.postMessage({ source: "pulseplay-smash", type, ...details }, location.origin);
+    }
+    function onWin(count) {
+      notifyParent("level-win", { level, count });
+    }
     function loadingError(message) {
       state = "sync-error";
       el("loadingTitle").textContent = "CLOUD SAVE UNAVAILABLE";
@@ -273,12 +294,8 @@
       const ref = doc(db, "users", user.uid);
       profileLoadPromise = (async () => {
         try {
-          let loaded;
-          await runTransaction(db, async transaction => {
-            const snapshot = await transaction.get(ref);
-            loaded = normalizeProfile(snapshot.exists() ? snapshot.data() : defaults(user), user);
-            if (!snapshot.exists()) transaction.set(ref, loaded);
-          });
+          const result = await performAction({ action: "bootstrap" });
+          const loaded = normalizeProfile(result.data.profile, user);
           if (auth.currentUser?.uid !== user.uid) return;
           profile = loaded;
           level = profile.smashLevel;
@@ -303,13 +320,7 @@
       return profileLoadPromise;
     }
     function loadGuestProfile() {
-      try {
-        const stored = localStorage.getItem(LOCAL_KEY);
-        profile = normalizeProfile(stored ? JSON.parse(stored) : null);
-      } catch (error) {
-        profile = defaults();
-        toast(`Guest save could not be read: ${error.message}`);
-      }
+      profile = defaults();
       account = null;
       guestMode = true;
       profileLoadUid = "";
@@ -322,10 +333,6 @@
       showOverlay("startOverlay");
       updateHud();
     }
-    function saveGuestProfile(nextProfile) {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(nextProfile));
-    }
-
     const materials = {
       wood: { density: 0.002, friction: 0.85, restitution: 0.15, frictionStatic: 0.95 },
       crystal: { density: 0.0011, friction: 0.62, restitution: 0.18, frictionStatic: 0.72 },
@@ -635,53 +642,32 @@
       state = "saving";
       alreadySaved = true;
       const clearedLevel = level;
-      const reward = 15 + clearedLevel * 2;
       el("resultEyebrow").textContent = `LEVEL ${clearedLevel} CLEARED`;
       el("resultTitle").textContent = "TOWER TOPPLER!";
-      el("resultPoints").textContent = `+${reward} PTS`;
-      el("resultMessage").textContent = "Saving your cleared level and cannon bonus…";
+      el("resultPoints").textContent = account && !guestMode ? "VERIFYING RUN" : "GUEST RUN";
+      el("resultMessage").textContent = account && !guestMode
+        ? "Verifying your level session and saving the server-awarded reward…"
+        : "Guest games do not earn wallet points.";
       el("nextLevel").disabled = true;
       showOverlay("resultOverlay");
       confettiBurst();
       try {
-        let nextProfile;
-        let pointsAlreadyAwarded = false;
+        let nextProfile = profile;
         if (account && !guestMode) {
-          const ref = doc(db, "users", account.uid);
-          await runTransaction(db, async transaction => {
-            const snapshot = await transaction.get(ref);
-            const current = normalizeProfile(snapshot.exists() ? snapshot.data() : defaults(account), account);
-            if (current.smashLevel > clearedLevel) {
-              nextProfile = current;
-              pointsAlreadyAwarded = true;
-              return;
-            }
-            nextProfile = {
-              ...current,
-              smashLevel: clearedLevel + 1,
-              pts: current.pts + reward,
-              email: account.email || "",
-              displayName: account.displayName || current.displayName,
-              photoURL: account.photoURL || ""
-            };
-            transaction.set(ref, nextProfile, { merge: true });
-          });
+          if (!gameSessionId) throw new Error("No server game session is active.");
+          const result = await finishGame({ sessionId: gameSessionId, score: 1 });
+          nextProfile = normalizeProfile(result.data.profile, account);
+          el("resultPoints").textContent = `+${result.data.amount} PTS`;
+          gameSessionId = "";
+          onWin(ballsFired);
         } else {
-          nextProfile = {
-            ...profile,
-            smashLevel: Math.max(profile.smashLevel, clearedLevel + 1),
-            pts: profile.pts + reward
-          };
-          saveGuestProfile(nextProfile);
+          nextProfile = { ...profile, smashLevel: clearedLevel + 1 };
+          onWin(ballsFired);
         }
         profile = nextProfile;
-        if (pointsAlreadyAwarded) {
-          el("resultEyebrow").textContent = "LEVEL ALREADY SAVED";
-          el("resultPoints").textContent = "SYNCED";
-          el("resultMessage").textContent = "Progress from another device is synced. No duplicate points were added.";
-        } else {
-          el("resultMessage").textContent = "Your next level and bonus points are saved.";
-        }
+        el("resultMessage").textContent = account && !guestMode
+          ? "Your next level and bonus points are saved."
+          : "Guest progress is temporary and no points were earned.";
         el("nextLevel").disabled = false;
         state = "won";
         updateHud();
@@ -695,8 +681,18 @@
         el("nextLevel").disabled = false;
       }
     }
-    function startRun() {
+    async function startRun() {
       if (state !== "ready") return;
+      if (account && !guestMode) {
+        try {
+          const result = await startGame({ game: "smash" });
+          gameSessionId = result.data.sessionId;
+          level = result.data.level;
+        } catch (error) {
+          toast(`Could not start level: ${error.message}`);
+          return;
+        }
+      }
       state = "running";
       aiming = false;
       accumulator = 0;
@@ -704,6 +700,9 @@
       showOverlay("");
       el("aimHint").textContent = "DRAG TO AIM · RELEASE TO FIRE";
       updateHud();
+      if (window.parent !== window) {
+        notifyParent("level-start", { level });
+      }
     }
     async function advanceLevel() {
       if (state === "save-failed") {

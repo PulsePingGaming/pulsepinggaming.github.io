@@ -1,16 +1,94 @@
-## Hi there 👋
+# PulsePlay LK
 
-<!--
-**PulsePingGaming/pulsepinggaming** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Static GitHub Pages frontend with Firebase Authentication, Firestore, and
+second-generation Cloud Functions. Wallet writes are server-only. Browser
+Firebase configuration is public client configuration; do not commit service
+account keys, signing keys, or other credentials.
 
-Here are some ideas to get you started:
+## Data and trust boundaries
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- `users/{uid}`: private wallet/profile document; readable only by its signed-in
+  owner. All client writes are denied by `firestore.rules`.
+- `users/{uid}/ledger/{rewardId}`: server-written append-only point history.
+- `users/{uid}/gameSessions/{sessionId}`: server-issued, one-finish game runs.
+- `users/{uid}/earningDays/{YYYY-MM-DD}`: server-side daily points-cap counters.
+- `claims/{claimId}`: server-created redemption requests, initially `pending`.
+- `weeklyLeaderboards/{weekStart}/entries/{uid}`: server-maintained weekly
+  score and approval status.
+- Cloud Functions require Google Authentication and Firebase App Check.
+
+The rate limits, point cap, game timing/score bounds, reward tables, and
+redemption catalog live in `functions/src/config.js`.
+
+## One-time Firebase setup
+
+1. In Firebase Console, enable Google Authentication and create/enable
+   Firestore. Cloud Functions deployment requires the Blaze billing plan.
+2. Register Firebase App Check for the web app with reCAPTCHA v3. Add
+   `pulsepinggaming.github.io` to the allowed domain list. Replace
+   `CONFIGURE_FIREBASE_APPCHECK_RECAPTCHA_V3_SITE_KEY` in `index.html`,
+   `smash.html`, and `admin.html` with the public reCAPTCHA v3 site key. This is
+   a site key, not a secret key.
+3. Sign in once with Google, then copy your UID from Firebase Authentication
+   (or from the identity line on `/admin.html`). Create the ignored local file
+   `functions/.env.pulseplay-lk` with:
+
+   ```text
+   ADMIN_UIDS=your-firebase-uid
+   ```
+
+   Multiple administrator UIDs can be comma-separated. Never add this file to
+   Git.
+4. Install a supported Node.js 22 runtime and Firebase CLI, then install
+   function dependencies and deploy:
+
+   ```sh
+   npm --prefix functions install
+   firebase deploy --only firestore:rules,firestore:indexes,functions
+   ```
+
+5. Publish the static site changes through the repository's normal GitHub Pages
+   workflow. Verify Google sign-in, App Check, Cloud Functions, and Firestore
+   rules in the live project before allowing real redemptions.
+6. Open `/admin.html` with the configured Google account to review legacy
+   balances, inspect the claimant's recent ledger, approve/reject claims
+   (rejections refund points), and approve weekly leaderboard winners.
+
+App Check enforcement is enabled in the callable functions. Configure the
+client key and register the site before deploying those functions; without a
+valid App Check token, earning and redemption calls intentionally fail.
+
+## Existing accounts and operational notes
+
+Pre-existing profiles keep their balances and claim history. Their old
+client-written balances are unverified: the first server bootstrap flags them
+for review and migrates pending legacy claims into the admin queue. Redemption
+stays locked until an administrator reviews the user's displayed balance and
+ledger in `/admin.html` and explicitly verifies it. Review legacy claims
+separately before approving them.
+
+GitHub Pages hosting is static and has no hosting fee. Cloud Functions and
+Firestore require billing-enabled Firebase and incur usage-based charges; this
+repository does not set a billing budget or estimate usage. reCAPTCHA/App Check
+and Google Authentication are configured in Firebase Console.
+
+Run the local server validation and Firestore rules tests with:
+
+```sh
+npm --prefix functions test
+npx firebase-tools emulators:exec --project demo-pulseplay-rules --only firestore "npm --prefix functions run test:rules"
+```
+
+## Limits that remain
+
+- Browser gameplay cannot prove the true physics outcome. The server validates
+  session ownership, server-measured duration, level order, score bounds,
+  per-action rates, and the per-user daily point cap, but a modified client can
+  still claim a plausible in-range game result. Rewards are intentionally
+  small and server-decided.
+- Sponsored-preview completion and APK installation are not independently
+  verifiable. Those paths grant energy only, never points.
+- Admin approval records the weekly winner decision; no separate weekly prize
+  fulfillment workflow is configured.
+- No production deployment or real-project emulator test has been performed
+  from this checkout.
